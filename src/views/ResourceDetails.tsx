@@ -258,8 +258,9 @@ export const ResourceDetails: React.FC = () => {
             )}
 
             {/* Live resources are all 'open' in the design model, but the API still gates keys behind an approved
-                request (as on old prod's resource page), so offer the request here too. Guests go sign in first. */}
-            {isLiveRes && resource.access_level === 'open' && (
+                request (as on old prod's resource page), so offer the request here too. Guests go sign in first.
+                Not on sheet-imported rows: their owners are no-login accounts, so nobody could approve it. */}
+            {isLiveRes && resource.access_level === 'open' && !resource.sheet_id && (
               <Button
                 variant="gold"
                 size="md"
