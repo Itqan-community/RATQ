@@ -51,6 +51,25 @@ describe('request access on a live resource', () => {
     expect(screen.getByText('SIGN-IN-PAGE')).toBeInTheDocument();
   });
 
+  it.each([
+    [false, 'guest' as const],
+    [true, 'developer' as const],
+    [true, 'admin' as const],
+  ])('importedResource_Authenticated%s_%s_HidesRequestAccess', (isAuthenticated, currentRole) => {
+    mockRepo.setLiveResources([toDesignResource({ ...doc, sheet_id: 's1' })]);
+    useAuthStore.setState({ isAuthenticated, currentRole });
+    renderAt();
+    expect(screen.getByRole('button', { name: 'تنزيل واستخدام' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /طلب وصول/ })).not.toBeInTheDocument();
+  });
+
+  it.each([null, '', '  '])('liveResource_BlankSheetId_%j_StillShowsRequestAccess', (sheet_id) => {
+    mockRepo.setLiveResources([toDesignResource({ ...doc, sheet_id })]);
+    useAuthStore.setState({ isAuthenticated: true, currentRole: 'developer' });
+    renderAt();
+    expect(screen.getByRole('button', { name: /طلب وصول/ })).toBeInTheDocument();
+  });
+
   it('liveResource_StillOffersTheDownloadAndUseTab', () => {
     useAuthStore.setState({ isAuthenticated: true, currentRole: 'developer' });
     renderAt();

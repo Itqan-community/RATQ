@@ -7,6 +7,8 @@ The format is based on Keep a Changelog.
 ## [Unreleased]
 
 ### Changed
+Resources imported from third-party sources no longer offer "Request Approved Access", since no account on the other side can approve it. Resources submitted by users keep the button.
+
 The site and its API moved to quran.tech and api.quran.tech. Sign-in now stays on quran.tech with the session cookie on .quran.tech (everyone signed in before the move signs in once more), and ratq.itqan.dev redirects to quran.tech. api.ratq.itqan.dev keeps answering as an alias for API keys.
 
 Rebranded to Quran Tech Directory / دليل التقنيات القرآنية with a new logo, favicon, app icons and default share image; pages that only run on sample data are hidden on production and return a real 404, beta keeps them (#370)
