@@ -24,4 +24,6 @@ jobs:
           key: ${{ secrets.BETA_DEPLOY_SSH_KEY }}
           # Forced-command key, same as production: the server ignores this and always runs
           # /srv/ratq-repo/deploy-backend.sh on the beta droplet.
+          # The image build alone can pass the action's 10m default, which cuts the script off before the app starts.
+          command_timeout: 30m
           script: /srv/ratq-repo/deploy-backend.sh
