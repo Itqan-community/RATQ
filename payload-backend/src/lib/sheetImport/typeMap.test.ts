@@ -31,6 +31,13 @@ describe('mapResourceType', () => {
     expect(pair('Arabic fonts', 'Fonts')).toBe('font')
   })
 
+  // The sheet renamed row 24's domain to the main spelling; the old one must keep working so a saved snapshot can be re-imported.
+  it.each(["Translation of the Quran's meanings", "Translations of the Quran's meanings"])(
+    'mapResourceType_%s_WebReviewTool_IsTranslation',
+    (content_domain_en) =>
+      expect(mapResourceType({ id: 'x', content_domain_en, resource_type_en: 'Web tool (data review and contribution)' })).toBe('translation'),
+  )
+
   it('throws naming the sheet id for an unknown pair', () => {
     expect(() =>
       mapResourceType({ id: 'S-999', content_domain_en: 'Astrology', resource_type_en: 'API (REST)' }),

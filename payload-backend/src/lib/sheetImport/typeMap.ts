@@ -52,6 +52,7 @@ const TYPE_BY_PAIR: Record<string, ResourceType> = {
   "Translation of the Quran's meanings + audio translation | API (REST) + downloadable files": 'translation',
   "Translation of the Quran's meanings | API (REST) + downloadable files": 'translation',
   "Translation of the Quran's meanings | API (REST)": 'translation',
+  "Translation of the Quran's meanings | Web tool (data review and contribution)": 'translation',
   "Translations of the Quran's meanings | Web tool (data review and contribution)": 'translation',
   'Transliteration / word pronunciation | Web tool (data review and contribution)': 'linguistic',
   'Transliteration | Web tool (data review and contribution)': 'linguistic',
