@@ -247,6 +247,94 @@ describe('importSheet', () => {
     expect(fake.log).toEqual(['begin', 'rollback'])
   })
 
+  const hafsQalun = (o: SheetRow = {}) =>
+    row({ riwayah_ar: 'حفص عن عاصم، قالون عن نافع (صور مصحف)', riwayah_en: 'Hafs from Asim, Qalun from Nafi (mushaf images)', ...o })
+
+  it('importSheet_ImagesOnlyColumns_StoredOnBothLanguageFields', async () => {
+    const fake = makeFake()
+    await importSheet(fake.payload, [hafsQalun({ riwayah_images_only_ar: 'قالون عن نافع', riwayah_images_only_en: 'Qalun from Nafi' })])
+    expect(fake.resource('r1')).toMatchObject({ riwayah_images_only: 'قالون عن نافع', riwayah_images_only_en: 'Qalun from Nafi' })
+  })
+
+  it.each<[string, SheetRow]>([
+    ['arabic images-only name missing from riwayah', { riwayah_images_only_ar: 'ورش عن نافع', riwayah_images_only_en: 'Qalun from Nafi' }],
+    ['english images-only name missing from riwayah', { riwayah_images_only_ar: 'قالون عن نافع', riwayah_images_only_en: 'Warsh from Nafi' }],
+    ['images-only on a row without riwayah', { riwayah_ar: '', riwayah_en: '', riwayah_images_only_ar: 'قالون عن نافع', riwayah_images_only_en: 'Qalun from Nafi' }],
+    ['riwayah part counts differ', { riwayah_en: 'Hafs from Asim' }],
+    ['riwayah english cell empty', { riwayah_en: '' }],
+    ['arabic and english images-only name different riwayat', { riwayah_images_only_ar: 'قالون عن نافع', riwayah_images_only_en: 'Hafs from Asim' }],
+    ['images-only name also listed a second time with text', { riwayah_ar: 'حفص عن عاصم، حفص عن عاصم (نستعليق)', riwayah_en: 'Hafs from Asim, Hafs from Asim (Nastaliq)', riwayah_images_only_ar: 'حفص عن عاصم', riwayah_images_only_en: 'Hafs from Asim' }],
+    ['images-only part counts differ', { riwayah_images_only_ar: 'حفص عن عاصم، قالون عن نافع', riwayah_images_only_en: 'Qalun from Nafi' }],
+  ])('importSheet_%s_AbortsNamingRowWithZeroWrites', async (_name, bad) => {
+    const fake = makeFake()
+    await expect(importSheet(fake.payload, [row({ id: 'ok', name_en: 'Ok' }), hafsQalun({ id: 'bad7', ...bad })])).rejects.toThrow(/bad7[\s\S]*riwayah/)
+    expect(fake.calls).toEqual([])
+    expect(fake.tables.resources).toHaveLength(0)
+  })
+
+  it('importSheet_EveryCopyOfARepeatedNameImagesOnly_IsAccepted', async () => {
+    const fake = makeFake()
+    await importSheet(fake.payload, [
+      hafsQalun({
+        riwayah_ar: 'حفص، حفص (نستعليق)', riwayah_en: 'Hafs, Hafs (Nastaliq)',
+        riwayah_images_only_ar: 'حفص، حفص', riwayah_images_only_en: 'Hafs, Hafs',
+      }),
+    ])
+    expect(fake.tables.resources).toHaveLength(1)
+  })
+
+  it('importSheet_NewRow_ReportsEveryFieldItWouldWrite', async () => {
+    const fake = makeFake()
+    const result = await importSheet(
+      fake.payload,
+      [hafsQalun({ riwayah_images_only_ar: 'قالون عن نافع', riwayah_images_only_en: 'Qalun from Nafi', languages_en: 'Arabic' })],
+      { dryRun: true },
+    )
+    expect(result.changes[0]).toEqual({ sheet_id: 'r1', status: 'published', field: '(new row)', old: null, new: 'اسم' })
+    const written = Object.fromEntries(result.changes.slice(1).map((c) => [c.field, c.new]))
+    expect(written).toMatchObject({
+      riwayah: 'حفص عن عاصم، قالون عن نافع (صور مصحف)',
+      riwayah_images_only: 'قالون عن نافع',
+      riwayah_images_only_en: 'Qalun from Nafi',
+      languages: ['Arabic'],
+      license: 'مفتوح',
+    })
+    expect(result.changes.every((c) => c.sheet_id === 'r1' && c.old === null)).toBe(true)
+    // Empty cells are not writes worth reviewing.
+    expect(result.changes.filter((c) => c.new === null || (Array.isArray(c.new) && c.new.length === 0))).toEqual([])
+  })
+
+  it('importSheet_DryRun_ReportsEveryFieldChangeDraftsIncludedAndWritesNothing', async () => {
+    const fake = makeFake()
+    await importSheet(fake.payload, [row({ id: 'r1', riwayah_ar: 'حفص', riwayah_en: 'Hafs' }), row({ id: 'r2', name_en: 'B' })])
+    fake.resource('r1').status = 'draft'
+    const before = structuredClone(fake.tables)
+
+    const result = await importSheet(
+      fake.payload,
+      [row({ id: 'r1', riwayah_ar: 'حفص عن عاصم', riwayah_en: 'Hafs from Asim' }), row({ id: 'r2', name_en: 'B' }), row({ id: 'r3', name_en: 'C' })],
+      { dryRun: true },
+    )
+
+    expect(result.changes.filter((c) => c.sheet_id !== 'r3' || c.field === '(new row)')).toEqual([
+      { sheet_id: 'r1', status: 'draft', field: 'riwayah', old: 'حفص', new: 'حفص عن عاصم' },
+      { sheet_id: 'r1', status: 'draft', field: 'riwayah_en', old: 'Hafs', new: 'Hafs from Asim' },
+      { sheet_id: 'r3', status: 'published', field: '(new row)', old: null, new: 'اسم' },
+    ])
+    expect(fake.tables).toEqual(before)
+  })
+
+  it('importSheet_UnchangedRerunOfDraftRow_ReportsNoChangesAndStaysDraft', async () => {
+    const fake = makeFake()
+    await importSheet(fake.payload, [row()])
+    fake.resource('r1').status = 'draft'
+
+    const result = await importSheet(fake.payload, [row()])
+
+    expect(result).toMatchObject({ created: 0, updated: 0, unchanged: 1, changes: [] })
+    expect(fake.resource('r1').status).toBe('draft')
+  })
+
   it('suffixes colliding slugs without touching existing resources', async () => {
     const existing = { id: 1, slug: 'name-one', name: 'old', sheet_id: null }
     const fake = makeFake({ resources: [existing] })

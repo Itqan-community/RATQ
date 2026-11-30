@@ -230,6 +230,7 @@ export interface Resource {
   sheet_id?: string;
   content_domain?: Bilingual;
   riwayah?: Bilingual;
+  riwayah_images_only?: Bilingual;
   source_languages?: string[];
   smallest_unit?: Bilingual;
   query_units?: Bilingual;

@@ -7,7 +7,7 @@ import { ItqanBadge } from '@/components/ui/ItqanBadge';
 import { LicenseBadge } from '@/components/ui/LicenseBadge';
 import { AccessBadge } from '@/components/ui/AccessBadge';
 import { RatingStars } from '@/components/ui/RatingStars';
-import { ArrowLeft, Package, Download } from 'lucide-react';
+import { ArrowLeft, Package, Download, Image as ImageIcon } from 'lucide-react';
 import { clsx } from 'clsx';
 import { ResourceAppBadges } from '@/components/resources/ResourceAppBadges';
 import { getAppsUsingResource } from '@/lib/appEcosystem';
@@ -21,6 +21,8 @@ export interface ResourceCardProps {
   showEnglishTitle?: boolean;
   isCompact?: boolean;
   showAppUsages?: boolean;
+  // The riwayah being filtered on is offered here as mushaf images only, with no text.
+  imagesOnly?: boolean;
 }
 
 interface ResourceCardTitleProps {
@@ -102,12 +104,23 @@ const ResourceCardTitle: React.FC<ResourceCardTitleProps> = ({
   );
 };
 
+const ImagesOnlyTag: React.FC = () => {
+  const { t } = useTranslation('site');
+  return (
+    <span className="inline-flex items-center gap-1 text-[11px] font-semibold rounded-full px-2 py-0.5 bg-gold-100 text-gold-900 border border-gold-300">
+      <ImageIcon className="w-3 h-3 shrink-0" aria-hidden="true" />
+      {t('card.images_only')}
+    </span>
+  );
+};
+
 export const ResourceCard: React.FC<ResourceCardProps> = ({
   resource,
   viewMode = 'grid',
   showEnglishTitle = false,
   isCompact = false,
   showAppUsages = true,
+  imagesOnly = false,
 }) => {
   const { t, i18n } = useTranslation('site');
   const loc = localizeResource(resource, i18n.language === 'en' ? 'en' : 'ar');
@@ -127,6 +140,12 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
         )}
       >
         <div className="flex-1 min-w-0">
+          {imagesOnly && (
+            <div className="mb-1.5">
+              <ImagesOnlyTag />
+            </div>
+          )}
+
           {/* Header: Title */}
           <div className="mb-1.5">
             <ResourceCardTitle
@@ -188,6 +207,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
             <ItqanBadge level={resource.itqan_level} size="sm" />
             {(resource.access_level !== 'open' || isOpenAccess(resource)) && <AccessBadge level={resource.access_level} />}
             {hasLicenseBadge(resource) && <LicenseBadge licenseId={resource.license_id} spdx={resource.license_spdx} />}
+            {imagesOnly && <ImagesOnlyTag />}
           </div>
 
           {resource.latest_version && (

@@ -34,5 +34,10 @@ if (values.rollback) {
   console.table(table)
 
   const result = await importSheet(payload, rows, { dryRun: values['dry-run'] })
-  console.log(`${values['dry-run'] ? 'Dry run (nothing written)' : 'Imported'}: ${rows.length} rows`, result)
+  const { changes, ...counts } = result
+  // One line per change, in sheet order, so two reports can be filtered on the CHANGE prefix and diffed.
+  for (const c of changes) {
+    console.log(['CHANGE', c.sheet_id, c.status, c.field, JSON.stringify(c.old), JSON.stringify(c.new)].join('\t'))
+  }
+  console.log(`${values['dry-run'] ? 'Dry run (nothing written)' : 'Imported'}: ${rows.length} rows, ${changes.length} changes`, counts)
 }
