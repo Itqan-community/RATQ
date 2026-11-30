@@ -16,7 +16,11 @@ import {
   parseCatalogQuery,
   publisherKey,
   publisherOptions,
+  resolveRiwayat,
+  riwayahKeys,
   riwayahOptions,
+  showImagesOnly,
+  stripNotes,
   sortResources,
   withQuery,
 } from '@/lib/catalogQuery';
@@ -238,5 +242,102 @@ describe('sheet facets', () => {
   });
   it('hasApiOptions_OnlyYesNoPlannedInThatOrder_IframeExcluded', () => {
     expect(hasApiOptions([...all, res({ has_api: 'planned' })]).map((o) => o.key)).toEqual(['yes', 'no', 'planned']);
+  });
+});
+
+describe('riwayah facet', () => {
+  const HAFS = 'حفص عن عاصم';
+  const QALUN = 'قالون عن نافع';
+  const WARSH = 'ورش عن نافع';
+  const both = res({
+    id: 'both',
+    riwayah: { ar: `${HAFS}، ${QALUN} (صور مصحف)`, en: 'Hafs from Asim, Qalun from Nafi (mushaf images)' },
+    riwayah_images_only: { ar: QALUN, en: 'Qalun from Nafi' },
+  });
+  const hafs = res({ id: 'hafs', riwayah: { ar: HAFS, en: 'Hafs from Asim' } });
+
+  // Same cases as payload-backend/src/lib/sheetImport/parse.test.ts: the importer splits riwayah cells by this rule too.
+  it.each([
+    ['حفص عن عاصم (نستعليق)', 'حفص عن عاصم'],
+    ['قالون (صور مصحف)', 'قالون'],
+    ['Hafs (a) (b)', 'Hafs'],
+    ['Hafs (text (Uthmani), in the response)', 'Hafs'],
+    ['(صور مصحف)', ''],
+    ['Hafs (unclosed', 'Hafs (unclosed'],
+    ['Hafs) stray', 'Hafs) stray'],
+    ['Hafs)', 'Hafs)'],
+    ['Hafs (Asim) text', 'Hafs (Asim) text'],
+  ])('stripNotes(%j) is %j', (value, want) => expect(stripNotes(value)).toBe(want));
+
+  it('riwayahKeys_Separators_SplitOutsideBracketsOnly', () => {
+    expect(riwayahKeys(res({ riwayah: { ar: 'حفص، قالون (صور مصحف, نسخة); ورش,شعبة' } }))).toEqual(['حفص', 'قالون', 'ورش', 'شعبة']);
+  });
+  it('riwayahKeys_SameNameAfterStripping_CountedOnce', () => {
+    const r = res({ riwayah: { ar: `${HAFS}، ${HAFS} (نستعليق)` } });
+    expect(riwayahKeys(r)).toEqual([HAFS]);
+    expect(riwayahOptions([r], false)).toEqual([{ key: HAFS, label: HAFS, count: 1 }]);
+  });
+  it.each(['', 'Not stated', 'Not applicable', 'Not specified', 'Not applicable (images)', 'غير مذكورة', 'غير منطبق', 'غير محدد'])(
+    'riwayahOptions_Placeholder %j_CreatesNoOption',
+    (v) => expect(riwayahOptions([res({ riwayah: { ar: v, en: v } })], false)).toEqual([]),
+  );
+  it('riwayahOptions_MultiRiwayahResource_CountedUnderEach', () => {
+    const six = res({ riwayah: { ar: 'أ، ب، ج، د، هـ، و' } });
+    expect(riwayahOptions([six], false).map((o) => o.count)).toEqual([1, 1, 1, 1, 1, 1]);
+    expect(Object.fromEntries(riwayahOptions([both, hafs], false).map((o) => [o.key, o.count]))).toEqual({ [HAFS]: 2, [QALUN]: 1 });
+  });
+  it('matchesFacet_SeveralRiwayat_MatchesAny', () => {
+    expect(matchesFacet(riwayahKeys(both), [WARSH, QALUN])).toBe(true);
+    expect(matchesFacet(riwayahKeys(hafs), [WARSH, QALUN])).toBe(false);
+  });
+  it('riwayahOptions_EnglishUi_LabelsByPosition', () => {
+    expect(riwayahOptions([both], true)).toEqual([
+      { key: HAFS, label: 'Hafs from Asim', count: 1 },
+      { key: QALUN, label: 'Qalun from Nafi', count: 1 },
+    ]);
+  });
+  it('riwayahOptions_PartCountMismatch_FallsBackToArabicUnlessAnotherResourceHasTheEnglish', () => {
+    const bad = res({ riwayah: { ar: `${HAFS}، ${WARSH}`, en: 'Hafs from Asim' } });
+    expect(riwayahOptions([bad], true).map((o) => o.label).sort()).toEqual([HAFS, WARSH].sort());
+    expect(riwayahOptions([bad, hafs], true).find((o) => o.key === HAFS)?.label).toBe('Hafs from Asim');
+  });
+  it('riwayahOptions_EnglishSpellingsDiffer_MostCommonWinsInAnyOrder', () => {
+    const spelled = (en: string) => res({ riwayah: { ar: HAFS, en } });
+    const list = [spelled('Hafs'), spelled('Hafs from Asim'), spelled('Hafs from Asim')];
+    expect(riwayahOptions(list, true)[0].label).toBe('Hafs from Asim');
+    expect(riwayahOptions([...list].reverse(), true)[0].label).toBe('Hafs from Asim');
+    const tie = [spelled('B'), spelled('A')];
+    expect([riwayahOptions(tie, true)[0].label, riwayahOptions([...tie].reverse(), true)[0].label]).toEqual(['A', 'A']);
+  });
+  it('riwayahOptions_EnglishOnlyCell_UsesEnglishAsKey', () => {
+    expect(riwayahOptions([res({ riwayah: { en: 'Hafs, Warsh' } })], false).map((o) => o.key)).toEqual(['Hafs', 'Warsh']);
+  });
+
+  const keys = [HAFS, QALUN, WARSH, 'الدوري عن أبي عمرو', 'الدوري عن الكسائي'];
+  it.each<[string, string[], string[]]>([
+    ['full name', [HAFS], [HAFS]],
+    ['short name', ['حفص'], [HAFS]],
+    ['old combined cell with a note', ['حفص، قالون (صور مصحف)'], [HAFS, QALUN]],
+    ['short name starting two full names', ['الدوري'], []],
+    ['part of a word', ['حف'], []],
+    ['garbage', ['nonsense', ''], []],
+    ['garbage beside a good value', ['nonsense', 'ورش'], [WARSH]],
+    ['two old values naming one riwayah', ['حفص', HAFS], [HAFS]],
+  ])('resolveRiwayat_%s', (_name, selected, want) => expect(resolveRiwayat(selected, keys)).toEqual(want));
+  it('resolveRiwayat_ExactShortNameStillStored_WinsOverPrefix', () => {
+    expect(resolveRiwayat(['حفص'], ['حفص', HAFS])).toEqual(['حفص']);
+  });
+
+  it.each<[string, string[], boolean]>([
+    ['images-only riwayah selected', [QALUN], true],
+    ['text riwayah selected', [HAFS], false],
+    ['images and text both selected', [QALUN, HAFS], false],
+    ['images selected beside one the card lacks', [QALUN, WARSH], true],
+    ['nothing selected', [], false],
+    ['no selected riwayah on the card', [WARSH], false],
+  ])('showImagesOnly_%s', (_name, selected, want) => expect(showImagesOnly(both, selected)).toBe(want));
+  it('showImagesOnly_MissingField_NeverTags', () => {
+    expect(showImagesOnly(hafs, [HAFS])).toBe(false);
+    expect(showImagesOnly(res({}), [HAFS])).toBe(false);
   });
 });

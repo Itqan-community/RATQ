@@ -89,6 +89,7 @@ const shortStringList = (value: unknown) =>
 export const bilingual = [
   'content_domain',
   'riwayah',
+  'riwayah_images_only',
   'smallest_unit',
   'query_units',
   'numbering_reference',

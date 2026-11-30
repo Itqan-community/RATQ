@@ -59,6 +59,7 @@
     "approval_note": "This resource needs approval from the publisher <b>({{name}})</b> before an API key is issued."
   },
   "card": {
+    "images_only": "Mushaf images only",
     "details": "Details",
     "title_tooltip": "Resource title: {{title}}"
   },

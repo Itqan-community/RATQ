@@ -28,6 +28,7 @@ const TWINNED = [
   'short_description',
   'content_domain',
   'riwayah',
+  'riwayah_images_only',
   'smallest_unit',
   'query_units',
   'numbering_reference',
@@ -52,7 +53,7 @@ describe('Resources sheet-import fields', () => {
     expect(slugify('  Quran Tech!  ')).toBe('quran-tech')
   })
 
-  it.each([...PLAIN, ...URL_FIELDS, ...TWINNED.map((n) => `${n}_en`), 'content_domain', 'riwayah', 'smallest_unit', 'query_units', 'numbering_reference', 'authentication', 'rate_limits', 'attribution', 'scholarly_review'])(
+  it.each([...PLAIN, ...URL_FIELDS, ...TWINNED.map((n) => `${n}_en`), 'content_domain', 'riwayah', 'riwayah_images_only', 'smallest_unit', 'query_units', 'numbering_reference', 'authentication', 'rate_limits', 'attribution', 'scholarly_review'])(
     '%s exists and is optional',
     (name) => {
       expect(field(name)).toBeDefined()

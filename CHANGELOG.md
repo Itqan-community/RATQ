@@ -6,6 +6,9 @@ The format is based on Keep a Changelog.
 
 ## [Unreleased]
 
+### Fixed
+The riwayah filter now lists each riwayah once, so a resource that covers several shows up under every one of them. Older filter links keep working. While a riwayah is selected, resources that only offer mushaf images for it are tagged.
+
 ### Changed
 Resources imported from third-party sources no longer offer "Request Approved Access", since no account on the other side can approve it. Resources submitted by users keep the button.
 

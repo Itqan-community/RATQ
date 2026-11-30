@@ -43,6 +43,7 @@ export interface PayloadResourceDoc {
   description_en?: string | null;
   content_domain?: string | null; content_domain_en?: string | null;
   riwayah?: string | null; riwayah_en?: string | null;
+  riwayah_images_only?: string | null; riwayah_images_only_en?: string | null;
   smallest_unit?: string | null; smallest_unit_en?: string | null;
   query_units?: string | null; query_units_en?: string | null;
   numbering_reference?: string | null; numbering_reference_en?: string | null;
@@ -172,6 +173,7 @@ export function toDesignResource(doc: PayloadResourceDoc): Resource {
     description_en: text(doc.description_en),
     content_domain: bilingual(doc.content_domain, doc.content_domain_en),
     riwayah: bilingual(doc.riwayah, doc.riwayah_en),
+    riwayah_images_only: bilingual(doc.riwayah_images_only, doc.riwayah_images_only_en),
     source_languages: strings(doc.languages).length ? strings(doc.languages) : undefined,
     smallest_unit: bilingual(doc.smallest_unit, doc.smallest_unit_en),
     query_units: bilingual(doc.query_units, doc.query_units_en),

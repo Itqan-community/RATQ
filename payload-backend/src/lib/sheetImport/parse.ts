@@ -10,6 +10,8 @@ const PLACEHOLDERS = new Set([
 export const REQUIRED_COLUMNS = [
   'id', 'source_ar', 'source_en', 'name_ar', 'name_en', 'description_ar', 'description_en', 'main_url',
   'resource_type_en', 'content_domain_en', 'has_api_en', 'status_en', 'license_ar', 'license_en',
+  // Without these an import would silently drop which riwayat are images only.
+  'riwayah_images_only_ar', 'riwayah_images_only_en',
 ]
 
 export function cleanCell(value: string): string | null {
@@ -35,6 +37,26 @@ export function splitMulti(value: string): string[] {
   out.push(cur)
   return out.map((s) => s.trim()).filter(Boolean)
 }
+
+// Drops the bracketed notes that end a name ("حفص عن عاصم (نستعليق)"). Unbalanced brackets are left alone.
+export function stripNotes(value: string): string {
+  let v = value.trim()
+  while (v.endsWith(')')) {
+    let depth = 0
+    let i = v.length - 1
+    for (; i >= 0; i--) {
+      if (v[i] === ')') depth++
+      else if (v[i] === '(' && --depth === 0) break
+    }
+    if (i < 0) break
+    v = v.slice(0, i).trim()
+  }
+  return v
+}
+
+// The riwayah names a cell lists. The frontend splits by the same rule (src/lib/catalogQuery.ts): keep them in step.
+export const riwayahNames = (value: string | null): string[] =>
+  splitMulti(value ?? '').map(stripNotes).filter((n) => cleanCell(n) !== null)
 
 // RFC 4180: quoted fields may hold commas, doubled quotes and newlines.
 function parseCsv(text: string): string[][] {

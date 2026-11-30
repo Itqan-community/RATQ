@@ -150,7 +150,6 @@ export interface FacetOption { key: string; label: string; count: number }
 
 const bilingualKey = (b?: Bilingual) => (b?.ar || b?.en ? [(b.ar || b.en)!] : []);
 export const domainKeys = (r: Resource) => bilingualKey(r.content_domain);
-export const riwayahKeys = (r: Resource) => bilingualKey(r.riwayah);
 export const languageKeys = (r: Resource) => r.source_languages ?? [];
 export const hasApiKeys = (r: Resource) => (r.has_api ? [r.has_api] : []);
 
@@ -169,7 +168,6 @@ function facetOptions(list: Resource[], keysOf: (r: Resource) => string[], label
 }
 
 export const domainOptions = (list: Resource[], en: boolean) => facetOptions(list, domainKeys, (r, k) => pickText(r.content_domain, en) ?? k, en);
-export const riwayahOptions = (list: Resource[], en: boolean) => facetOptions(list, riwayahKeys, (r, k) => pickText(r.riwayah, en) ?? k, en);
 export const languageOptions = (list: Resource[], en: boolean) => facetOptions(list, languageKeys, (_, k) => languageName(k, en), en);
 
 // Yes/No/Planned only ('iframe' is an embed detail, not something a visitor filters by); label is the translation key suffix.
@@ -178,3 +176,98 @@ export const hasApiOptions = (list: Resource[]) =>
   facetOptions(list, hasApiKeys, (_, k) => k, false)
     .filter((o) => HAS_API_FILTER.includes(o.key))
     .sort((a, b) => HAS_API_FILTER.indexOf(a.key) - HAS_API_FILTER.indexOf(b.key));
+
+// Riwayah: one cell can list several, each with a bracketed note, so a cell is split into one option per riwayah.
+// The split and the note stripping repeat the sheet importer's rule (payload-backend/src/lib/sheetImport/parse.ts,
+// a separate package that validates cells by it): keep them in step.
+function splitList(value: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let cur = '';
+  for (const ch of value) {
+    if (ch === '(') depth++;
+    if (ch === ')') depth = Math.max(0, depth - 1);
+    if (depth === 0 && (ch === ',' || ch === ';' || ch === '،')) {
+      out.push(cur);
+      cur = '';
+    } else cur += ch;
+  }
+  out.push(cur);
+  return out.map((s) => s.trim()).filter(Boolean);
+}
+
+export function stripNotes(value: string): string {
+  let v = value.trim();
+  while (v.endsWith(')')) {
+    let depth = 0;
+    let i = v.length - 1;
+    for (; i >= 0; i--) {
+      if (v[i] === ')') depth++;
+      else if (v[i] === '(' && --depth === 0) break;
+    }
+    if (i < 0) break;
+    v = v.slice(0, i).trim();
+  }
+  return v;
+}
+
+// The importer's "no data" cells (PLACEHOLDERS in parse.ts), checked again after stripping so that
+// "Not applicable (...)" or a hand-entered placeholder never becomes a riwayah.
+const NO_RIWAYAH = new Set([
+  '', 'not stated', 'not available', 'not applicable', 'to be completed', 'not specified',
+  'غير مذكورة', 'غير مذكور', 'غير متوفر', 'غير منطبق', 'يُستكمل', 'غير محدد',
+]);
+const isRiwayah = (name: string) => !NO_RIWAYAH.has(name.toLowerCase());
+const riwayahNames = (value = '') => splitList(value).map(stripNotes).filter(isRiwayah);
+
+// The Arabic name is the key; the English name is the item in the same position, used only when both cells list as many.
+function riwayahParts(r: Resource): { key: string; en?: string }[] {
+  const items = splitList(r.riwayah?.ar || r.riwayah?.en || '');
+  const english = splitList(r.riwayah?.en ?? '');
+  const paired = english.length === items.length;
+  const byKey = new Map<string, { key: string; en?: string }>();
+  items.forEach((item, i) => {
+    const key = stripNotes(item);
+    if (isRiwayah(key) && !byKey.has(key)) byKey.set(key, { key, en: paired ? stripNotes(english[i]) || undefined : undefined });
+  });
+  return [...byKey.values()];
+}
+
+export const riwayahKeys = (r: Resource) => riwayahParts(r).map((p) => p.key);
+
+export function riwayahOptions(list: Resource[], en: boolean): FacetOption[] {
+  const byKey = new Map<string, { count: number; spellings: Map<string, number> }>();
+  for (const r of list) {
+    for (const part of riwayahParts(r)) {
+      const o = byKey.get(part.key) ?? { count: 0, spellings: new Map<string, number>() };
+      o.count += 1;
+      if (part.en) o.spellings.set(part.en, (o.spellings.get(part.en) ?? 0) + 1);
+      byKey.set(part.key, o);
+    }
+  }
+  return [...byKey]
+    .map(([key, { count, spellings }]) => {
+      // Most common English spelling, ties alphabetical, so the label never depends on catalog order.
+      const [common] = [...spellings].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'en'));
+      return { key, label: (en && common?.[0]) || key, count };
+    })
+    .sort((a, b) => a.label.localeCompare(b.label, en ? 'en' : 'ar'));
+}
+
+// Maps URL values, old whole-cell links included, onto today's options: an exact name, else the only name that starts
+// with it at a word boundary. Anything unknown or ambiguous is dropped, so a stale link never hides everything.
+export function resolveRiwayat(selected: string[], optionKeys: string[]): string[] {
+  const resolved = selected.flatMap(riwayahNames).flatMap((name) => {
+    if (optionKeys.includes(name)) return [name];
+    const starting = optionKeys.filter((k) => k.startsWith(`${name} `));
+    return starting.length === 1 ? starting : [];
+  });
+  return [...new Set(resolved)];
+}
+
+// True when every selected riwayah this resource matches is offered as mushaf images only, with no text.
+export function showImagesOnly(r: Resource, selected: string[]): boolean {
+  const matched = riwayahKeys(r).filter((k) => selected.includes(k));
+  const images = riwayahNames(r.riwayah?.ar ? r.riwayah_images_only?.ar : r.riwayah_images_only?.en);
+  return matched.length > 0 && matched.every((k) => images.includes(k));
+}
