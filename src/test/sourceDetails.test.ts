@@ -28,6 +28,11 @@ describe('sourceRows', () => {
     expect(val(r, 'attribution')).toBe('عربي');
     expect(val(r, 'review', true)).toBe('مراجعة');
   });
+  it('sourceRows_Riwayah_KeepsFullCellTextWithNotes', () => {
+    const r = res({ sheet_id: 'S', riwayah: { ar: 'حفص عن عاصم، قالون عن نافع (صور مصحف)', en: 'Hafs from Asim, Qalun from Nafi (mushaf images)' } });
+    expect(val(r, 'riwayah')).toBe('حفص عن عاصم، قالون عن نافع (صور مصحف)');
+    expect(val(r, 'riwayah', true)).toBe('Hafs from Asim, Qalun from Nafi (mushaf images)');
+  });
   it('sourceRows_ListsJoinedAndUrlsFlagged', () => {
     const r = res({ sheet_id: 'S', source_languages: ['Arabic', 'English'], download_url: 'https://d.test' });
     expect(val(r, 'languages', true)).toBe('Arabic, English');

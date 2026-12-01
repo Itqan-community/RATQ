@@ -166,7 +166,7 @@ describe('toDesignResource', () => {
   it('toDesignResource_SheetFields_MapsBilingualApiAndLists', () => {
     const r = toDesignResource({
       ...doc, sheet_id: 'S1', name_en: ' English name ', short_description_en: 'Short en', description_en: 'Long en',
-      content_domain: 'تفسير', content_domain_en: 'Tafsir', riwayah: 'حفص', riwayah_en: '',
+      content_domain: 'تفسير', content_domain_en: 'Tafsir', riwayah: 'حفص', riwayah_en: '', riwayah_images_only: ' حفص ', riwayah_images_only_en: 'Hafs',
       languages: ['Arabic', 5, ' '], tags: ['a', 'b'], has_api: 'yes',
       base_url: 'https://api.test', api_key_url: 'javascript:1', authentication: 'Key', rate_limits_en: '10/s',
       data_formats: ['JSON'], download_url: 'https://d.test', repository: 'ftp://x', license_en: 'CC BY',
@@ -175,6 +175,7 @@ describe('toDesignResource', () => {
     expect([r.sheet_id, r.title_en, r.summary_en, r.description_en]).toEqual(['S1', 'English name', 'Short en', 'Long en']);
     expect(r.content_domain).toEqual({ ar: 'تفسير', en: 'Tafsir' });
     expect(r.riwayah).toEqual({ ar: 'حفص', en: undefined });
+    expect(r.riwayah_images_only).toEqual({ ar: 'حفص', en: 'Hafs' });
     expect(r.source_languages).toEqual(['Arabic']);
     expect(r.tags).toEqual(['a', 'b']);
     expect(r.has_api).toBe('yes');

@@ -24,6 +24,8 @@ import {
   parseCatalogQuery,
   publisherKey,
   publisherOptions,
+  resolveRiwayat,
+  showImagesOnly,
   riwayahKeys,
   riwayahOptions,
   sortResources,
@@ -184,7 +186,7 @@ export const Catalog: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const allResources = useMemo(() => mockRepo.getResources(), []);
   const query = useMemo(() => parseCatalogQuery(searchParams), [searchParams]);
-  const { search: searchQuery, types: selectedTypes, licenses: selectedLicenseValues, publishers: selectedPublishers, domains, riwayat, languages, hasApi, sort } = query;
+  const { search: searchQuery, types: selectedTypes, licenses: selectedLicenseValues, publishers: selectedPublishers, domains, languages, hasApi, sort } = query;
   // Back/Forward or a link changing ?search updates the box; typing replaces the entry so history is not flooded.
   const [searchDraft, setSearchDraft] = useState(searchQuery);
   useEffect(() => setSearchDraft(searchQuery), [searchQuery]);
@@ -227,6 +229,8 @@ export const Catalog: React.FC = () => {
     }),
     [allResources, en],
   );
+  // The URL may hold short or whole-cell values from older links: match, count and tick boxes on the resolved names.
+  const riwayat = useMemo(() => resolveRiwayat(query.riwayat, facets.riwayat.map((o) => o.key)), [query, facets]);
   const facetCount = domains.length + riwayat.length + languages.length + hasApi.length;
   // A license row counts once however many raw values it stores in the URL.
   const selectedLicenseRows = CC_LICENSE_ROWS.filter((row) => row.values.some((v) => selectedLicenseValues.includes(v))).length;
@@ -911,6 +915,7 @@ export const Catalog: React.FC = () => {
                               viewMode="grid"
                               isCompact={isCompact}
                               showAppUsages={true}
+                              imagesOnly={showImagesOnly(resource, riwayat)}
                             />
                           </div>
                         ))}
@@ -949,7 +954,7 @@ export const Catalog: React.FC = () => {
             </div>
 
             <div className="p-5 overflow-y-auto flex-1">
-              <ResourceFilters url={{ query, onChange: updateQuery, publishers, ...facets }} />
+              <ResourceFilters url={{ query: { ...query, riwayat }, onChange: updateQuery, publishers, ...facets }} />
             </div>
 
             <div className="p-4 border-t border-border bg-subtle/30 flex items-center justify-between gap-3">

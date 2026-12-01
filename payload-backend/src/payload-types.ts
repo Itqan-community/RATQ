@@ -271,6 +271,7 @@ export interface Resource {
   description_en?: string | null;
   content_domain?: string | null;
   riwayah?: string | null;
+  riwayah_images_only?: string | null;
   smallest_unit?: string | null;
   query_units?: string | null;
   numbering_reference?: string | null;
@@ -280,6 +281,7 @@ export interface Resource {
   scholarly_review?: string | null;
   content_domain_en?: string | null;
   riwayah_en?: string | null;
+  riwayah_images_only_en?: string | null;
   smallest_unit_en?: string | null;
   query_units_en?: string | null;
   numbering_reference_en?: string | null;
@@ -618,6 +620,7 @@ export interface ResourcesSelect<T extends boolean = true> {
   description_en?: T;
   content_domain?: T;
   riwayah?: T;
+  riwayah_images_only?: T;
   smallest_unit?: T;
   query_units?: T;
   numbering_reference?: T;
@@ -627,6 +630,7 @@ export interface ResourcesSelect<T extends boolean = true> {
   scholarly_review?: T;
   content_domain_en?: T;
   riwayah_en?: T;
+  riwayah_images_only_en?: T;
   smallest_unit_en?: T;
   query_units_en?: T;
   numbering_reference_en?: T;

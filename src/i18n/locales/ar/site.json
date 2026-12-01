@@ -59,6 +59,7 @@
     "approval_note": "هذا المورد يتطلب موافقة الناشر <b>({{name}})</b> قبل إصدار مفتاح الـ API."
   },
   "card": {
+    "images_only": "صور مصحف فقط",
     "details": "التفاصيل",
     "title_tooltip": "عنوان المورد: {{title}}"
   },

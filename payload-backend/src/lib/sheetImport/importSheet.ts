@@ -3,14 +3,15 @@ import type { Payload, PayloadRequest } from 'payload'
 import { bilingual, slugify } from '../../collections/Resources'
 import type { Resource } from '../../payload-types'
 import { CMS_OWNED_SHEET_IDS } from './cmsOwned'
-import { cleanCell, splitMulti, type SheetRow } from './parse'
+import { cleanCell, riwayahNames, splitMulti, stripNotes, type SheetRow } from './parse'
 import { shortDescription } from './shortDescription'
 import { mapResourceType } from './typeMap'
 
 // Not routable, so a system account can never receive mail or be reached by a password reset.
 const SYSTEM_EMAIL_DOMAIN = 'sources.quran.tech.invalid'
 
-export type ImportResult = { created: number; updated: number; unchanged: number; usersCreated: number }
+export type FieldChange = { sheet_id: string; status: string; field: string; old: unknown; new: unknown }
+export type ImportResult = { created: number; updated: number; unchanged: number; usersCreated: number; changes: FieldChange[] }
 
 const cell = (row: SheetRow, key: string) => cleanCell(row[key] ?? '')
 
@@ -41,6 +42,34 @@ const languagesOf = (value: string): string[] => [
   ...new Set(splitMulti(value).filter((t) => !/^(left|right)-to-(left|right)$/i.test(t)).map((t) => t.replace(/\s*\([a-z]{2,3}\)$/i, ''))),
 ]
 
+// English riwayah names are matched to Arabic ones by position, and an images-only name that matches no riwayah would
+// leave that riwayah shown as if its text were available.
+function checkRiwayah(row: SheetRow, fail: (msg: string) => Error) {
+  for (const name of ['riwayah', 'riwayah_images_only']) {
+    if (splitMulti(row[`${name}_ar`] ?? '').length !== splitMulti(row[`${name}_en`] ?? '').length) {
+      throw fail(`${name}_ar and ${name}_en list a different number of items`)
+    }
+  }
+  for (const lang of ['ar', 'en']) {
+    const listed = riwayahNames(cell(row, `riwayah_${lang}`))
+    const images = riwayahNames(cell(row, `riwayah_images_only_${lang}`))
+    const missing = images.filter((n) => !listed.includes(n))
+    if (missing.length) throw fail(`riwayah_images_only_${lang} names "${missing.join('", "')}", not found in riwayah_${lang}`)
+    // The catalog tags by name, so a name listed twice ("Hafs, Hafs (Nastaliq)") is images only for every copy or none.
+    const times = (list: string[], name: string) => list.filter((n) => n === name).length
+    const partly = images.find((n) => times(images, n) !== times(listed, n))
+    if (partly) throw fail(`riwayah_images_only_${lang} must list "${partly}" as many times as riwayah_${lang} does`)
+  }
+  // Each images-only item must be the same riwayah in both languages: the pair has to sit at one position in the riwayah cells.
+  const items = (key: string) => splitMulti(row[key] ?? '').map(stripNotes)
+  const [ar, en, imagesEn] = [items('riwayah_ar'), items('riwayah_en'), items('riwayah_images_only_en')]
+  items('riwayah_images_only_ar').forEach((name, i) => {
+    if (!ar.some((a, j) => a === name && en[j] === imagesEn[i])) {
+      throw fail(`riwayah_images_only_ar and riwayah_images_only_en name different riwayat ("${name}" / "${imagesEn[i]}")`)
+    }
+  })
+}
+
 function prepare(row: SheetRow) {
   const id = cell(row, 'id')
   const fail = (msg: string) => new Error(`Sheet row ${id ?? '(no id)'}: ${msg}`)
@@ -52,6 +81,7 @@ function prepare(row: SheetRow) {
   const source = cell(row, 'source_en') ?? cell(row, 'source_ar')
   if (!name || !description) throw fail('name and description are both empty')
   if (!source || !slugify(source)) throw fail('source is empty')
+  checkRiwayah(row, fail)
 
   const fields = {
     sheet_id: id,
@@ -108,7 +138,7 @@ export async function importSheet(payload: Payload, rows: SheetRow[], { dryRun =
 
   // A dry run does every write for real (so validation is real) and then rolls the transaction back.
   return inTransaction(payload, !dryRun, async (req) => {
-    const result: ImportResult = { created: 0, updated: 0, unchanged: 0, usersCreated: 0 }
+    const result: ImportResult = { created: 0, updated: 0, unchanged: 0, usersCreated: 0, changes: [] }
     const owners = new Map<string, { id: number }>()
 
     async function systemUser(displayName: string) {
@@ -163,6 +193,9 @@ export async function importSheet(payload: Payload, rows: SheetRow[], { dryRun =
           )
           if (Object.keys(changed).length === 0) result.unchanged++
           else {
+            for (const [field, value] of Object.entries(changed)) {
+              result.changes.push({ sheet_id: id, status: String(current.status), field, old: current[field] ?? null, new: value ?? null })
+            }
             await payload.update({ collection: 'resources', id: current.id, data: changed, depth: 0, overrideAccess: true, req })
             result.updated++
           }
@@ -179,6 +212,11 @@ export async function importSheet(payload: Payload, rows: SheetRow[], { dryRun =
           overrideAccess: true,
           req,
         })
+        const status = fields.status ?? 'published'
+        const written = Object.entries(fields).filter(([, v]) => v != null && !(Array.isArray(v) && v.length === 0))
+        for (const [field, value] of [['(new row)', fields.name], ...written]) {
+          result.changes.push({ sheet_id: id, status, field: String(field), old: null, new: value })
+        }
         result.created++
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error)

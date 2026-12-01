@@ -49,4 +49,6 @@ jobs:
           # DEPLOY_SSH_KEY is a forced-command key (authorized_keys
           # `command=`): the server ignores whatever is sent here and always
           # runs /srv/ratq-repo/deploy-backend.sh instead.
+          # The image build alone can pass the action's 10m default, which cuts the script off before the app starts.
+          command_timeout: 30m
           script: /srv/ratq-repo/deploy-backend.sh
