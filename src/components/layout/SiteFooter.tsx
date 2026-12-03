@@ -52,8 +52,8 @@ export const SiteFooter: React.FC = () => {
             </ul>
           </div>
 
-          {/* Col 2: Standards & Dev */}
-          <div>
+          {/* Col 2: Standards & Dev (every link in it is hidden on production) */}
+          {!isHiddenRoute('/standards') && <div>
             <h4 className="text-xs font-bold text-fg uppercase tracking-wider mb-3">{t('site:footer.standard')}</h4>
             <ul className="flex flex-col gap-2 text-xs text-fg-muted [&>li:empty]:hidden">
               <li><Link to="/standards" className="hover:text-fg transition-colors">{t('site:footer.standard_guide')}</Link></li>
@@ -62,7 +62,7 @@ export const SiteFooter: React.FC = () => {
               <li><Link to="/licenses" className="hover:text-fg transition-colors">{t('site:footer.licenses')}<DemoBadge to="/licenses" /></Link></li>
               <li><Link to="/changelog" className="hover:text-fg transition-colors">{t('site:footer.changelog')}<DemoBadge to="/changelog" /></Link></li>
             </ul>
-          </div>
+          </div>}
 
           {/* Col 3: Legal & Status */}
           <div>

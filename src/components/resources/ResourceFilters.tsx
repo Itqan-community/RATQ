@@ -9,6 +9,7 @@ import { DEMO_LICENSES } from '@/lib/mockData';
 import { RotateCcw } from 'lucide-react';
 import { getLicenseColorClass } from '@/components/ui/LicenseBadge';
 import { FilterHelpTooltip } from './FilterHelpTooltip';
+import { showTrustSignals } from '@/lib/mockRoutes';
 import { CC_LICENSE_ROWS, NO_PUBLISHER_VALUE, type CatalogQuery, type FacetOption, type PublisherOption } from '@/lib/catalogQuery';
 
 // Catalog page: type/license/publisher live in the URL (live's shape). Without it (design previews) they stay in the store.
@@ -43,8 +44,8 @@ export interface ResourceFiltersProps {
 }
 
 export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
-  hideBadges = false,
-  hideAccess = false,
+  hideBadges = !showTrustSignals(),
+  hideAccess = !showTrustSignals(),
   url,
 }) => {
   const { t, i18n } = useTranslation('site');

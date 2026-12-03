@@ -2,6 +2,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessLevel } from '@/types';
+import { showTrustSignals } from '@/lib/mockRoutes';
 import { Badge } from './Badge';
 import { Lock, Unlock, Building2 } from 'lucide-react';
 
@@ -11,6 +12,8 @@ interface AccessBadgeProps {
 
 export const AccessBadge: React.FC<AccessBadgeProps> = ({ level }) => {
   const { t } = useTranslation('common');
+
+  if (!showTrustSignals()) return null;
 
   if (level === 'open') {
     return (

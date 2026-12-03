@@ -2,6 +2,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ItqanBadgeLevel } from '@/types';
+import { showTrustSignals } from '@/lib/mockRoutes';
 import { Shield, ShieldCheck, Award, Crown, AlertTriangle } from 'lucide-react';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -21,7 +22,7 @@ export const ItqanBadge: React.FC<ItqanBadgeProps> = ({
 }) => {
   const { t } = useTranslation('common');
 
-  if (level === 'none') return null;
+  if (level === 'none' || !showTrustSignals()) return null;
 
   const config = {
     basic: {

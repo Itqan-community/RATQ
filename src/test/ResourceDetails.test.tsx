@@ -41,6 +41,23 @@ describe('ResourceDetails Page - Ecosystem Apps in Sidebar', () => {
     expect(screen.queryByRole('button', { name: /عرض تفاصيل التطبيقات/i })).not.toBeInTheDocument();
   });
 
+  // Review feedback: no fake Versions row, no empty Install tab, no Download that only switches tabs.
+  it('ResourceDetails_NoDownloadUrlOrApiFields_ShowsOnlyRealTabsAndNoDownload', () => {
+    render(
+      <MemoryRouter initialEntries={['/resources/quran-morphology-js']}>
+        <Routes>
+          <Route path="/resources/:slug" element={<ResourceDetails />} />
+        </Routes>
+      </MemoryRouter>
+    );
+    expect(screen.queryByRole('button', { name: /الإصدارات/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /التثبيت|التشغيل/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /الوصول والواجهة البرمجية/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /تحميل/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /الترخيص والمصدر/ })).toBeInTheDocument();
+    expect(screen.queryByText('غير مذكور')).not.toBeInTheDocument();
+  });
+
   it('does NOT render the "مُعتمد في ... تطبيق رائد" badge in the header as per new specs', () => {
     render(
       <MemoryRouter initialEntries={['/resources/quran-morphology-js']}>

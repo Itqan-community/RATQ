@@ -12,8 +12,7 @@ import { AccessBadge } from '@/components/ui/AccessBadge';
 import { LicenseBadge } from '@/components/ui/LicenseBadge';
 import { RatingStars } from '@/components/ui/RatingStars';
 import { QuranQuote } from '@/components/ui/QuranQuote';
-import { VersionTable } from '@/components/resources/VersionTable';
-import { InstallSnippet } from '@/components/resources/InstallSnippet';
+import { CodeBlock } from '@/components/ui/CodeBlock';
 import { AccessRequestDialog } from '@/components/requests/AccessRequestDialog';
 import { Modal } from '@/components/ui/Modal';
 import { Input } from '@/components/ui/Input';
@@ -23,10 +22,11 @@ import { Report, Review } from '@/types';
 import { useAuthStore } from '@/store/useAuthStore';
 import { deleteComment, fetchComments, postComment } from '@/lib/payloadComments';
 import { formatDate, versionLabel } from '@/lib/format';
-import { localizeResource } from '@/lib/localizeResource';
+import { localizeResource, pickText } from '@/lib/localizeResource';
 import { RESOURCE_TYPES } from '@/lib/constants';
 import { hasLicenseBadge, isHttpUrl, isOpenAccess, licenseLabel } from '@/lib/resourceMapping';
-import { sourceRows } from '@/lib/sourceDetails';
+import { groupTechRows, sourceRows } from '@/lib/sourceDetails';
+import { showTrustSignals } from '@/lib/mockRoutes';
 import { isLive } from '@/lib/payloadAuth';
 import { resourceMeta, SITE_NAME } from '@/lib/seoMeta';
 import { useResourceDetail } from '@/lib/useResourceDetail';
@@ -36,7 +36,7 @@ import { ResourceAppBadges } from '@/components/resources/ResourceAppBadges';
 import { ResourceCard } from '@/components/resources/ResourceCard';
 import { ResourcePhotoCarousel } from '@/components/resources/ResourcePhotoCarousel';
 import { GithubRepoPreview } from '@/components/resources/GithubRepoPreview';
-import { ctaBanner, isSynthesizedLicense, photosFor, relatedTo, siteHost } from '@/lib/resourceDetail';
+import { apiAccess, ctaBanner, downloadHref, isSynthesizedLicense, originalUrl, photosFor, relatedTo, siteHost } from '@/lib/resourceDetail';
 import {
   Globe,
   Package,
@@ -54,6 +54,7 @@ import {
   Mail,
   Send,
   MessageCircle,
+  ChevronDown,
 } from 'lucide-react';
 
 const COMMENT_MAX = 2000; // Comments.content maxLength; same cap as old prod's form
@@ -65,6 +66,7 @@ export const ResourceDetails: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [activeTab, setActiveTab] = useState('overview');
+  const [techOpen, setTechOpen] = useState(false);
   const [requestDialogOpen, setRequestDialogOpen] = useState(false);
 
   // Report Modal state
@@ -130,13 +132,24 @@ export const ResourceDetails: React.FC = () => {
   const synthesizedLicense = isSynthesizedLicense(resource.license);
   const verifiedPublisher = resource.publisher?.verification_status === 'verified';
 
+  const download = downloadHref(resource);
+  const api = apiAccess(resource, locale === 'en');
+  const original = originalUrl(resource);
+  const licenseText = hasLicenseBadge(resource)
+    ? locale === 'en'
+      ? `${resource.license?.name_en || resource.license_id} (${resource.license_spdx || resource.license_id})`
+      : `${resource.license?.name_ar || resource.license_id} (${resource.license_spdx || resource.license?.name_en || resource.license_id})`
+    : licenseLabel(resource, locale === 'en');
+  const attribution = pickText(resource.attribution, locale === 'en');
+
   const tabs: TabItem[] = [
     { id: 'overview', label: t('detail.tab_overview') },
-    { id: 'install', label: t('detail.tab_install') },
-    { id: 'versions', label: t('detail.tab_versions'), count: 1 },
+    ...(api ? [{ id: 'access', label: t('detail.tab_access') }] : []),
     { id: 'license', label: t('detail.tab_license') },
     ...(hasFeedback ? [{ id: 'reviews', label: t('detail.tab_reviews'), count: reviews.length }] : []),
   ];
+  // A tab can disappear (another resource, or data changed): never leave the panel blank.
+  const tab = tabs.some((x) => x.id === activeTab) ? activeTab : 'overview';
 
   const handleReportSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -233,18 +246,15 @@ export const ResourceDetails: React.FC = () => {
             </div>
           </div>
 
-          {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-2.5">
+          {/* Action CTAs (empty:hidden: no row, and no layout gap, when a resource has no CTA at all) */}
+          <div className="flex flex-wrap items-center gap-2.5 empty:hidden">
             {resource.access_level === 'open' ? (
-              isOpenAccess(resource) && (
-                <Button
-                  variant="primary"
-                  size="md"
-                  onClick={() => setActiveTab('install')}
-                  startIcon={<Download className="w-4 h-4" />}
-                >
-                  {t('detail.download_use')}
-                </Button>
+              download && (
+                <a href={download} target="_blank" rel="noopener noreferrer">
+                  <Button variant="primary" size="md" startIcon={<Download className="w-4 h-4" />}>
+                    {t('detail.download')}
+                  </Button>
+                </a>
               )
             ) : (
               <Button
@@ -317,11 +327,11 @@ export const ResourceDetails: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         {/* Left Tabs Area (2 Cols) */}
         <div className="lg:col-span-2 flex flex-col">
-          <Tabs items={tabs} activeId={activeTab} onChange={setActiveTab} />
+          <Tabs items={tabs} activeId={tab} onChange={setActiveTab} />
 
           <div className="py-6">
             {/* Overview Tab */}
-            {activeTab === 'overview' && (
+            {tab === 'overview' && (
               <div className="flex flex-col gap-6">
                 <div>
                   <h3 className="text-sm font-bold text-fg mb-2">{t('detail.overview_heading')}</h3>
@@ -396,64 +406,67 @@ export const ResourceDetails: React.FC = () => {
               </div>
             )}
 
-            {/* Install Tab */}
-            {activeTab === 'install' && (
-              <div className="flex flex-col gap-4">
-                <h3 className="text-sm font-bold text-fg">{t('detail.install_heading')}</h3>
-                <p className="text-xs text-fg-subtle">
-                  {t('detail.install_hint')}
-                </p>
-                <InstallSnippet instructions={resource.install_instructions} />
-              </div>
-            )}
-
-            {/* Versions Tab */}
-            {activeTab === 'versions' && (
-              <div className="flex flex-col gap-4">
-                <h3 className="text-sm font-bold text-fg">{t('detail.versions_heading')}</h3>
-                <VersionTable
-                  versions={[
-                    {
-                      id: 'ver_001',
-                      resource_id: resource.id,
-                      version: resource.latest_version || '1.0.0',
-                      released_at: resource.latest_released_at || resource.created_at,
-                      changelog_ar: t('detail.version_changelog'),
-                      change_kind: 'minor',
-                      breaking_change: false,
-                      status: 'published',
-                      file_count: 1,
-                      total_size_bytes: 450000,
-                    },
-                  ]}
-                />
-              </div>
-            )}
-
-            {/* License Tab */}
-            {activeTab === 'license' && (
+            {/* Access & API Tab (only when the resource has API fields) */}
+            {tab === 'access' && api && (
               <div className="p-6 rounded-xl border border-border bg-canvas flex flex-col gap-4 text-xs shadow-2xs">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-fg">
-                    {synthesizedLicense ? t('detail.license_heading_synth') : t('detail.license_heading_cc')}
-                  </h3>
-                  {resource.license?.url && (
-                    <a
-                      href={resource.license.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-qtd-700 hover:underline font-medium text-2xs"
-                    >
-                      {t('detail.license_official_text')}
-                    </a>
-                  )}
+                {api.baseUrl && (
+                  <div className="p-3.5 rounded-lg bg-qtd-50 dark:bg-qtd-950 border border-qtd-200 dark:border-qtd-800">
+                    <div className="text-[11px] font-bold text-qtd-800 dark:text-qtd-300 uppercase tracking-wider mb-1">{t('detail.api_endpoint')}</div>
+                    <div dir="ltr" className="font-mono text-sm text-fg break-all text-start">{api.baseUrl}</div>
+                  </div>
+                )}
+                {(api.auth || api.formats || api.rateLimits) && (
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {([['src_authentication', api.auth], ['src_data_formats', api.formats], ['src_rate_limits', api.rateLimits]] as const).map(([k, v]) =>
+                      v ? (
+                        <div key={k} className="p-2.5 rounded-lg border border-border-subtle bg-subtle/60">
+                          <div className="text-fg-subtle">{t(`detail.${k}`)}</div>
+                          <div className="font-semibold text-fg break-words">{v}</div>
+                        </div>
+                      ) : null
+                    )}
+                  </div>
+                )}
+                {(api.apiKeyUrl || api.playgroundUrl) && (
+                  <div className="flex flex-wrap gap-2">
+                    {([['api_get_key', api.apiKeyUrl], ['api_open_playground', api.playgroundUrl]] as const).map(([k, href]) =>
+                      href ? (
+                        <a key={k} href={href} target="_blank" rel="noopener noreferrer">
+                          <Button variant="outline" size="sm" endIcon={<ExternalLink className="w-3.5 h-3.5" />}>{t(`detail.${k}`)}</Button>
+                        </a>
+                      ) : null
+                    )}
+                  </div>
+                )}
+                {api.sample && <CodeBlock code={api.sample} filename={t('detail.src_sample_request')} />}
+              </div>
+            )}
+
+            {/* License & Source Tab: never empty (license, attribution, provider and its original page) */}
+            {tab === 'license' && (
+              <div className="p-6 rounded-xl border border-border bg-canvas flex flex-col gap-4 text-xs shadow-2xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="flex flex-col gap-1.5">
+                    <div className="text-[11px] font-bold text-fg-subtle uppercase tracking-wider">{t('detail.license_col')}</div>
+                    <p className="font-semibold text-sm text-fg break-words">{licenseText ?? t('detail.license_unspecified')}</p>
+                    {attribution && <p className="text-fg-muted"><strong>{t('detail.src_attribution')}:</strong> {attribution}</p>}
+                    {resource.license?.url && isHttpUrl(resource.license.url) && (
+                      <a href={resource.license.url} target="_blank" rel="noreferrer" className="text-qtd-700 hover:underline font-medium">
+                        {t('detail.license_official_text')}
+                      </a>
+                    )}
+                  </div>
+                  <div className="flex flex-col gap-1.5 sm:border-s sm:ps-4 border-border-subtle">
+                    <div className="text-[11px] font-bold text-fg-subtle uppercase tracking-wider">{t('detail.source_col')}</div>
+                    <p className="font-semibold text-sm text-fg">{(locale === 'en' && resource.publisher?.name_en) || resource.publisher?.name_ar || t('detail.source_unknown')}</p>
+                    {original && (
+                      <a href={original} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-qtd-700 hover:underline font-medium">
+                        {t('detail.view_original')} <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
                 </div>
                 <div className="flex flex-col gap-2.5 text-fg leading-relaxed">
-                  <p>
-                    <strong>{t('detail.license_applied')}</strong> {hasLicenseBadge(resource)
-                      ? `${resource.license?.name_ar || resource.license_id} (${resource.license_spdx || resource.license?.name_en || resource.license_id})`
-                      : licenseLabel(resource, locale === 'en') ?? t('detail.src_not_stated')}
-                  </p>
                   {resource.license?.notes_ar && (
                     <p className="text-fg-subtle bg-subtle p-3 rounded-lg border border-border-subtle">
                       {resource.license.notes_ar}
@@ -492,7 +505,7 @@ export const ResourceDetails: React.FC = () => {
             )}
 
             {/* Reviews Tab */}
-            {activeTab === 'reviews' && (
+            {tab === 'reviews' && (
               <div className="flex flex-col gap-6">
                 {/* Submit Review Box */}
                 {isLiveRes && !isAuthenticated ? (
@@ -655,7 +668,7 @@ export const ResourceDetails: React.FC = () => {
               <span className="text-fg-subtle">{t('detail.stat_updated')}</span>
               <span className="font-medium text-fg">{formatDate(resource.updated_at)}</span>
             </div>
-            {(resource.access_level !== 'open' || isOpenAccess(resource)) && (
+            {showTrustSignals() && (resource.access_level !== 'open' || isOpenAccess(resource)) && (
               <div className="flex justify-between py-1.5">
                 <span className="text-fg-subtle">{t('detail.stat_access')}</span>
                 <span className="font-semibold text-fg">
@@ -670,37 +683,56 @@ export const ResourceDetails: React.FC = () => {
             <span className="text-[11px] font-bold text-fg-subtle uppercase tracking-wider">
               {t('detail.tech_title')}
             </span>
-            {([
-              [t('detail.tech_publisher'), resource.publisher?.name_ar],
-              [t('detail.tech_type'), (() => { const ty = RESOURCE_TYPES.find((x) => x.code === resource.resource_type); return ty ? (locale === 'en' ? ty.name_en : ty.name_ar) : resource.resource_type; })()],
-              [t('detail.tech_version'), resource.latest_version && versionLabel(resource.latest_version)],
-              [t('detail.tech_published'), resource.created_at && formatDate(resource.created_at)],
-              [t('detail.tech_license'), licenseLabel(resource, locale === 'en') ?? (resource.sheet_id ? <span className="text-fg-subtle font-normal">{t('detail.src_not_stated')}</span> : undefined)],
-              [t('detail.tech_status'), resource.status === 'published' ? t('detail.status_published') : resource.status],
-              [t('detail.tech_badge'), resource.itqan_level === 'none' ? t('detail.no') : t('detail.yes')],
-              // Sheet-imported rows: a missing value reads "Not stated" rather than vanishing.
-              ...sourceRows(resource, locale === 'en').map((r): [string, React.ReactNode] => [
-                t(`detail.src_${r.key}`),
-                !r.value ? (
-                  <span className="text-fg-subtle font-normal">{t('detail.src_not_stated')}</span>
-                ) : r.url && isHttpUrl(r.value) ? (
-                  <a href={r.value} target="_blank" rel="noopener noreferrer" dir="ltr" className="text-qtd-700 hover:underline">
-                    {r.value}
-                  </a>
-                ) : r.key === 'has_api' ? (
-                  t(`detail.src_api_${r.value}`)
-                ) : (
-                  r.value
-                ),
-              ]),
-            ] as [string, React.ReactNode][]).map(([label, value]) =>
-              value ? (
-                <div key={label} className="flex justify-between gap-3 py-1.5 border-b border-border-subtle last:border-0">
-                  <span className="text-fg-subtle shrink-0">{label}:</span>
-                  <span className="font-medium text-fg text-end break-words min-w-0">{value}</span>
+            {(() => {
+              type Row = { key: string; label: string; value: React.ReactNode };
+              const rows: Row[] = [
+                { key: 'publisher', label: t('detail.tech_publisher'), value: resource.publisher?.name_ar },
+                { key: 'type', label: t('detail.tech_type'), value: (() => { const ty = RESOURCE_TYPES.find((x) => x.code === resource.resource_type); return ty ? (locale === 'en' ? ty.name_en : ty.name_ar) : resource.resource_type; })() },
+                { key: 'version', label: t('detail.tech_version'), value: resource.latest_version && versionLabel(resource.latest_version) },
+                { key: 'published', label: t('detail.tech_published'), value: resource.created_at && formatDate(resource.created_at) },
+                { key: 'license', label: t('detail.tech_license'), value: licenseLabel(resource, locale === 'en') },
+                { key: 'status', label: t('detail.tech_status'), value: resource.status === 'published' ? t('detail.status_published') : resource.status },
+                ...(showTrustSignals() ? [{ key: 'badge', label: t('detail.tech_badge'), value: resource.itqan_level === 'none' ? t('detail.no') : t('detail.yes') }] : []),
+                ...sourceRows(resource, locale === 'en').map((r): Row => ({
+                  key: r.key,
+                  label: t(`detail.src_${r.key}`),
+                  value: !r.value ? undefined : r.url && isHttpUrl(r.value) ? (
+                    <a href={r.value} target="_blank" rel="noopener noreferrer" dir="ltr" className="text-qtd-700 hover:underline">
+                      {r.value}
+                    </a>
+                  ) : r.key === 'has_api' ? t(`detail.src_api_${r.value}`) : r.value,
+                })),
+              ];
+              const { essentials, groups } = groupTechRows(rows);
+              const line = (r: Row) => (
+                <div key={r.key} className="flex justify-between gap-3 py-1.5 border-b border-border-subtle last:border-0">
+                  <span className="text-fg-subtle shrink-0">{r.label}</span>
+                  <span className="font-medium text-fg text-end break-words min-w-0">{r.value}</span>
                 </div>
-              ) : null
-            )}
+              );
+              return (
+                <>
+                  <div className="flex flex-col">{essentials.map(line)}</div>
+                  {techOpen && groups.map((g) => (
+                    <div key={g.group} className="flex flex-col">
+                      <div className="pt-1 pb-0.5 text-[10px] font-bold text-fg-subtle uppercase tracking-wider">{t(`detail.tech_group_${g.group}`)}</div>
+                      {g.rows.map(line)}
+                    </div>
+                  ))}
+                  {groups.length > 0 && (
+                    <button
+                      type="button"
+                      aria-expanded={techOpen}
+                      onClick={() => setTechOpen((o) => !o)}
+                      className="-mx-5 -mb-5 mt-1 py-2 border-t border-border-subtle bg-subtle/60 hover:bg-subtle rounded-b-xl text-qtd-700 dark:text-qtd-300 font-semibold inline-flex items-center justify-center gap-1"
+                    >
+                      {techOpen ? t('detail.show_less') : t('detail.show_more')}
+                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${techOpen ? 'rotate-180' : ''}`} />
+                    </button>
+                  )}
+                </>
+              );
+            })()}
           </div>
 
           {/* Actions & Report */}

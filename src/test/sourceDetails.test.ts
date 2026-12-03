@@ -1,10 +1,33 @@
 import { describe, expect, it } from 'vitest';
-import { sourceRows } from '@/lib/sourceDetails';
+import { groupTechRows, sourceRows } from '@/lib/sourceDetails';
 import type { Resource } from '@/types';
 
 const res = (o: Partial<Resource>): Resource => ({ id: 'payload_1', slug: 's', ...o }) as Resource;
 const keys = (r: Resource, en = false) => sourceRows(r, en).map((x) => x.key);
 const val = (r: Resource, key: string, en = false) => sourceRows(r, en).find((x) => x.key === key)?.value;
+
+describe('groupTechRows', () => {
+  const row = (key: string, ...value: unknown[]) => ({ key, value: value.length ? value[0] : key });
+
+  it('groupTechRows_MixedRows_SixEssentialsInFixedOrderRestGrouped', () => {
+    const rows = ['status', 'repository', 'verified_on', 'version', 'domain', 'base_url', 'languages', 'license', 'publisher', 'type', 'download']
+      .map((k) => row(k));
+    const { essentials, groups } = groupTechRows(rows);
+    expect(essentials.map((r) => r.key)).toEqual(['type', 'publisher', 'license', 'languages', 'version', 'verified_on']);
+    expect(groups.map((g) => [g.group, g.rows.map((r) => r.key)])).toEqual([
+      ['content', ['domain']], ['api', ['base_url']], ['links', ['repository', 'download']], ['other', ['status']],
+    ]);
+  });
+
+  it('groupTechRows_EmptyValues_Dropped', () => {
+    const { essentials, groups } = groupTechRows([row('type'), row('license', undefined), row('domain', ''), row('riwayah', null)]);
+    expect(essentials.map((r) => r.key)).toEqual(['type']);
+    expect(groups).toEqual([]);
+  });
+
+  it('groupTechRows_OnlyEssentials_NoGroups', () =>
+    expect(groupTechRows([row('type'), row('publisher')]).groups).toEqual([]));
+});
 
 describe('sourceRows', () => {
   it('sourceRows_NotSheetImported_ReturnsNothing', () => {
