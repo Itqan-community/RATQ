@@ -585,6 +585,7 @@
   "home": {
     "metric_resources": "Published software resources",
     "metric_publishers": "Verified publishers and institutions",
+    "metric_publishers_prod": "Publishers and institutions",
     "metric_badges": "Itqan badges awarded",
     "metric_keys": "Active API keys",
     "faq1_q": "What is the Itqan standard and what sets it apart?",

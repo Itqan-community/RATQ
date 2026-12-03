@@ -585,6 +585,7 @@
   "home": {
     "metric_resources": "مورد برمجي منشور",
     "metric_publishers": "ناشر ومؤسسة موثقة",
+    "metric_publishers_prod": "ناشر ومؤسسة",
     "metric_badges": "شارة إتقان ممنوحة",
     "metric_keys": "مفتاح API نشط",
     "faq1_q": "ما هو معيار إتقان وما الذي يميزه؟",

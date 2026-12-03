@@ -72,7 +72,7 @@ export const Home: React.FC = () => {
   const publishersCount = isLive() ? new Set(resources.map((r) => r.publisher_id).filter(Boolean)).size : publishers.length;
   const trustMetrics = [
     { label: t('home.metric_resources'), value: resources.length },
-    { label: t('home.metric_publishers'), value: publishersCount },
+    { label: t(trustCopy('home.metric_publishers')), value: publishersCount },
     ...(showTrustSignals() ? [{ label: t('home.metric_badges'), value: resources.filter((r) => r.itqan_level !== 'none').length }] : []),
     ...(isLive() ? [] : [{ label: t('home.metric_keys'), value: keys.length }]),
   ];
