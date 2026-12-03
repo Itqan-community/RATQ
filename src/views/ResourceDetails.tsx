@@ -67,6 +67,8 @@ export const ResourceDetails: React.FC = () => {
   const location = useLocation();
   const [activeTab, setActiveTab] = useState('overview');
   const [techOpen, setTechOpen] = useState(false);
+  // Related-resource links reuse this mounted view: start each resource on Overview with the card collapsed.
+  useEffect(() => { setActiveTab('overview'); setTechOpen(false); }, [slug]);
   const [requestDialogOpen, setRequestDialogOpen] = useState(false);
 
   // Report Modal state
@@ -281,7 +283,7 @@ export const ResourceDetails: React.FC = () => {
               </Button>
             )}
 
-            {resource.repo_url && (
+            {resource.repo_url && isHttpUrl(resource.repo_url) && (
               <a href={resource.repo_url} target="_blank" rel="noopener noreferrer">
                 <Button
                   variant="outline"
@@ -294,7 +296,7 @@ export const ResourceDetails: React.FC = () => {
               </a>
             )}
 
-            {resource.homepage_url && (
+            {resource.homepage_url && isHttpUrl(resource.homepage_url) && (
               <a href={resource.homepage_url} target="_blank" rel="noopener noreferrer">
                 <Button
                   variant="outline"
@@ -307,7 +309,7 @@ export const ResourceDetails: React.FC = () => {
               </a>
             )}
 
-            {resource.docs_url && (
+            {resource.docs_url && isHttpUrl(resource.docs_url) && (
               <a href={resource.docs_url} target="_blank" rel="noopener noreferrer">
                 <Button
                   variant="outline"
@@ -472,7 +474,7 @@ export const ResourceDetails: React.FC = () => {
                       {resource.license.notes_ar}
                     </p>
                   )}
-                  {synthesizedLicense ? (
+                  {!resource.license ? null : synthesizedLicense ? (
                     // The platform has no terms for this license: show it verbatim instead of an all-"no" permission grid.
                     <p className="text-fg-subtle bg-subtle p-3 rounded-lg border border-border-subtle">
                       {t('detail.license_no_terms')}
@@ -497,7 +499,7 @@ export const ResourceDetails: React.FC = () => {
                     <div className="p-3.5 rounded-lg bg-qtd-50 dark:bg-qtd-950 border border-qtd-200 text-qtd-900 dark:text-qtd-200 mt-2">
                       <strong>{t('detail.quran_source')}</strong> {resource.quran_source_authority}
                       <br />
-                      <strong>{t('detail.quran_source_url')}</strong> <a href={resource.quran_source_url} target="_blank" rel="noreferrer" className="underline">{resource.quran_source_url}</a>
+                      <strong>{t('detail.quran_source_url')}</strong> {resource.quran_source_url && isHttpUrl(resource.quran_source_url) ? <a href={resource.quran_source_url} target="_blank" rel="noreferrer" className="underline">{resource.quran_source_url}</a> : resource.quran_source_url}
                     </div>
                   )}
                 </div>
