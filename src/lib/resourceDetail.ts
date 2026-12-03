@@ -1,6 +1,7 @@
 // Pure helpers for the resource detail page (CTA banner, photos, related, license kind). CMS/Payload text is
 // untrusted: every URL that reaches an href/src goes through isHttpUrl.
-import { isHttpUrl } from './resourceMapping';
+import { isHttpUrl, isOpenAccess } from './resourceMapping';
+import { pickText } from './localizeResource';
 import type { License, Resource } from '@/types';
 
 export function siteHost(url?: string | null): string | null {
@@ -20,12 +21,40 @@ export function ctaBanner(r: Pick<Resource, 'homepage_url' | 'docs_url' | 'sourc
   return null;
 }
 
-// Own gallery when present, else the single cover; never both (CMS links are presigned, so not persisted anywhere).
-export function photosFor(r: Pick<Resource, 'preview_images' | 'image_url'>): string[] {
+// Own gallery when present, else the single cover, else the reciter thumbnail; never more than one source.
+export function photosFor(r: Pick<Resource, 'preview_images' | 'image_url' | 'audio_thumbnail'>): string[] {
   const own = (r.preview_images ?? []).filter(isHttpUrl);
   if (own.length) return own;
-  return r.image_url && isHttpUrl(r.image_url) ? [r.image_url] : [];
+  const single = [r.image_url, r.audio_thumbnail].find((u): u is string => !!u && isHttpUrl(u));
+  return single ? [single] : [];
 }
+
+// The Download button links the provider's file; without one there is no button (never a tab switch).
+export const downloadHref = (r: Resource): string | null =>
+  isOpenAccess(r) && r.download_url && isHttpUrl(r.download_url) ? r.download_url : null;
+
+export interface ApiAccess { baseUrl?: string; apiKeyUrl?: string; playgroundUrl?: string; auth?: string; formats?: string; rateLimits?: string; sample?: string }
+
+// Access & API tab content; null when the resource has no API field (docs alone already has its header button).
+export function apiAccess(r: Resource, en: boolean): ApiAccess | null {
+  const a = r.api ?? {};
+  const url = (u?: string) => (u && isHttpUrl(u) ? u : undefined);
+  const out: ApiAccess = {
+    baseUrl: url(a.base_url),
+    apiKeyUrl: url(a.api_key_url),
+    playgroundUrl: url(a.playground_url),
+    auth: pickText(a.authentication, en),
+    formats: a.data_formats?.length ? a.data_formats.join(', ') : undefined,
+    rateLimits: pickText(a.rate_limits, en),
+    sample: a.sample_request?.trim() || undefined,
+  };
+  const kept = Object.fromEntries(Object.entries(out).filter(([, v]) => v)) as ApiAccess;
+  return Object.keys(kept).length ? kept : null;
+}
+
+// The provider's own page for this resource: the CMS asset page, else the website, else the docs.
+export const originalUrl = (r: Pick<Resource, 'source_url' | 'homepage_url' | 'docs_url'>): string | null =>
+  [r.source_url, r.homepage_url, r.docs_url].find((u): u is string => !!u && isHttpUrl(u)) ?? null;
 
 export const relatedTo = (all: Resource[], current: Resource, max = 4): Resource[] =>
   all.filter((x) => x.id !== current.id && x.resource_type === current.resource_type).slice(0, max);

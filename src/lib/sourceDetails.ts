@@ -6,6 +6,27 @@ import type { Resource } from '@/types';
 
 export interface SourceRow { key: string; value?: string; url?: boolean }
 
+// Technical-details card: these six always show; the rest sit behind "Show more", grouped. Unknown keys go to 'other'.
+const ESSENTIAL_KEYS = ['type', 'publisher', 'license', 'languages', 'version', 'verified_on'];
+const GROUPS: [TechGroup, string[]][] = [
+  ['content', ['domain', 'riwayah', 'smallest_unit', 'query_units', 'numbering']],
+  ['api', ['has_api', 'docs', 'base_url', 'api_key_url', 'playground_url', 'authentication', 'data_formats', 'rate_limits']],
+  ['links', ['repository', 'download']],
+];
+export type TechGroup = 'content' | 'api' | 'links' | 'other';
+
+// Drops empty values (no "Not stated" rows), orders the essentials, keeps each group in the order given.
+export function groupTechRows<T extends { key: string; value?: unknown }>(rows: T[]) {
+  const filled = rows.filter((r) => r.value !== undefined && r.value !== null && r.value !== '' && r.value !== false);
+  const essentials = ESSENTIAL_KEYS.flatMap((k) => filled.filter((r) => r.key === k));
+  const rest = filled.filter((r) => !ESSENTIAL_KEYS.includes(r.key));
+  const groupOf = (key: string): TechGroup => GROUPS.find(([, keys]) => keys.includes(key))?.[0] ?? 'other';
+  const groups = (['content', 'api', 'links', 'other'] as TechGroup[])
+    .map((group) => ({ group, rows: rest.filter((r) => groupOf(r.key) === group) }))
+    .filter((g) => g.rows.length);
+  return { essentials, groups };
+}
+
 export function sourceRows(r: Resource, en: boolean): SourceRow[] {
   if (!r.sheet_id) return [];
   const a = r.api;
