@@ -24,18 +24,18 @@ describe('isKnownPath (drives the server 404)', () => {
   it.each(['/categories', '/publishers', '/publishers/some-slug', '/resources/roadmap', '/resources/stacks', '/resources/wizard',
     '/stacks/tech-spec-table', '/licenses', '/status', '/changelog', '/roadmap', '/faq', '/ux-study', '/standards/checklist',
     '/standards/revocations', '/app/saved', '/review', '/review/abc', '/admin', '/admin/users', '/publisher/claim',
-    '/publisher/analytics', '/publisher/webhooks'])('isKnownPath_ProductionMockRoute_False (%s)', async (p) =>
+    '/publisher/analytics', '/publisher/webhooks', '/standards'])('isKnownPath_ProductionMockRoute_False (%s)', async (p) =>
     expect((await load(PROD)).known.isKnownPath(p)).toBe(false));
 
   // react-router matches paths case-insensitively, so a different letter case must not slip past the hiding.
   it.each(['/FAQ', '/Admin/users', '/Publishers/x', '/Resources/Roadmap'])('isKnownPath_ProductionMockRouteOtherCase_False (%s)', async (p) =>
     expect((await load(PROD)).known.isKnownPath(p)).toBe(false));
 
-  it.each(['/', '/resources', '/resources/some-real-slug', '/standards', '/about', '/contributors', '/moderation', '/app',
+  it.each(['/', '/resources', '/resources/some-real-slug', '/about', '/contributors', '/moderation', '/app',
     '/app/keys', '/publisher', '/publisher/resources', '/auth/sign-in'])('isKnownPath_ProductionRealRoute_True (%s)', async (p) =>
     expect((await load(PROD)).known.isKnownPath(p)).toBe(true));
 
-  it.each(['/categories', '/publishers/some-slug', '/resources/roadmap', '/admin/users'])(
+  it.each(['/categories', '/publishers/some-slug', '/resources/roadmap', '/admin/users', '/standards'])(
     'isKnownPath_BetaMockRoute_True (%s)', async (p) => expect((await load(BETA)).known.isKnownPath(p)).toBe(true));
 
   it('isKnownPath_MockModeMockRoute_True', async () => expect((await load(MOCK)).known.isKnownPath('/categories')).toBe(true));
@@ -51,6 +51,11 @@ describe('isKnownPath (drives the server 404)', () => {
       expect(PUBLIC_PATHS.filter(isMockRoute)).toEqual([]);
       expect(PUBLIC_PATHS).toContain('/resources');
     }
+  });
+
+  it('PUBLIC_PATHS_ProductionSitemap_OmitsStandards', async () => {
+    expect((await load(PROD)).known.PUBLIC_PATHS).not.toContain('/standards');
+    expect((await load(BETA)).known.PUBLIC_PATHS).toContain('/standards');
   });
 });
 
@@ -89,6 +94,20 @@ describe('HiddenRouteGate (client-side navigation)', () => {
     expect(await at(PROD, p)).toBe('not found'));
   it('HiddenRouteGate_ProductionRealRoute_ShowsPage', async () => expect(await at(PROD, '/moderation')).toBe('page'));
   it('HiddenRouteGate_BetaMockRoute_ShowsPage', async () => expect(await at(BETA, '/categories')).toBe('page'));
+});
+
+describe('trust signals (Itqan badge, access level)', () => {
+  const badges = async (env: typeof PROD) => {
+    await load(env);
+    const { ItqanBadge } = await import('@/components/ui/ItqanBadge');
+    const { AccessBadge } = await import('@/components/ui/AccessBadge');
+    const { container } = render(<><ItqanBadge level="verified" /><AccessBadge level="open" /></>);
+    return container.innerHTML;
+  };
+
+  it('Badges_Production_RenderNothing', async () => expect(await badges(PROD)).toBe(''));
+  it.each([['beta', BETA], ['mock', MOCK]] as const)('Badges_%s_Render', async (_, env) =>
+    expect(await badges(env)).not.toBe(''));
 });
 
 describe('share image', () => {

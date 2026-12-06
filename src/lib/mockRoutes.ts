@@ -16,9 +16,19 @@ export const isMockRoute = (path: string) => {
 // Set only on the beta Pages project (built from the `beta` branch). Build-time, so it never depends on the host.
 export const IS_BETA = process.env.NEXT_PUBLIC_BETA === '1';
 
+// Itqan badges and access levels are claims the platform cannot back yet: production hides them (and the standard
+// that defines the badges), beta and local mock mode keep them.
+export const showTrustSignals = (live = Boolean(process.env.NEXT_PUBLIC_PAYLOAD_API_URL), beta = IS_BETA) => !live || beta;
+
+// Copy that claims the Itqan standard has a neutral `<key>_prod` twin in site.json, used where trust signals are off.
+export const trustCopy = (key: string, live = Boolean(process.env.NEXT_PUBLIC_PAYLOAD_API_URL), beta = IS_BETA) =>
+  showTrustSignals(live, beta) ? key : `${key}_prod`;
+
+const isStandardsRoute = (path: string) => /^\/standards(\/|$)/i.test(path);
+
 // Production shows real-data pages only: mock-only pages exist on beta and in local mock mode.
 export const isHiddenRoute = (path: string, live = Boolean(process.env.NEXT_PUBLIC_PAYLOAD_API_URL), beta = IS_BETA) =>
-  live && !beta && isMockRoute(path);
+  live && !beta && (isMockRoute(path) || isStandardsRoute(path));
 
 // Per-page robots. Live mode keeps mock-only pages out of the index; a beta build is never indexed. Pages must return
 // this themselves: a page-level `robots` key replaces the layout's value in Next, even when it is undefined.

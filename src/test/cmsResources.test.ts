@@ -153,7 +153,7 @@ describe('fetchCmsDetail', () => {
     ...over,
   });
 
-  it('fetchCmsDetail_Ok_ReturnsLongDescriptionImagesAndReciter', async () => {
+  it('fetchCmsDetail_Ok_ReturnsLongDescriptionAndReciter', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(async (_u: string, init?: RequestInit) => {
@@ -166,7 +166,14 @@ describe('fetchCmsDetail', () => {
     expect(r?.description_ar).toBe('وصف طويل');
     expect(r?.title_ar).toBe('اسم');
     expect(r?.reciter_name).toBe('Reciter X');
-    expect(r?.preview_images).toEqual(['https://r2.test/a.png']); // non-http(s) dropped
+  });
+
+  // CMS snapshots are screenshots of the asset's JSON, not pictures of the resource: the site never shows them.
+  it('fetchCmsDetail_Snapshots_NotUsedAsImages', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => json(detail())));
+    const r = await fetchCmsDetail(4);
+    expect(r?.preview_images).toBeUndefined();
+    expect(r?.image_url).toBeUndefined();
   });
 
   it('fetchCmsDetail_NotFound_ReturnsNull', async () => {

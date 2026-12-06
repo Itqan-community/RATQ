@@ -59,7 +59,7 @@ describe('request access on a live resource', () => {
     mockRepo.setLiveResources([toDesignResource({ ...doc, sheet_id: 's1' })]);
     useAuthStore.setState({ isAuthenticated, currentRole });
     renderAt();
-    expect(screen.getByRole('button', { name: 'تنزيل واستخدام' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Live Lib' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /طلب وصول/ })).not.toBeInTheDocument();
   });
 
@@ -70,9 +70,19 @@ describe('request access on a live resource', () => {
     expect(screen.getByRole('button', { name: /طلب وصول/ })).toBeInTheDocument();
   });
 
-  it('liveResource_StillOffersTheDownloadAndUseTab', () => {
+  // Download links the provider's file; with no file there is no button (it used to only switch to an empty tab).
+  it('liveResource_WithDownloadUrl_DownloadLinksTheFile', () => {
+    mockRepo.setLiveResources([toDesignResource({ ...doc, download_url: 'https://files.test/lib.zip' })]);
     useAuthStore.setState({ isAuthenticated: true, currentRole: 'developer' });
     renderAt();
-    expect(screen.getByRole('button', { name: 'تنزيل واستخدام' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'تحميل' }).getAttribute('href')).toBe('https://files.test/lib.zip');
+  });
+
+  it.each([undefined, 'javascript:alert(1)'])('liveResource_NoUsableDownloadUrl_%s_NoDownload', (download_url) => {
+    mockRepo.setLiveResources([toDesignResource({ ...doc, download_url })]);
+    useAuthStore.setState({ isAuthenticated: true, currentRole: 'developer' });
+    renderAt();
+    expect(screen.queryByRole('link', { name: 'تحميل' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /تحميل|تنزيل/ })).not.toBeInTheDocument();
   });
 });
