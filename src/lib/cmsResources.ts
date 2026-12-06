@@ -1,6 +1,6 @@
 // Itqan CMS assets -> design Resource. Port of live's repositories/cms.ts (same endpoints, same cms-<id> slugs).
 // The CMS answers browsers with CORS for quran.tech and beta.ratq.itqan.dev (verified), so it is fetched directly.
-import { categoriesFor, detectLang, isHttpUrl, licenseFor } from './resourceMapping';
+import { categoriesFor, detectLang, licenseFor } from './resourceMapping';
 import type { Publisher, Resource } from '@/types';
 
 const API_BASE = () => process.env.NEXT_PUBLIC_CMS_API_URL || 'https://api.cms.itqan.dev/cms-api';
@@ -136,8 +136,7 @@ export function cmsIdFromSlug(slug: string): number | null {
   return m ? Number(m[1]) : null;
 }
 
-// Detail endpoint: long description, gallery snapshots (presigned R2 links that expire in ~1h, so never persist
-// them), reciter. null = the asset does not exist (or is not open access); a thrown error = source unreachable.
+// Detail endpoint: long description, reciter. null = the asset does not exist (or is not open access); a thrown error = source unreachable.
 export async function fetchCmsDetail(id: number): Promise<Resource | null> {
   const [res, arRes] = await Promise.all([get(`/assets/${id}/`, 'en'), get(`/assets/${id}/`, 'ar').catch(() => null)]);
   if (res.status === 404) return null;
@@ -151,6 +150,6 @@ export async function fetchCmsDetail(id: number): Promise<Resource | null> {
     description_en: detail.long_description || base.description_en,
     description_ar: ar?.long_description || ar?.description || base.description_ar,
     content_language: lang,
-    preview_images: (detail.snapshots ?? []).map((s) => s.image_url).filter(isHttpUrl),
+    // Snapshots are not used: they are screenshots of the asset's JSON, not pictures of the resource.
   };
 }

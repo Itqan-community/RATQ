@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { ShieldCheck, Compass, Layers, KeyRound, MessagesSquare, Code2 } from 'lucide-react';
 import { DotField } from '@/components/ui/DotField/DotField';
 import { useThemeStore } from '@/store/useThemeStore';
+import { trustCopy } from '@/lib/mockRoutes';
 
 export const About: React.FC = () => {
   const { t } = useTranslation('site');
@@ -82,7 +83,7 @@ export const About: React.FC = () => {
               <div>
                 <h3 className="text-sm font-bold text-qtd-700 mb-1">{t('about.a08')}</h3>
                 <p className="text-xs text-fg-muted leading-relaxed">
-                  {t('about.a09')}
+                  {t(trustCopy('about.a09'))}
                 </p>
               </div>
 
@@ -170,7 +171,7 @@ export const About: React.FC = () => {
                   {t('about.a19')}
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                  {t('about.a20')}
+                  {t(trustCopy('about.a20'))}
                 </p>
               </div>
             </div>

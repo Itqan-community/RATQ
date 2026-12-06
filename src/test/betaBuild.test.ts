@@ -1,6 +1,7 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { isHiddenRoute } from '@/lib/mockRoutes';
+import { readFileSync } from 'node:fs';
+import { isHiddenRoute, showTrustSignals, trustCopy } from '@/lib/mockRoutes';
 
 const LIVE = true, MOCK = false, BETA = true, PROD = false;
 
@@ -23,6 +24,45 @@ describe('isHiddenRoute', () => {
   it('isHiddenRoute_MockModeBuild_False', () => {
     expect(isHiddenRoute('/categories', MOCK, PROD)).toBe(false);
   });
+
+  // The Itqan standard backs badges the platform cannot award yet: production hides it, beta and mock keep it.
+  it.each(['/standards', '/standards/checklist', '/standards/revocations', '/Standards'])(
+    'isHiddenRoute_LiveProductionStandardsPath_True (%s)',
+    (p) => expect(isHiddenRoute(p, LIVE, PROD)).toBe(true)
+  );
+
+  it.each(['/standards', '/standards/checklist'])('isHiddenRoute_BetaOrMockStandardsPath_False (%s)', (p) => {
+    expect(isHiddenRoute(p, LIVE, BETA)).toBe(false);
+    expect(isHiddenRoute(p, MOCK, PROD)).toBe(false);
+  });
+
+  it('isHiddenRoute_StandardsLookalike_False', () => expect(isHiddenRoute('/standardsx', LIVE, PROD)).toBe(false));
+});
+
+describe('trustCopy', () => {
+  it('trustCopy_LiveProduction_UsesProdVariant', () => expect(trustCopy('home.hero_sub', LIVE, PROD)).toBe('home.hero_sub_prod'));
+  it('trustCopy_BetaOrMock_KeepsKey', () => {
+    expect(trustCopy('home.hero_sub', LIVE, BETA)).toBe('home.hero_sub');
+    expect(trustCopy('home.hero_sub', MOCK, PROD)).toBe('home.hero_sub');
+  });
+
+  // Every key routed through trustCopy needs its _prod twin in both languages, or production shows a raw key.
+  it('trustCopy_EveryCallSite_HasProdKeyInBothLocales', () => {
+    const src = execFileSync('git', ['grep', '-h', '-o', "trustCopy('[^']*')", '--', 'src'], { encoding: 'utf8' });
+    const keys = [...new Set([...src.matchAll(/trustCopy\('([^']+)'\)/g)].map((m) => m[1]))];
+    expect(keys.length).toBeGreaterThan(0);
+    for (const lang of ['ar', 'en']) {
+      const site = JSON.parse(readFileSync(`src/i18n/locales/${lang}/site.json`, 'utf8'));
+      for (const k of keys) expect(k.split('.').reduce((o, p) => o?.[p], site), `${lang} ${k}`).toEqual(expect.any(String));
+      for (const k of keys) expect(`${k}_prod`.split('.').reduce((o, p) => o?.[p], site), `${lang} ${k}_prod`).toEqual(expect.any(String));
+    }
+  });
+});
+
+describe('showTrustSignals', () => {
+  it('showTrustSignals_LiveProduction_False', () => expect(showTrustSignals(LIVE, PROD)).toBe(false));
+  it('showTrustSignals_LiveBeta_True', () => expect(showTrustSignals(LIVE, BETA)).toBe(true));
+  it('showTrustSignals_MockMode_True', () => expect(showTrustSignals(MOCK, PROD)).toBe(true));
 });
 
 describe('beta build flag', () => {

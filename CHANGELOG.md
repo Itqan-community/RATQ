@@ -10,6 +10,10 @@ The format is based on Keep a Changelog.
 The riwayah filter now lists each riwayah once, so a resource that covers several shows up under every one of them. Older filter links keep working. While a riwayah is selected, resources that only offer mushaf images for it are tagged.
 
 ### Changed
+Production no longer shows Itqan badges, access levels or the Itqan Standard pages (header, footer, Home, catalog filters, detail page); /standards returns a real 404 and leaves the sitemap. Beta keeps all of them while the badge and access rules are being decided.
+
+The resource page only shows controls that do something: Download opens the provider's file and is hidden when there is none, the empty Install tab became an Access & API tab that appears only for resources with API details (endpoint, authentication, formats, rate limits, key and playground links, a copyable sample request), and the placeholder Versions tab is gone. The technical details card shows six essentials with the rest grouped behind Show more, and empty values are left out instead of reading Not stated. License & Source always shows the license, attribution, provider and a link to the original resource. CMS snapshots (screenshots of the asset's JSON) are no longer shown as resource images; a reciter's thumbnail is used when there is no other image.
+
 Resources imported from third-party sources no longer offer "Request Approved Access", since no account on the other side can approve it. Resources submitted by users keep the button.
 
 The site and its API moved to quran.tech and api.quran.tech. Sign-in now stays on quran.tech with the session cookie on .quran.tech (everyone signed in before the move signs in once more), and ratq.itqan.dev redirects to quran.tech. api.ratq.itqan.dev keeps answering as an alias for API keys.

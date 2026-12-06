@@ -36,7 +36,7 @@ export const PUBLIC_PATHS = [
   '/', '/resources', '/resources/roadmap', '/resources/wizard', '/resources/stacks', '/categories', '/publishers',
   '/standards', '/licenses', '/about', '/roadmap', '/faq', '/changelog', '/status', '/docs', '/contributors',
   '/contact', '/legal',
-].filter((p) => !isMockRoute(p));
+].filter((p) => !isMockRoute(p) && !isHiddenRoute(p));
 
 // Hidden (mock-only on production) paths count as unknown, so the server answers them with a real 404.
 export const isKnownPath = (pathname: string): boolean =>

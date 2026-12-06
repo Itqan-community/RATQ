@@ -10,6 +10,7 @@ import { ResourceCard } from '@/components/resources/ResourceCard';
 import { ResourceFilters } from '@/components/resources/ResourceFilters';
 import { CatalogWizardHelper } from '@/components/resources/CatalogWizardHelper';
 import { useCatalogStore } from '@/store/useCatalogStore';
+import { showTrustSignals, trustCopy } from '@/lib/mockRoutes';
 import {
   domainKeys,
   domainOptions,
@@ -462,7 +463,7 @@ export const Catalog: React.FC = () => {
           {t('catalog.title')}
         </h1>
         <p className="text-xs sm:text-sm text-fg-subtle mt-1">
-          {t('catalog.subtitle')}
+          {t(trustCopy('catalog.subtitle'))}
         </p>
 
         {/* Smart Wizard Helper Banner */}
@@ -535,6 +536,7 @@ export const Catalog: React.FC = () => {
           </button>
 
           {/* 1. قائمة منسدلة: شارة إتقان */}
+          {showTrustSignals() && (<>
           <div className="relative" ref={badgeDropdownRef}>
             <button
               type="button"
@@ -702,6 +704,7 @@ export const Catalog: React.FC = () => {
               </div>
             )}
           </div>
+          </>)}
 
           {/* Quick Mobile Sections Menu Trigger */}
           <button

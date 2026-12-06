@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
-import { isHiddenRoute } from '@/lib/mockRoutes';
+import { isHiddenRoute, showTrustSignals, trustCopy } from '@/lib/mockRoutes';
 import { ResourceCard } from '@/components/resources/ResourceCard';
 import { ItqanBadge } from '@/components/ui/ItqanBadge';
 import { mockRepo } from '@/lib/supabase';
@@ -72,8 +72,8 @@ export const Home: React.FC = () => {
   const publishersCount = isLive() ? new Set(resources.map((r) => r.publisher_id).filter(Boolean)).size : publishers.length;
   const trustMetrics = [
     { label: t('home.metric_resources'), value: resources.length },
-    { label: t('home.metric_publishers'), value: publishersCount },
-    { label: t('home.metric_badges'), value: resources.filter((r) => r.itqan_level !== 'none').length },
+    { label: t(trustCopy('home.metric_publishers')), value: publishersCount },
+    ...(showTrustSignals() ? [{ label: t('home.metric_badges'), value: resources.filter((r) => r.itqan_level !== 'none').length }] : []),
     ...(isLive() ? [] : [{ label: t('home.metric_keys'), value: keys.length }]),
   ];
 
@@ -88,8 +88,8 @@ export const Home: React.FC = () => {
 
   const faqs = [
     {
-      q: t('home.faq1_q'),
-      a: t('home.faq1_a'),
+      q: t(trustCopy('home.faq1_q')),
+      a: t(trustCopy('home.faq1_a')),
     },
     {
       q: t('home.faq2_q'),
@@ -131,7 +131,7 @@ export const Home: React.FC = () => {
               </h1>
 
               <p className="mt-5 text-sm sm:text-base text-fg-muted max-w-xl leading-relaxed">
-                {t('home.hero_sub')}
+                {t(trustCopy('home.hero_sub'))}
               </p>
 
               {/* Large Hero Search Bar */}
@@ -177,8 +177,8 @@ export const Home: React.FC = () => {
                       <ShieldCheck className="w-4 h-4" />
                     </div>
                     <div className="flex flex-col text-start">
-                      <span className="text-[11px] sm:text-xs font-bold text-fg leading-tight">{t('home.card1_t')}</span>
-                      <span className="text-[9px] sm:text-[10px] text-fg-subtle leading-tight mt-0.5">{t('home.card1_d')}</span>
+                      <span className="text-[11px] sm:text-xs font-bold text-fg leading-tight">{t(trustCopy('home.card1_t'))}</span>
+                      <span className="text-[9px] sm:text-[10px] text-fg-subtle leading-tight mt-0.5">{t(trustCopy('home.card1_d'))}</span>
                     </div>
                   </div>
                 </div>
@@ -261,7 +261,7 @@ export const Home: React.FC = () => {
               </h1>
 
               <p className="mt-5 text-sm sm:text-base text-fg-muted max-w-xl leading-relaxed">
-                {t('home.hero_sub')}
+                {t(trustCopy('home.hero_sub'))}
               </p>
 
               {/* Large Hero Search Bar */}
@@ -311,7 +311,7 @@ export const Home: React.FC = () => {
             </h1>
 
             <p className="mt-5 text-sm sm:text-base text-fg-muted max-w-2xl leading-relaxed">
-              {t('home.hero_sub')}
+              {t(trustCopy('home.hero_sub'))}
             </p>
 
             {/* Large Hero Search Bar */}
@@ -463,9 +463,9 @@ export const Home: React.FC = () => {
               <div className="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-700 flex items-center justify-center font-bold text-sm mb-4">
                 {t('home.step2_n')}
               </div>
-              <h3 className="text-sm font-bold text-fg mb-1">{t('home.step2_t')}</h3>
+              <h3 className="text-sm font-bold text-fg mb-1">{t(trustCopy('home.step2_t'))}</h3>
               <p className="text-xs text-fg-muted leading-relaxed">
-                {t('home.step2_d')}
+                {t(trustCopy('home.step2_d'))}
               </p>
             </div>
 
@@ -482,7 +482,8 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. Itqan Standard Highlight */}
+      {/* 6. Itqan Standard Highlight (production hides the standard, see showTrustSignals) */}
+      {!isHiddenRoute('/standards') && (
       <section className="py-16 border-b border-border bg-qtd-950 text-white text-start relative overflow-hidden">
         {/* Interactive DotField Background from React Bits */}
         <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
@@ -543,6 +544,7 @@ export const Home: React.FC = () => {
           </div>
         </div>
       </section>
+      )}
 
       {/* 7. FAQ Preview */}
       <section className="py-16 border-b border-border text-start">
