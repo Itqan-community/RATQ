@@ -28,6 +28,9 @@ services:
       FRONTEND_URL: ${FRONTEND_URL}
       COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}
       OAUTH_CALLBACK_URL: ${OAUTH_CALLBACK_URL}
+      # Daily GitHub stats job (.github/workflows/refresh-github-stats.yml); it answers not_configured without both.
+      JOBS_SECRET: ${JOBS_SECRET:-}
+      GITHUB_STATS_TOKEN: ${GITHUB_STATS_TOKEN:-}
     volumes:
       - payload_media:/app/media
 
