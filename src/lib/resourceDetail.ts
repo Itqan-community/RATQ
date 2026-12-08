@@ -49,7 +49,8 @@ export function apiAccess(r: Resource, en: boolean): ApiAccess | null {
     sample: a.sample_request?.trim() || undefined,
   };
   const kept = Object.fromEntries(Object.entries(out).filter(([, v]) => v)) as ApiAccess;
-  return Object.keys(kept).length ? kept : null;
+  // Data formats alone ("Web page") is not API access.
+  return Object.keys(kept).some((k) => k !== 'formats') ? kept : null;
 }
 
 // The provider's own page for this resource: the CMS asset page, else the website, else the docs.
