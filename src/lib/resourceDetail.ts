@@ -33,6 +33,10 @@ export function photosFor(r: Pick<Resource, 'preview_images' | 'image_url' | 'au
 export const downloadHref = (r: Resource): string | null =>
   isOpenAccess(r) && r.download_url && isHttpUrl(r.download_url) ? r.download_url : null;
 
+// Anything anyone can open without asking: if there is one, there is no access to request.
+export const hasPublicLink = (r: Partial<Pick<Resource, 'repo_url' | 'homepage_url' | 'download_url' | 'docs_url'>>): boolean =>
+  [r.repo_url, r.homepage_url, r.download_url, r.docs_url].some((u) => !!u && isHttpUrl(u));
+
 export interface ApiAccess { baseUrl?: string; apiKeyUrl?: string; playgroundUrl?: string; auth?: string; formats?: string; rateLimits?: string; sample?: string }
 
 // Access & API tab content; null when the resource has no API field (docs alone already has its header button).

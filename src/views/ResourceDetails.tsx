@@ -36,7 +36,7 @@ import { ResourceAppBadges } from '@/components/resources/ResourceAppBadges';
 import { ResourceCard } from '@/components/resources/ResourceCard';
 import { ResourcePhotoCarousel } from '@/components/resources/ResourcePhotoCarousel';
 import { GithubRepoPreview } from '@/components/resources/GithubRepoPreview';
-import { apiAccess, ctaBanner, downloadHref, isSynthesizedLicense, originalUrl, photosFor, relatedTo, siteHost } from '@/lib/resourceDetail';
+import { apiAccess, ctaBanner, downloadHref, hasPublicLink, isSynthesizedLicense, originalUrl, photosFor, relatedTo, siteHost } from '@/lib/resourceDetail';
 import {
   Globe,
   Package,
@@ -275,8 +275,7 @@ export const ResourceDetails: React.FC = () => {
                 request (as on old prod's resource page), so offer the request here too. Guests go sign in first.
                 Not on sheet-imported rows: their owners are no-login accounts, so nobody could approve it.
                 Not when a public link exists: there is nothing to ask permission for. */}
-            {isLiveRes && resource.access_level === 'open' && !resource.sheet_id
-              && ![resource.repo_url, resource.homepage_url, resource.download_url].some((u) => u && isHttpUrl(u)) && (
+            {isLiveRes && resource.access_level === 'open' && !resource.sheet_id && !hasPublicLink(resource) && (
               <Button
                 variant="gold"
                 size="md"
