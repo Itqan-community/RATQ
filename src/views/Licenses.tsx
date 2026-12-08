@@ -167,7 +167,7 @@ export const Licenses: React.FC = () => {
 
                   {/* License Description */}
                   <p className="text-xs text-fg-muted mb-4 leading-relaxed">
-                    {lic.notes_ar}
+                    {en ? lic.notes_en : lic.notes_ar}
                   </p>
 
                   {/* 4 CC Dimensions Grid */}

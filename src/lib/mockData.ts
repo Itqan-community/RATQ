@@ -109,6 +109,7 @@ export const DEMO_LICENSES: License[] = [
     allows_modification: true,
     is_osi_approved: true,
     notes_ar: 'تنازل كامل عن حقوق النشر في الملك العام؛ حرية مطلقة للاستخدام والتعديل وإعادة التوزيع دون قيد.',
+    notes_en: 'Full public domain dedication; free to use, modify and redistribute without restriction.',
   },
   {
     id: 'cc-by',
@@ -121,6 +122,7 @@ export const DEMO_LICENSES: License[] = [
     allows_modification: true,
     is_osi_approved: false,
     notes_ar: 'تتيح المشاركة والتعديل لأي غرض بما في ذلك التجاري، شريطة ذكر المصدر ونسب العمل لصاحبه.',
+    notes_en: 'Sharing and adaptation for any purpose, including commercial, as long as the source is credited.',
   },
   {
     id: 'cc-by-sa',
@@ -133,6 +135,7 @@ export const DEMO_LICENSES: License[] = [
     allows_modification: true,
     is_osi_approved: false,
     notes_ar: 'تسمح بالمشاركة والتعديل حتى تجارياً، بشرط ذكر المصدر وترخيص الأعمال المشتقة بنفس الشروط بالمثل.',
+    notes_en: 'Sharing and adaptation, including commercial, with credit and the same license for derivative works.',
   },
   {
     id: 'cc-by-nd',
@@ -145,6 +148,7 @@ export const DEMO_LICENSES: License[] = [
     allows_modification: false,
     is_osi_approved: false,
     notes_ar: 'تتيح إعادة التوزيع تجارياً وغير تجاري، شريطة تمرير العمل كاملاً دون أي تعديل ومع ذكر المصدر.',
+    notes_en: 'Commercial and non-commercial redistribution of the unchanged work, with credit.',
   },
   {
     id: 'cc-by-nc',
@@ -157,6 +161,7 @@ export const DEMO_LICENSES: License[] = [
     allows_modification: true,
     is_osi_approved: false,
     notes_ar: 'تسمح بتعديل العمل والبناء عليه وتوزيعه للأغراض غير التجارية فقط مع وجوب ذكر المصدر.',
+    notes_en: 'Adaptation and sharing for non-commercial purposes only, with credit.',
   },
   {
     id: 'cc-by-nc-sa',
@@ -169,6 +174,7 @@ export const DEMO_LICENSES: License[] = [
     allows_modification: true,
     is_osi_approved: false,
     notes_ar: 'تتيح البناء على العمل للأغراض غير التجارية بشرط الإسناد وترخيص العمل الجديد بنفس الشروط بالمثل.',
+    notes_en: 'Non-commercial adaptation with credit, and the same license for the new work.',
   },
   {
     id: 'cc-by-nc-nd',
@@ -181,6 +187,7 @@ export const DEMO_LICENSES: License[] = [
     allows_modification: false,
     is_osi_approved: false,
     notes_ar: 'الرخصة الأكثر تقييداً؛ تسمح بتنزيل ومشاركة العمل غير تجارياً فقط دون أي تعديل ومع ذكر المصدر.',
+    notes_en: 'The most restrictive license: non-commercial sharing only, with no changes and with credit.',
   },
 ];
 

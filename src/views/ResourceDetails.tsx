@@ -22,7 +22,7 @@ import { Report, Review } from '@/types';
 import { useAuthStore } from '@/store/useAuthStore';
 import { deleteComment, fetchComments, postComment } from '@/lib/payloadComments';
 import { formatDate, versionLabel } from '@/lib/format';
-import { localizeResource, pickText } from '@/lib/localizeResource';
+import { localizeResource, pickText, publisherName } from '@/lib/localizeResource';
 import { RESOURCE_TYPES } from '@/lib/constants';
 import { hasLicenseBadge, isHttpUrl, isOpenAccess, licenseLabel } from '@/lib/resourceMapping';
 import { groupTechRows, sourceRows } from '@/lib/sourceDetails';
@@ -122,6 +122,7 @@ export const ResourceDetails: React.FC = () => {
   }
 
   const loc = localizeResource(resource, locale);
+  const publisherLabel = publisherName(resource.publisher, locale === 'en');
   const reviews = isLiveRes ? liveReviews : mockRepo.getReviews(resource.id);
   const ecosystemApps = getAppsUsingResource(resource.slug, resource.title_ar);
   // Comments and reports live in Payload, so (like old prod) they exist for Payload resources only; CMS entries have neither.
@@ -143,6 +144,7 @@ export const ResourceDetails: React.FC = () => {
       : `${resource.license?.name_ar || resource.license_id} (${resource.license_spdx || resource.license?.name_en || resource.license_id})`
     : licenseLabel(resource, locale === 'en');
   const attribution = pickText(resource.attribution, locale === 'en');
+  const pickLicenseNote = locale === 'en' ? resource.license?.notes_en : resource.license?.notes_ar;
 
   const tabs: TabItem[] = [
     { id: 'overview', label: t('detail.tab_overview') },
@@ -271,8 +273,10 @@ export const ResourceDetails: React.FC = () => {
 
             {/* Live resources are all 'open' in the design model, but the API still gates keys behind an approved
                 request (as on old prod's resource page), so offer the request here too. Guests go sign in first.
-                Not on sheet-imported rows: their owners are no-login accounts, so nobody could approve it. */}
-            {isLiveRes && resource.access_level === 'open' && !resource.sheet_id && (
+                Not on sheet-imported rows: their owners are no-login accounts, so nobody could approve it.
+                Not when a public link exists: there is nothing to ask permission for. */}
+            {isLiveRes && resource.access_level === 'open' && !resource.sheet_id
+              && ![resource.repo_url, resource.homepage_url, resource.download_url].some((u) => u && isHttpUrl(u)) && (
               <Button
                 variant="gold"
                 size="md"
@@ -460,7 +464,7 @@ export const ResourceDetails: React.FC = () => {
                   </div>
                   <div className="flex flex-col gap-1.5 sm:border-s sm:ps-4 border-border-subtle">
                     <div className="text-[11px] font-bold text-fg-subtle uppercase tracking-wider">{t('detail.source_col')}</div>
-                    <p className="font-semibold text-sm text-fg">{(locale === 'en' && resource.publisher?.name_en) || resource.publisher?.name_ar || t('detail.source_unknown')}</p>
+                    <p className="font-semibold text-sm text-fg">{publisherLabel || t('detail.source_unknown')}</p>
                     {original && (
                       <a href={original} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-qtd-700 hover:underline font-medium">
                         {t('detail.view_original')} <ExternalLink className="w-3 h-3" />
@@ -469,9 +473,9 @@ export const ResourceDetails: React.FC = () => {
                   </div>
                 </div>
                 <div className="flex flex-col gap-2.5 text-fg leading-relaxed">
-                  {resource.license?.notes_ar && (
+                  {pickLicenseNote && (
                     <p className="text-fg-subtle bg-subtle p-3 rounded-lg border border-border-subtle">
-                      {resource.license.notes_ar}
+                      {pickLicenseNote}
                     </p>
                   )}
                   {!resource.license ? null : synthesizedLicense ? (
@@ -599,10 +603,10 @@ export const ResourceDetails: React.FC = () => {
               </span>
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 rounded-lg bg-qtd-100 dark:bg-qtd-900 text-qtd-700 dark:text-qtd-300 flex items-center justify-center font-bold text-sm shrink-0">
-                  {resource.publisher.name_ar.charAt(0)}
+                  {publisherLabel?.charAt(0)}
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-fg">{resource.publisher.name_ar}</h4>
+                  <h4 className="text-xs font-bold text-fg">{publisherLabel}</h4>
                   {verifiedPublisher && (
                     <span className="text-[10px] text-emerald-600 font-semibold flex items-center gap-1">
                       <CheckCircle className="w-3 h-3" /> {t('detail.verified_publisher')}
@@ -688,7 +692,7 @@ export const ResourceDetails: React.FC = () => {
             {(() => {
               type Row = { key: string; label: string; value: React.ReactNode };
               const rows: Row[] = [
-                { key: 'publisher', label: t('detail.tech_publisher'), value: resource.publisher?.name_ar },
+                { key: 'publisher', label: t('detail.tech_publisher'), value: publisherLabel },
                 { key: 'type', label: t('detail.tech_type'), value: (() => { const ty = RESOURCE_TYPES.find((x) => x.code === resource.resource_type); return ty ? (locale === 'en' ? ty.name_en : ty.name_ar) : resource.resource_type; })() },
                 { key: 'version', label: t('detail.tech_version'), value: resource.latest_version && versionLabel(resource.latest_version) },
                 { key: 'published', label: t('detail.tech_published'), value: resource.created_at && formatDate(resource.created_at) },
@@ -915,7 +919,7 @@ export const ResourceDetails: React.FC = () => {
               {loc.summary}
             </p>
             <div className="text-[11px] text-fg-subtle font-mono pt-1">
-              {t('detail.publisher_label')} {resource.publisher?.name_ar || t('detail.publisher_unknown')}
+              {t('detail.publisher_label')} {publisherLabel || t('detail.publisher_unknown')}
             </div>
           </div>
 

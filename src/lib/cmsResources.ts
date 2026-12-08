@@ -1,6 +1,7 @@
 // Itqan CMS assets -> design Resource. Port of live's repositories/cms.ts (same endpoints, same cms-<id> slugs).
 // The CMS answers browsers with CORS for quran.tech and beta.ratq.itqan.dev (verified), so it is fetched directly.
 import { categoriesFor, detectLang, licenseFor } from './resourceMapping';
+import { detectLanguage } from './localizeResource';
 import type { Publisher, Resource } from '@/types';
 
 const API_BASE = () => process.env.NEXT_PUBLIC_CMS_API_URL || 'https://api.cms.itqan.dev/cms-api';
@@ -136,6 +137,14 @@ export function cmsIdFromSlug(slug: string): number | null {
   return m ? Number(m[1]) : null;
 }
 
+// The CMS sometimes sends a long description that is only whitespace, or Arabic text in its English response.
+export function cmsDescription(long: string | undefined, short: string, en: boolean): string {
+  const l = long?.trim();
+  const s = short?.trim();
+  if (!l) return s;
+  return en && detectLanguage(l) === 'ar' && detectLanguage(s) === 'en' ? s : l;
+}
+
 // Detail endpoint: long description, reciter. null = the asset does not exist (or is not open access); a thrown error = source unreachable.
 export async function fetchCmsDetail(id: number): Promise<Resource | null> {
   const [res, arRes] = await Promise.all([get(`/assets/${id}/`, 'en'), get(`/assets/${id}/`, 'ar').catch(() => null)]);
@@ -144,11 +153,12 @@ export async function fetchCmsDetail(id: number): Promise<Resource | null> {
   const detail: CmsAssetDetail = await res.json();
   const ar: CmsAssetDetail | null = arRes?.ok ? await arRes.json().catch(() => null) : null;
   const base = toCmsResource(detail, ar ?? undefined);
-  const lang = detectLang(detail.long_description || detail.description);
+  const description = cmsDescription(detail.long_description, detail.description, true);
+  const lang = detectLang(description);
   return {
     ...base,
-    description_en: detail.long_description || base.description_en,
-    description_ar: ar?.long_description || ar?.description || base.description_ar,
+    description_en: description,
+    description_ar: ar ? cmsDescription(ar.long_description, ar.description, false) || base.description_ar : base.description_ar,
     content_language: lang,
     // Snapshots are not used: they are screenshots of the asset's JSON, not pictures of the resource.
   };

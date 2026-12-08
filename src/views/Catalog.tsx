@@ -220,7 +220,7 @@ export const Catalog: React.FC = () => {
     resetStoreFilters();
     updateQuery({ search: '', types: [], licenses: [], publishers: [], domains: [], riwayat: [], languages: [], hasApi: [], sort: 'relevance' });
   };
-  const publishers = useMemo(() => publisherOptions(allResources), [allResources]);
+  const publishers = useMemo(() => publisherOptions(allResources, en), [allResources, en]);
   const facets = useMemo(
     () => ({
       domains: domainOptions(allResources, en),

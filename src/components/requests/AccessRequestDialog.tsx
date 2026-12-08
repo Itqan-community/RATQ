@@ -1,3 +1,4 @@
+import { publisherName } from '@/lib/localizeResource';
 // src/components/requests/AccessRequestDialog.tsx
 import React, { useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
@@ -25,7 +26,7 @@ export const AccessRequestDialog: React.FC<AccessRequestDialogProps> = ({
   onClose,
   onSuccess,
 }) => {
-  const { t } = useTranslation('site');
+  const { t, i18n } = useTranslation('site');
   const [purpose, setPurpose] = useState('');
   const [intendedUse, setIntendedUse] = useState<any>('research');
   const [days, setDays] = useState('90');
@@ -81,7 +82,7 @@ export const AccessRequestDialog: React.FC<AccessRequestDialogProps> = ({
         <div className="flex items-center gap-2 p-3 rounded-lg bg-gold-50 dark:bg-gold-950/40 border border-gold-200 text-gold-900 dark:text-gold-200 text-xs">
           <Lock className="w-4 h-4 shrink-0" />
           <span>
-            <Trans t={t} i18nKey="access_request.approval_note" values={{ name: resource.publisher?.name_ar || t('access_request.publisher_fallback') }} components={{ b: <strong /> }} />
+            <Trans t={t} i18nKey="access_request.approval_note" values={{ name: publisherName(resource.publisher, i18n.language === 'en') || t('access_request.publisher_fallback') }} components={{ b: <strong /> }} />
           </span>
         </div>
 

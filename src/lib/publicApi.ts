@@ -2,7 +2,7 @@
 // bookmarks keep working after the swap. Same shape (ids 100000+cms / 200000+payload, raw CMS category as `type`,
 // string page cursors) and same filters as live's aggregator, but it reads the sources through the beta's fetchers.
 // Fetch-only (runs in the Cloudflare Worker).
-import { fetchAllAssets, get, type CmsAsset, type CmsAssetDetail } from './cmsResources';
+import { fetchAllAssets, get, type CmsAsset, type CmsAssetDetail, cmsDescription } from './cmsResources';
 import { matchesLicenseFilter, matchesPublisherFilter, SORT_OPTIONS, type SortOption } from './catalogQuery';
 import { normalizeArabic } from './format';
 import { isHttpUrl } from './resourceMapping';
@@ -309,9 +309,9 @@ async function fetchCmsDetailApi(id: number): Promise<ApiResource | null> {
   const base = cmsToApi(detail, ar ?? undefined);
   return {
     ...base,
-    description: detail.long_description || base.description,
-    content_language: detectLanguage(detail.long_description) ?? base.content_language,
-    description_ar: ar?.long_description || ar?.description || base.description_ar,
+    description: cmsDescription(detail.long_description, detail.description, true) || base.description,
+    content_language: detectLanguage(cmsDescription(detail.long_description, detail.description, true)) ?? base.content_language,
+    description_ar: ar?.long_description?.trim() || ar?.description || base.description_ar,
     name_ar: ar?.name || base.name_ar,
     // Snapshot links are presigned (~1h): returned fresh, never persisted.
     preview_images: (detail.snapshots ?? []).map((s) => s.image_url).filter(isHttpUrl),

@@ -1,7 +1,7 @@
 // Catalog URL state and filter semantics, ported from live (?search,type,license xN,publisher xN,sort) so
 // bookmarked links keep working. Pure functions only; the Catalog view owns the router wiring.
 import { languageName, normalizeArabic } from './format';
-import { pickText } from './localizeResource';
+import { pickText, publisherName } from './localizeResource';
 import type { Bilingual, Resource } from '@/types';
 
 export const SORT_OPTIONS = ['relevance', 'downloads', 'newest', 'oldest', 'name_asc', 'name_desc'] as const;
@@ -135,13 +135,13 @@ export function matchesPublisherFilter(key: string | null, selected: string[]): 
 
 export interface PublisherOption { key: string; name: string }
 
-export function publisherOptions(list: Resource[]): PublisherOption[] {
+export function publisherOptions(list: Resource[], en = false): PublisherOption[] {
   const byKey = new Map<string, PublisherOption>();
   for (const r of list) {
     const key = publisherKey(r);
-    if (key && r.publisher && !byKey.has(key)) byKey.set(key, { key, name: r.publisher.name_ar || r.publisher.name_en || key });
+    if (key && r.publisher && !byKey.has(key)) byKey.set(key, { key, name: publisherName(r.publisher, en) || key });
   }
-  return [...byKey.values()].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+  return [...byKey.values()].sort((a, b) => a.name.localeCompare(b.name, en ? 'en' : 'ar'));
 }
 
 // Sources-sheet facets. The URL and the match carry the stored value (Arabic first), so a bookmark survives a language
