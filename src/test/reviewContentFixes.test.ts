@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { cmsDescription } from '@/lib/cmsResources';
-import { apiAccess } from '@/lib/resourceDetail';
+import { apiAccess, hasPublicLink } from '@/lib/resourceDetail';
 import { publisherName } from '@/lib/localizeResource';
 import { publisherOptions } from '@/lib/catalogQuery';
 import type { Resource } from '@/types';
@@ -27,5 +27,10 @@ describe('review content fixes', () => {
   it('apiAccess_OnlyDataFormats_ReturnsNull', () => {
     const r = { api: { data_formats: ['Web page'] } } as unknown as Resource;
     expect(apiAccess(r, true)).toBeNull();
+  });
+  it('hasPublicLink_DocumentationOnly_ReturnsTrue', () => {
+    expect(hasPublicLink({ docs_url: 'https://example.org/docs' })).toBe(true);
+    expect(hasPublicLink({ docs_url: 'javascript:alert(1)' })).toBe(false);
+    expect(hasPublicLink({})).toBe(false);
   });
 });
