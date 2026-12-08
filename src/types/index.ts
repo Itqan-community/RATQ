@@ -99,6 +99,7 @@ export interface License {
   allows_modification: boolean;
   is_osi_approved: boolean;
   notes_ar?: string;
+  notes_en?: string;
 }
 
 export interface Category {

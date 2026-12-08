@@ -22,6 +22,9 @@ export function detectLanguage(text?: string | null): Language | undefined {
 // Sheet text in the site language, falling back to the other side so a half-filled row never shows blank.
 export const pickText = (b: Bilingual | undefined, en: boolean) => (en ? b?.en || b?.ar : b?.ar || b?.en) || undefined;
 
+export const publisherName = (p: { name_ar?: string; name_en?: string } | null | undefined, en: boolean) =>
+  pickText({ ar: p?.name_ar, en: p?.name_en }, en);
+
 type Localizable = Pick<Resource, 'title_ar' | 'summary_ar' | 'description_ar'> &
   Partial<Pick<Resource, 'title_en' | 'summary_en' | 'description_en' | 'content_language'>>;
 

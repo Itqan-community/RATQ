@@ -1,6 +1,7 @@
 // src/lib/appEcosystem.ts
 // Ecosystem Apps and their verified resource usages across Quran Tech Directory
 import { EcosystemApp } from '@/types';
+import { showTrustSignals } from './mockRoutes';
 
 export const ECOSYSTEM_APPS: EcosystemApp[] = [
   {
@@ -349,7 +350,8 @@ export function getAppsUsingResource(
   resourceSlugOrId: string,
   resourceName?: string
 ): EcosystemApp[] {
-  if (!resourceSlugOrId && !resourceName) return [];
+  // This list is hand-written and unverified: never claim adoption on production.
+  if (!showTrustSignals() || (!resourceSlugOrId && !resourceName)) return [];
 
   const targetSlug = (resourceSlugOrId || '').toLowerCase().trim();
   const targetName = (resourceName || '').trim();

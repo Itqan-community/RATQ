@@ -6,6 +6,12 @@ The format is based on Keep a Changelog.
 
 ## [Unreleased]
 
+### Fixed - quran.tech content review (English pages)
+- English pages show the English publisher name and license note.
+- A blank or Arabic-only CMS long description no longer replaces a usable short one.
+- The unverified "Apps using this resource" list is hidden on production; the publisher card no longer says "Verified".
+- Public resources no longer ask for approved access, and data formats alone no longer open an "Access & API" tab.
+
 ### Fixed
 The riwayah filter now lists each riwayah once, so a resource that covers several shows up under every one of them. Older filter links keep working. While a riwayah is selected, resources that only offer mushaf images for it are tagged.
 
