@@ -13,6 +13,7 @@ import { LicenseBadge } from '@/components/ui/LicenseBadge';
 import { RatingStars } from '@/components/ui/RatingStars';
 import { QuranQuote } from '@/components/ui/QuranQuote';
 import { CodeBlock } from '@/components/ui/CodeBlock';
+import { Markdown, looksLikeMarkdown } from '@/components/ui/Markdown';
 import { AccessRequestDialog } from '@/components/requests/AccessRequestDialog';
 import { Modal } from '@/components/ui/Modal';
 import { Input } from '@/components/ui/Input';
@@ -340,8 +341,8 @@ export const ResourceDetails: React.FC = () => {
               <div className="flex flex-col gap-6">
                 <div>
                   <h3 className="text-sm font-bold text-fg mb-2">{t('detail.overview_heading')}</h3>
-                  <div dir={loc.descriptionDir} className="text-xs text-fg leading-relaxed whitespace-pre-line bg-subtle/30 p-4 rounded-xl border border-border-subtle">
-                    {loc.description}
+                  <div dir={loc.descriptionDir} className={`text-xs text-fg leading-relaxed bg-subtle/30 p-4 rounded-xl border border-border-subtle ${looksLikeMarkdown(loc.description) ? '' : 'whitespace-pre-line'}`}>
+                    {looksLikeMarkdown(loc.description) ? <Markdown text={loc.description} /> : loc.description}
                   </div>
                 </div>
 

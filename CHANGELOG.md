@@ -6,6 +6,9 @@ The format is based on Keep a Changelog.
 
 ## [Unreleased]
 
+### Fixed - markdown in resource descriptions
+- Descriptions written in markdown (headings, tables, code blocks, bold, links) now render as formatted text instead of raw syntax. Affects cms-4, cms-6, cms-145 and cms-186. Plain descriptions are unchanged.
+
 ### Fixed - quran.tech content review (English pages)
 - English pages show the English publisher name and license note.
 - A blank or Arabic-only CMS long description no longer replaces a usable short one.
