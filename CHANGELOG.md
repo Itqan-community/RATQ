@@ -6,6 +6,9 @@ The format is based on Keep a Changelog.
 
 ## [Unreleased]
 
+### Changed - home page wording
+- The sixth step card on the English home page is titled "License & Accreditation" instead of "License & Itqan Standard", so the production site makes no Itqan Standard claim there.
+
 ### Fixed - markdown in resource descriptions
 - Descriptions written in markdown (headings, tables, code blocks, bold, links) now render as formatted text instead of raw syntax. Affects cms-145, cms-186 and cms-6 (Arabic). Plain descriptions, including bare bullet lists, are unchanged. Images in descriptions are not shown.
 
