@@ -55,7 +55,7 @@ export const WIZARD_JOURNEY_CARDS: WizardJourneyCard[] = [
   // 6. Decision 6 - License & Compliance
   {
     number: '06',
-    title_en: 'License & Itqan Standard',
+    title_en: 'License & Accreditation',
     family: 'step6',
   },
   // 7. Result - Vetted Stack Ready
