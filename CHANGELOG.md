@@ -10,6 +10,7 @@ The format is based on Keep a Changelog.
 - Tanzil and 18 other resources (quran.com, eQuran, Alfanous, QuranEnc and others) had English-only text, so the Arabic site showed English. They now have Arabic names and descriptions; the English site keeps the original English. Content change in the database, no code change.
 - The German translation page (Frank Bubenheim) also had English-only short and long descriptions; the Arabic site now shows an Arabic description.
 - 107 resources had Arabic titles mixing Arabic and Latin letters (for example "تفسير Bayan ul Quran (الأردية)"). Their Arabic titles are now fully Arabic ("تفسير بيان القرآن (الأردية)"); English titles are unchanged. Brand names written only in Latin letters (quran.com, eQuran and similar) are left as they are. The Itqan CMS titles were checked and need no change.
+- 98 Quran.com translation and tafsir descriptions named their translators and authors in Latin letters inside the Arabic text (for example "Bayan ul Quran ... (Dr. Israr Ahmad)"). The Arabic descriptions now name them in Arabic; product and technical terms such as Quran.com stay in Latin, and the English descriptions are unchanged. The sources sheet was updated with the new titles and descriptions, so a re-import keeps them.
 
 ### Changed - home page wording
 - The sixth step card on the English home page is titled "License & Accreditation" instead of "License & Itqan Standard", so the production site makes no Itqan Standard claim there.
