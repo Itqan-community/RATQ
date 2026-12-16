@@ -6,6 +6,9 @@ The format is based on Keep a Changelog.
 
 ## [Unreleased]
 
+### Fixed - Arabic text for 19 resources
+- Tanzil and 18 other resources (quran.com, eQuran, Alfanous, QuranEnc and others) had English-only text, so the Arabic site showed English. They now have Arabic names and descriptions; the English site keeps the original English. Content change in the database, no code change.
+
 ### Changed - home page wording
 - The sixth step card on the English home page is titled "License & Accreditation" instead of "License & Itqan Standard", so the production site makes no Itqan Standard claim there.
 
