@@ -26,7 +26,8 @@ export const DocsPage: React.FC = () => {
 };
 
 export const ContributorsPage: React.FC = () => {
-  const { t } = useTranslation('live');
+  const { t, i18n } = useTranslation('live');
+  const isAr = i18n.language === 'ar';
   return (
     <main className="container mx-auto max-w-5xl px-4 py-12 text-start">
       <h1 className="text-3xl sm:text-4xl font-extrabold text-fg tracking-tight">{t('contributors.pageTitle')}</h1>
@@ -42,7 +43,7 @@ export const ContributorsPage: React.FC = () => {
                 {c.name}
               </a>
             </div>
-            <p className="text-sm leading-7 text-fg-muted" dir="ltr">{c.contribution}</p>
+            <p className="text-sm leading-7 text-fg-muted">{isAr ? c.contributionAr : c.contribution}</p>
             <div className="mt-auto flex flex-wrap gap-4 text-xs font-bold">
               <a href={c.issueUrl} target="_blank" rel="noopener noreferrer" className="text-qtd-700 hover:underline">
                 {t('contributors.viewIssue')}

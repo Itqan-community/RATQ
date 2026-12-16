@@ -716,18 +716,21 @@ export const Catalog: React.FC = () => {
             <span>{t('catalog.toc')}</span>
           </button>
 
-          <select
-            value={sort}
-            onChange={(e) => updateQuery({ sort: e.target.value as SortOption })}
-            aria-label={t('catalog.sort_aria')}
-            className="px-3 py-2 rounded-xl border border-border bg-canvas text-xs font-semibold text-fg hover:border-qtd-300 focus:outline-none focus:border-qtd-500 cursor-pointer"
-          >
-            {SORT_OPTIONS.map((o) => (
-              <option key={o} value={o}>
-                {t(`catalog.sort_${o}`)}
-              </option>
-            ))}
-          </select>
+          <div className="relative flex items-center">
+            <select
+              value={sort}
+              onChange={(e) => updateQuery({ sort: e.target.value as SortOption })}
+              aria-label={t('catalog.sort_aria')}
+              className="appearance-none ps-3 pe-8 py-2 rounded-xl border border-border bg-canvas text-xs font-semibold text-fg hover:border-qtd-300 focus:outline-none focus:border-qtd-500 cursor-pointer"
+            >
+              {SORT_OPTIONS.map((o) => (
+                <option key={o} value={o}>
+                  {t(`catalog.sort_${o}`)}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute end-3 w-3.5 h-3.5 text-fg-subtle" aria-hidden="true" />
+          </div>
 
           {/* Results Count Tag */}
           <span className="text-xs font-mono text-fg-subtle bg-subtle px-2.5 py-1.5 rounded-xl border border-border-subtle whitespace-nowrap">
