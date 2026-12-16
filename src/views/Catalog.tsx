@@ -960,7 +960,7 @@ export const Catalog: React.FC = () => {
             </div>
 
             <div className="p-5 overflow-y-auto flex-1">
-              <ResourceFilters url={{ query: { ...query, riwayat }, onChange: updateQuery, publishers, ...facets }} />
+              <ResourceFilters className="lg:w-full" url={{ query: { ...query, riwayat }, onChange: updateQuery, publishers, ...facets }} />
             </div>
 
             <div className="p-4 border-t border-border bg-subtle/30 flex items-center justify-between gap-3">

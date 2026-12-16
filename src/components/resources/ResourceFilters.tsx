@@ -41,12 +41,14 @@ export interface ResourceFiltersProps {
   hideBadges?: boolean;
   hideAccess?: boolean;
   url?: CatalogUrlBinding;
+  className?: string;
 }
 
 export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
   hideBadges = !showTrustSignals(),
   hideAccess = !showTrustSignals(),
   url,
+  className = 'lg:w-64',
 }) => {
   const { t, i18n } = useTranslation('site');
   const en = i18n.language === 'en';
@@ -88,7 +90,7 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
   ];
 
   return (
-    <aside className="w-full lg:w-64 shrink-0 text-start flex flex-col gap-6 p-4 rounded-xl border border-border bg-canvas shadow-2xs">
+    <aside className={`w-full ${className} shrink-0 text-start flex flex-col gap-6 p-4 rounded-xl border border-border bg-canvas shadow-2xs`}>
       <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
         <h3 className="text-xs font-bold text-fg uppercase tracking-wider">{t('filters.title')}</h3>
         <button
