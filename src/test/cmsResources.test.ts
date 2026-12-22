@@ -127,6 +127,23 @@ describe('fetchCmsResources', () => {
     await fetchCmsResources();
     expect(String((f.mock.calls as unknown[][])[0][0])).toContain('is_open_access=true');
   });
+
+  // The CMS honors page_size (verified live: page_size=1000 returns all 111 assets in one call) but silently ignores
+  // pagesize, limit and per_page, so the exact parameter name matters.
+  it('fetchCmsResources_RequestsLargePageSize_UsingPageSizeParam', async () => {
+    const f = vi.fn(async () => json({ count: 0, results: [] }));
+    vi.stubGlobal('fetch', f);
+    await fetchCmsResources();
+    const url = new URL(String((f.mock.calls as unknown[][])[0][0]));
+    expect(url.searchParams.get('page_size')).toBe('1000');
+  });
+
+  it('fetchCmsResources_ServerHonorsPageSize_OneCallPerLanguage', async () => {
+    const calls = stubCms({ '1': [asset(1), asset(2), asset(3), asset(4), asset(5)] }, 5);
+    const out = await fetchCmsResources();
+    expect(out).toHaveLength(5);
+    expect(calls.sort()).toEqual(['ar:1', 'en:1']);
+  });
 });
 
 describe('cmsIdFromSlug', () => {
