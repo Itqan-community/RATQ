@@ -7,8 +7,11 @@ import type { Publisher, Resource } from '@/types';
 const API_BASE = () => process.env.NEXT_PUBLIC_CMS_API_URL || 'https://api.cms.itqan.dev/cms-api';
 const GALLERY_BASE = process.env.NEXT_PUBLIC_CMS_GALLERY_URL || 'https://cms.itqan.dev/gallery/asset';
 
-// The list endpoint paginates at a fixed ~20/page and ignores ?limit. Live caps at 15 pages (300 assets);
-// 50 keeps the cap well above the 102 assets today without an unbounded loop.
+// The list endpoint defaults to 20/page and ignores ?limit, ?pagesize and ?per_page, but honors ?page_size (verified
+// live: page_size=1000 returns all 111 assets in one call, vs ~6 calls per language that took 10-15s in a browser).
+// If the server ever caps it lower, fetchAllAssets still pages from the size it actually got back.
+// MAX_PAGES keeps the fallback loop bounded.
+const PAGE_SIZE = 1000;
 const MAX_PAGES = 50;
 const TIMEOUT_MS = 15_000;
 
@@ -39,7 +42,7 @@ export const get = (path: string, lang: Lang) =>
   });
 
 async function fetchPage(page: number, lang: Lang): Promise<CmsListResponse | null> {
-  const res = await get(`/assets/?is_open_access=true&page=${page}`, lang);
+  const res = await get(`/assets/?is_open_access=true&page=${page}&page_size=${PAGE_SIZE}`, lang);
   return res.ok ? res.json() : null;
 }
 
