@@ -19,17 +19,26 @@ export default function ClientApp() {
   const [early] = useState(() => isStaticPath(window.location.pathname));
   useEffect(() => {
     const { first, all } = hydrateResourcesStaged();
-    // Render on Payload alone (~1s) instead of waiting ~15s for the CMS. Skipped for static entry pages (they already
-    // render) and for cms-* paths, whose page needs the CMS data on first paint.
-    if (!early && !window.location.pathname.includes('cms-')) void first.then((ok) => ok && setStage((s) => (s === 'loading' ? 'partial' : s)));
-    // Requests need the full resource list (join) and the session, so they hydrate last.
-    Promise.all([all, isLive() ? useAuthStore.getState().hydrateAuth() : undefined])
+    const auth = Promise.resolve(isLive() ? useAuthStore.getState().hydrateAuth() : undefined).catch(() => undefined);
+    // Requests join against the resource list and need the session. The CMS adds no requests or keys, so Payload
+    // alone is enough; if Payload failed, wait for the merged list like before. Resolves true = Payload is in.
+    const userReady = Promise.all([first, auth]).then(async ([ok]) => {
+      if (!ok) await all;
+      if (useAuthStore.getState().isAuthenticated && isLive()) await hydrateUserData().catch(() => undefined); // a failed join must not block the page or the status
+      return ok;
+    });
+    // Render on Payload alone (~1s) instead of waiting ~15s for the CMS, but only once the session is known (a signed-in
+    // user must never look like a guest). Skipped for static entry pages (they already render) and for cms-* paths,
+    // whose page needs the CMS data on first paint.
+    if (!early && !window.location.pathname.includes('cms-')) void userReady.then((ok) => ok && setStage((s) => (s === 'loading' ? 'partial' : s)));
+    Promise.all([all, userReady])
       .then(([status]) => {
         // Down state is rendered per data route by ApiDownGate; static pages keep working.
         useApiStatus.getState().set(status);
-        return useAuthStore.getState().isAuthenticated && isLive() ? hydrateUserData() : undefined;
+        // The CMS failing adds nothing to show, so keep the mounted app (and what the user typed).
+        setStage((s) => (s === 'partial' && status.failed.includes('cms') ? s : 'full'));
       })
-      .finally(() => setStage('full'));
+      .catch(() => setStage('full'));
   }, [early]);
   if (stage === 'loading' && !early) {
     return (
