@@ -230,9 +230,8 @@ export async function fetchPayloadResources(): Promise<Resource[]> {
 // Fetch every source once at boot and merge into the repo (CMS first, like live's SOURCES order). Each source
 // fails on its own: one down degrades to the other, only both down is a failure the caller must show with a retry.
 // Pure fetch of every source (no repo mutation): shared by the browser boot below and the server SEO pages.
-export async function fetchAllResources(): Promise<{ ok: boolean; failed: ('cms' | 'payload')[]; resources: Resource[] }> {
-  if (!PAYLOAD_API_URL) return { ok: true, failed: [], resources: [] };
-  const [cms, payload] = await Promise.allSettled([fetchCmsResources(), fetchPayloadResources()]);
+type Merged = { ok: boolean; failed: ('cms' | 'payload')[]; resources: Resource[] };
+function mergeSources(cms: PromiseSettledResult<Resource[]>, payload: PromiseSettledResult<Resource[]>): Merged {
   const failed: ('cms' | 'payload')[] = [];
   if (cms.status === 'rejected') { failed.push('cms'); console.error('Source "cms" failed:', cms.reason); }
   if (payload.status === 'rejected') { failed.push('payload'); console.error('Source "payload" failed:', payload.reason); }
@@ -241,6 +240,33 @@ export async function fetchAllResources(): Promise<{ ok: boolean; failed: ('cms'
     failed,
     resources: [...(cms.status === 'fulfilled' ? cms.value : []), ...(payload.status === 'fulfilled' ? payload.value : [])],
   };
+}
+
+export async function fetchAllResources(): Promise<Merged> {
+  if (!PAYLOAD_API_URL) return { ok: true, failed: [], resources: [] };
+  const [cms, payload] = await Promise.allSettled([fetchCmsResources(), fetchPayloadResources()]);
+  return mergeSources(cms, payload);
+}
+
+// Browser boot: Payload answers in ~1s but the CMS takes 15s+ (12 slow calls), so the list is published in two
+// steps. `first` resolves true once Payload alone is in the repo (the caller can render then; false = Payload
+// failed, wait for `all`). `all` publishes the CMS-first merge, exactly what hydrateResources returns.
+export function hydrateResourcesStaged(): { first: Promise<boolean>; all: Promise<{ ok: boolean; failed: ('cms' | 'payload')[] }> } {
+  if (!PAYLOAD_API_URL) return { first: Promise.resolve(false), all: Promise.resolve({ ok: true, failed: [] }) };
+  const settle = <T,>(p: Promise<T>) => p.then((value): PromiseSettledResult<T> => ({ status: 'fulfilled', value }), (reason): PromiseSettledResult<T> => ({ status: 'rejected', reason }));
+  const cms = settle(fetchCmsResources());
+  const payload = settle(fetchPayloadResources());
+  const first = payload.then((p) => {
+    if (p.status !== 'fulfilled') return false;
+    mockRepo.setLiveResources(p.value);
+    return true;
+  });
+  const all = Promise.all([cms, payload, first]).then(([c, p]) => {
+    const { ok, failed, resources } = mergeSources(c, p);
+    if (ok) mockRepo.setLiveResources(resources);
+    return { ok, failed };
+  });
+  return { first, all };
 }
 
 export async function hydrateResources(): Promise<{ ok: boolean; failed: ('cms' | 'payload')[] }> {
