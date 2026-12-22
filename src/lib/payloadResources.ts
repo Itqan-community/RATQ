@@ -207,7 +207,7 @@ async function fetchPayloadPage(page: number): Promise<PayloadList | null> {
   return res.ok ? res.json() : null;
 }
 
-async function fetchPayloadResources(): Promise<Resource[]> {
+export async function fetchPayloadResources(): Promise<Resource[]> {
   const first = await fetchPayloadPage(1);
   if (!first) throw new Error('Payload list failed');
   const totalPages = Math.min(MAX_PAGES, first.totalPages ?? Math.ceil((first.totalDocs ?? first.docs.length) / PAGE_SIZE));
