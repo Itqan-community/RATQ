@@ -1,7 +1,7 @@
 // Server-only helpers for the per-route SEO wrappers (runs in the Cloudflare Worker: fetch only, no fs).
 import { cache } from 'react';
 import type { Metadata } from 'next';
-import { fetchAllResources, fetchResourceBySlug, PAYLOAD_API_URL } from '@/lib/payloadResources';
+import { fetchPayloadResources, fetchResourceBySlug, PAYLOAD_API_URL } from '@/lib/payloadResources';
 import { SITE_NAME, ogImages } from '@/lib/seoMeta';
 import type { Resource } from '@/types';
 
@@ -16,19 +16,22 @@ export const decodeSlug = (s: string): string => {
   try { return decodeURIComponent(s); } catch { return s; }
 };
 
-// The full list is ~15 upstream calls (3-4s cold). A Worker isolate outlives requests, so a short module-level memo
-// keeps / , /resources and the sitemap fast. ponytail: per-isolate, not shared; move to the Workers Cache API if cold hits matter.
+// Payload only (a handful of calls): the Itqan CMS adds ~12 slow calls that always overran the timeout above, so
+// every `/` and `/resources` request waited the full 6s and then rendered no list at all. CMS resources (cms-N)
+// load in the SPA as before. A Worker isolate outlives requests, so a short module-level memo keeps / ,
+// /resources and the sitemap fast. ponytail: per-isolate, not shared; move to the Workers Cache API if cold hits matter.
 const LIST_TTL_MS = 5 * 60_000;
 let memo: { at: number; list: Resource[] } | undefined;
 
 // One fetch per request even though generateMetadata and the page both ask.
 export const getResources = cache(async (): Promise<Resource[]> => {
+  if (!PAYLOAD_API_URL) return [];
   if (memo && Date.now() - memo.at < LIST_TTL_MS) return memo.list;
   try {
-    const r = await within(fetchAllResources());
-    if (r.ok && r.failed.length === 0) memo = { at: Date.now(), list: r.resources }; // never memoize a degraded list
-    return r.resources;
-  } catch { return []; }
+    const list = await within(fetchPayloadResources());
+    memo = { at: Date.now(), list };
+    return list;
+  } catch { return []; } // a failed fetch is never memoized, so the next request retries
 });
 
 // Resource = found, null = definitely unknown (-> real 404), undefined = cannot tell (mock mode or a source down:
