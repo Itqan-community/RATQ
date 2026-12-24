@@ -206,8 +206,8 @@ export const HeroDepthCarousel: React.FC = () => {
                 <div className="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-teal-300/20 blur-2xl pointer-events-none" />
 
                 {/* Top: Step Sequence Number & Pill */}
-                <div className="flex items-center justify-between relative z-10">
-                  <span className="font-mono text-xs font-extrabold text-emerald-200">
+                <div className="flex items-center justify-between gap-3 relative z-10">
+                  <span className="font-mono text-xs font-extrabold shrink-0 text-emerald-200">
                     #{item.number}
                   </span>
                   <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 dark:bg-emerald-500/25 text-white dark:text-emerald-100 border border-white/30 dark:border-emerald-400/40 backdrop-blur-xs shadow-xs">
@@ -276,8 +276,8 @@ export const HeroDepthCarousel: React.FC = () => {
 
               {/* Top: Step Sequence Number & Distinctly Colored Step Tag */}
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className={`font-mono text-xs font-bold ${color.numberColor}`}>
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <span className={`font-mono text-xs font-bold shrink-0 ${color.numberColor}`}>
                     #{item.number}
                   </span>
                   <span
