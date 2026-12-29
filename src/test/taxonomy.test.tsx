@@ -10,6 +10,7 @@ import { toDesignResource, type PayloadResourceDoc } from '@/lib/payloadResource
 import { mockRepo } from '@/lib/supabase';
 import { Catalog } from '@/views/Catalog';
 import { Categories } from '@/views/Categories';
+import { ResourceCard } from '@/components/resources/ResourceCard';
 import type { Resource } from '@/types';
 
 const doc = (id: number, over: Partial<PayloadResourceDoc> = {}): PayloadResourceDoc => ({
@@ -206,5 +207,24 @@ describe('library and categories pages', () => {
     for (const c of CATEGORIES)
       for (const s of c.subcategories) expect(document.querySelector(`a[href="/resources?subcategory=${s.id}"]`)).not.toBeNull();
     expect(screen.getByRole('link', { name: /غير مصنفة/ })).toHaveTextContent('1');
+  });
+});
+
+describe('resource card chips', () => {
+  const card = (over: Partial<PayloadResourceDoc>, isCompact: boolean) =>
+    render(
+      <MemoryRouter>
+        <ResourceCard resource={toDesignResource(doc(1, over)) as Resource} isCompact={isCompact} />
+      </MemoryRouter>,
+    );
+
+  it.each([false, true])('ResourceCard_Classified_ShowsTypeAndSubcategory_compact_%s', (isCompact) => {
+    const view = card(api, isCompact);
+    expect(view.getByText(/^(API|واجهة برمجية \(API\))$/)).toBeTruthy();
+    expect(view.getByText(/^(Developer Tools|أدوات المطورين)$/)).toBeTruthy();
+  });
+
+  it('ResourceCard_Unclassified_ShowsNoChips', () => {
+    expect(card({}, false).queryByText(/^(Developer Tools|أدوات المطورين)$/)).toBeNull();
   });
 });

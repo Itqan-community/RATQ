@@ -25,6 +25,7 @@ import { deleteComment, fetchComments, postComment } from '@/lib/payloadComments
 import { formatDate, versionLabel } from '@/lib/format';
 import { localizeResource, pickText, publisherName } from '@/lib/localizeResource';
 import { RESOURCE_TYPES } from '@/lib/constants';
+import { taxonomyName, typeById } from '@/lib/taxonomy';
 import { hasLicenseBadge, isHttpUrl, isOpenAccess, licenseLabel } from '@/lib/resourceMapping';
 import { groupTechRows, sourceRows } from '@/lib/sourceDetails';
 import { showTrustSignals } from '@/lib/mockRoutes';
@@ -694,7 +695,7 @@ export const ResourceDetails: React.FC = () => {
               type Row = { key: string; label: string; value: React.ReactNode };
               const rows: Row[] = [
                 { key: 'publisher', label: t('detail.tech_publisher'), value: publisherLabel },
-                { key: 'type', label: t('detail.tech_type'), value: (() => { const ty = RESOURCE_TYPES.find((x) => x.code === resource.resource_type); return ty ? (locale === 'en' ? ty.name_en : ty.name_ar) : resource.resource_type; })() },
+                { key: 'type', label: t('detail.tech_type'), value: (() => { const taxo = resource.taxonomy && typeById(resource.taxonomy.type); if (taxo) return taxonomyName(taxo, locale === 'en'); const ty = RESOURCE_TYPES.find((x) => x.code === resource.resource_type); return ty ? (locale === 'en' ? ty.name_en : ty.name_ar) : resource.resource_type; })() },
                 { key: 'version', label: t('detail.tech_version'), value: resource.latest_version && versionLabel(resource.latest_version) },
                 { key: 'published', label: t('detail.tech_published'), value: resource.created_at && formatDate(resource.created_at) },
                 { key: 'license', label: t('detail.tech_license'), value: licenseLabel(resource, locale === 'en') },
