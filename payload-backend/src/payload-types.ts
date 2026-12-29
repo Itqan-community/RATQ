@@ -329,6 +329,9 @@ export interface Resource {
     | boolean
     | null;
   has_api?: ('yes' | 'no' | 'planned' | 'iframe') | null;
+  taxonomy_type?: string | null;
+  taxonomy_category?: string | null;
+  taxonomy_subcategory?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -654,6 +657,9 @@ export interface ResourcesSelect<T extends boolean = true> {
   tags?: T;
   data_formats?: T;
   has_api?: T;
+  taxonomy_type?: T;
+  taxonomy_category?: T;
+  taxonomy_subcategory?: T;
   updatedAt?: T;
   createdAt?: T;
 }

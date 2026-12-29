@@ -1,0 +1,62 @@
+{
+  "types": [
+    { "id": "audio", "en": "Audio", "ar": "صوتيات" },
+    { "id": "text", "en": "Text", "ar": "نصوص" },
+    { "id": "media", "en": "Media", "ar": "صور ومرئيات" },
+    { "id": "font", "en": "Font", "ar": "خطوط" },
+    { "id": "dataset", "en": "Dataset", "ar": "مجموعة بيانات" },
+    { "id": "api", "en": "API", "ar": "واجهة برمجية (API)" },
+    { "id": "library", "en": "Library", "ar": "مكتبة برمجية" },
+    { "id": "tool", "en": "Tool", "ar": "أداة" },
+    { "id": "ai-model", "en": "AI Model", "ar": "نموذج ذكاء اصطناعي" },
+    { "id": "ai-skill", "en": "AI Skill", "ar": "مهارة ذكاء اصطناعي" },
+    { "id": "mcp-server", "en": "MCP Server", "ar": "خادم MCP" }
+  ],
+  "categories": [
+    { "id": "mushaf", "en": "Mushaf", "ar": "المصحف", "subcategories": [
+      { "id": "page-layouts", "en": "Page Layouts", "ar": "تخطيطات الصفحات" },
+      { "id": "page-images", "en": "Page Images", "ar": "صور الصفحات" },
+      { "id": "line-word-positioning", "en": "Line & Word Positioning", "ar": "مواضع الأسطر والكلمات" },
+      { "id": "fonts-typography", "en": "Fonts & Typography", "ar": "الخطوط والطباعة" },
+      { "id": "scripts-qiraat", "en": "Scripts & Qira'at", "ar": "الرسم والقراءات" },
+      { "id": "translations", "en": "Translations", "ar": "ترجمات المعاني" },
+      { "id": "tafsir", "en": "Tafsir", "ar": "التفسير" },
+      { "id": "metadata", "en": "Metadata", "ar": "البيانات الوصفية" },
+      { "id": "search-embeddings", "en": "Search & Embeddings", "ar": "البحث والتضمينات" },
+      { "id": "agent-integrations", "en": "Agent Integrations", "ar": "تكاملات الوكلاء الأذكياء" }
+    ] },
+    { "id": "recitation", "en": "Recitation", "ar": "التلاوة", "subcategories": [
+      { "id": "audio-recordings", "en": "Audio Recordings", "ar": "التسجيلات الصوتية" },
+      { "id": "reciters", "en": "Reciters", "ar": "القراء" },
+      { "id": "timestamps-segments", "en": "Timestamps & Segments", "ar": "التوقيتات والمقاطع" },
+      { "id": "tajweed", "en": "Tajweed", "ar": "التجويد" },
+      { "id": "alignment", "en": "Alignment", "ar": "محاذاة الصوت مع النص" }
+    ] },
+    { "id": "linguistics", "en": "Linguistics", "ar": "علوم اللغة", "subcategories": [
+      { "id": "morphology-roots", "en": "Morphology & Roots", "ar": "الصرف والجذور" },
+      { "id": "grammar-irab", "en": "Grammar & I'rab", "ar": "النحو والإعراب" },
+      { "id": "word-by-word", "en": "Word-by-Word", "ar": "كلمة بكلمة" },
+      { "id": "vocabulary-semantics", "en": "Vocabulary & Semantics", "ar": "المفردات والدلالة" }
+    ] },
+    { "id": "memorization-revision", "en": "Memorization & Revision", "ar": "الحفظ والمراجعة", "subcategories": [
+      { "id": "memorization-plans", "en": "Memorization Plans & Schedules", "ar": "خطط الحفظ وجداوله" },
+      { "id": "revision", "en": "Revision (Muraja'ah)", "ar": "المراجعة" },
+      { "id": "recitation-assessment", "en": "Recitation Recognition & Assessment", "ar": "التعرف على التلاوة وتقييمها" },
+      { "id": "hifz-tracking", "en": "Hifz Tracking & Progress", "ar": "متابعة الحفظ والتقدم" },
+      { "id": "speech", "en": "Speech (ASR & TTS)", "ar": "تقنيات الكلام (التعرف والتوليد)" }
+    ] },
+    { "id": "ui-applications", "en": "UI & Applications", "ar": "الواجهات والتطبيقات", "subcategories": [
+      { "id": "ui-kits", "en": "UI Kits & Components", "ar": "حزم ومكونات الواجهات" }
+    ] },
+    { "id": "tools-settings", "en": "Tools & Settings", "ar": "الأدوات والإعدادات", "subcategories": [
+      { "id": "developer-tools", "en": "Developer Tools", "ar": "أدوات المطورين" },
+      { "id": "configuration-defaults", "en": "Configuration & Defaults", "ar": "التهيئة والإعدادات الافتراضية" }
+    ] },
+    { "id": "gamification", "en": "Gamification", "ar": "التلعيب", "subcategories": [
+      { "id": "rewards-badges", "en": "Rewards, Badges & Achievements", "ar": "المكافآت والشارات والإنجازات" },
+      { "id": "streaks-challenges", "en": "Streaks & Challenges", "ar": "المواظبة والتحديات" },
+      { "id": "points-progress", "en": "Points & Progress", "ar": "النقاط والتقدم" },
+      { "id": "leaderboards", "en": "Leaderboards & Competitions", "ar": "لوحات الصدارة والمسابقات" }
+    ] }
+  ]
+}

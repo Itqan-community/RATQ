@@ -1,0 +1,112 @@
+{
+  "quran-recitation-archive": {
+    "taxonomy_type": "Audio",
+    "taxonomy_category": "Recitation",
+    "taxonomy_subcategory": "Audio Recordings"
+  },
+  "tajweed-engning": {
+    "taxonomy_type": "Library",
+    "taxonomy_category": "Recitation",
+    "taxonomy_subcategory": "Tajweed"
+  },
+  "quran-svg": {
+    "taxonomy_type": "Media",
+    "taxonomy_category": "Mushaf",
+    "taxonomy_subcategory": "Page Images"
+  },
+  "quran-com": {
+    "taxonomy_type": "Library",
+    "taxonomy_category": "UI & Applications",
+    "taxonomy_subcategory": "UI Kits & Components"
+  },
+  "equran": {
+    "taxonomy_type": "Library",
+    "taxonomy_category": "UI & Applications",
+    "taxonomy_subcategory": "UI Kits & Components"
+  },
+  "quran-revision-companion": {
+    "taxonomy_type": "Library",
+    "taxonomy_category": "Memorization & Revision",
+    "taxonomy_subcategory": "Revision (Muraja'ah)"
+  },
+  "noor-ul-huda": {
+    "taxonomy_type": "Library",
+    "taxonomy_category": "UI & Applications",
+    "taxonomy_subcategory": "UI Kits & Components"
+  },
+  "quranic": {
+    "taxonomy_type": "Library",
+    "taxonomy_category": "Mushaf",
+    "taxonomy_subcategory": "Search & Embeddings"
+  },
+  "quranic-search-v2": {
+    "taxonomy_type": "Library",
+    "taxonomy_category": "Mushaf",
+    "taxonomy_subcategory": "Search & Embeddings"
+  },
+  "othman-quran-browser": {
+    "taxonomy_type": "Tool",
+    "taxonomy_category": "Mushaf",
+    "taxonomy_subcategory": "Search & Embeddings"
+  },
+  "alfanous": {
+    "taxonomy_type": "Library",
+    "taxonomy_category": "Mushaf",
+    "taxonomy_subcategory": "Search & Embeddings"
+  },
+  "quran-analysis": {
+    "taxonomy_type": "Tool",
+    "taxonomy_category": "Mushaf",
+    "taxonomy_subcategory": "Search & Embeddings"
+  },
+  "mushafimad": {
+    "taxonomy_type": "Library",
+    "taxonomy_category": "Mushaf",
+    "taxonomy_subcategory": "Page Layouts"
+  },
+  "kalimat": {
+    "taxonomy_type": "API",
+    "taxonomy_category": "Mushaf",
+    "taxonomy_subcategory": "Search & Embeddings"
+  },
+  "tanzil": {
+    "taxonomy_type": "Text",
+    "taxonomy_category": "Mushaf",
+    "taxonomy_subcategory": "Scripts & Qira'at"
+  },
+  "quranic-word-level-audio-resources": {
+    "taxonomy_type": "Text",
+    "taxonomy_category": "Recitation",
+    "taxonomy_subcategory": "Timestamps & Segments"
+  },
+  "quranic-questions-resources": {
+    "taxonomy_type": "Text",
+    "taxonomy_category": "Mushaf",
+    "taxonomy_subcategory": "Metadata"
+  },
+  "quran-com-api": {
+    "taxonomy_type": "API",
+    "taxonomy_category": "Mushaf",
+    "taxonomy_subcategory": "Scripts & Qira'at"
+  },
+  "quran-json": {
+    "taxonomy_type": "Dataset",
+    "taxonomy_category": "Mushaf",
+    "taxonomy_subcategory": "Scripts & Qira'at"
+  },
+  "quranenc": {
+    "taxonomy_type": "API",
+    "taxonomy_category": "Mushaf",
+    "taxonomy_subcategory": "Translations"
+  },
+  "qqac": {
+    "taxonomy_type": "Dataset",
+    "taxonomy_category": "Mushaf",
+    "taxonomy_subcategory": "Tafsir"
+  },
+  "aqqac": {
+    "taxonomy_type": "Dataset",
+    "taxonomy_category": "Mushaf",
+    "taxonomy_subcategory": "Tafsir"
+  }
+}
