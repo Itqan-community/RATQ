@@ -17,6 +17,7 @@ import * as migration_20260923_105027_add_resources_audio_preview_fields from '.
 import * as migration_20261004_120000_add_resources_content_language from './20261004_120000_add_resources_content_language';
 import * as migration_20261122_081736_add_resources_sheet_fields from './20261122_081736_add_resources_sheet_fields';
 import * as migration_20261129_143432_add_resources_riwayah_images_only from './20261129_143432_add_resources_riwayah_images_only';
+import * as migration_20261229_122910_add_resources_taxonomy_fields from './20261229_122910_add_resources_taxonomy_fields';
 
 export const migrations = [
   {
@@ -112,6 +113,11 @@ export const migrations = [
   {
     up: migration_20261129_143432_add_resources_riwayah_images_only.up,
     down: migration_20261129_143432_add_resources_riwayah_images_only.down,
-    name: '20261129_143432_add_resources_riwayah_images_only'
+    name: '20261129_143432_add_resources_riwayah_images_only',
+  },
+  {
+    up: migration_20261229_122910_add_resources_taxonomy_fields.up,
+    down: migration_20261229_122910_add_resources_taxonomy_fields.down,
+    name: '20261229_122910_add_resources_taxonomy_fields'
   },
 ];

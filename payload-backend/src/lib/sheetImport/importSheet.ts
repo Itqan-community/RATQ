@@ -118,7 +118,7 @@ function prepare(row: SheetRow) {
 }
 
 // Every write of an import or rollback shares one transaction, so any failure leaves the database untouched.
-async function inTransaction<T>(payload: Payload, commit: boolean, run: (req: Partial<PayloadRequest>) => Promise<T>): Promise<T> {
+export async function inTransaction<T>(payload: Payload, commit: boolean, run: (req: Partial<PayloadRequest>) => Promise<T>): Promise<T> {
   const txId = await payload.db.beginTransaction()
   if (txId === null) throw new Error('The database adapter does not support transactions; refusing to write without one')
   try {
