@@ -47,7 +47,7 @@ export const Alert: React.FC<AlertProps> = ({
     <div
       role="alert"
       className={twMerge(
-        clsx('flex items-start gap-3 p-4 rounded-xl border text-start text-xs', style, className)
+        clsx('flex items-start gap-3 p-4 rounded-xl border text-start text-sm', style, className)
       )}
     >
       <Icon className={clsx('w-5 h-5 shrink-0 mt-0.5', iconColor)} />

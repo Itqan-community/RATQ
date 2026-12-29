@@ -31,7 +31,7 @@ export const PublisherDetails: React.FC = () => {
   return (
     <div className="max-w-container mx-auto px-4 sm:px-6 py-10 w-full text-start">
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-xs text-fg-subtle mb-6">
+      <nav className="flex items-center gap-2 text-sm text-fg-subtle mb-6">
         <Link to="/" className="hover:text-fg">{t('publisher_details.d02')}</Link>
         <span>/</span>
         <Link to="/publishers" className="hover:text-fg">{t('publisher_details.d03')}</Link>
@@ -53,14 +53,14 @@ export const PublisherDetails: React.FC = () => {
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <h1 className="text-xl sm:text-2xl font-bold text-fg">{en ? publisher.name_en || publisher.name_ar : publisher.name_ar}</h1>
-                <span className="text-xs text-qtd-600 dark:text-qtd-400 font-semibold flex items-center gap-1">
+                <span className="text-sm text-qtd-600 dark:text-qtd-400 font-semibold flex items-center gap-1">
                   <CheckCircle2 className="w-4 h-4" /> {t('publisher_details.verified')}
                 </span>
               </div>
               {publisher.name_en && (
-                <p className="text-xs font-mono text-fg-subtle mb-3">{publisher.name_en}</p>
+                <p className="text-sm font-mono text-fg-subtle mb-3">{publisher.name_en}</p>
               )}
-              <p className="text-xs text-fg-muted max-w-xl leading-relaxed">
+              <p className="text-base text-fg-muted max-w-xl leading-relaxed">
                 {publisher.description_ar}
               </p>
             </div>
@@ -101,7 +101,7 @@ export const PublisherDetails: React.FC = () => {
         </h2>
 
         {resources.length === 0 ? (
-          <div className="py-12 text-center text-xs text-fg-subtle border border-dashed rounded-xl">
+          <div className="py-12 text-center text-sm text-fg-subtle border border-dashed rounded-xl">
             {t('publisher_details.d06')}
           </div>
         ) : (

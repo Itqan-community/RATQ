@@ -21,7 +21,7 @@ const PROD = { live: true, beta: false }, BETA = { live: true, beta: true }, MOC
 afterEach(() => { cleanup(); vi.unstubAllEnvs(); vi.resetModules(); });
 
 describe('isKnownPath (drives the server 404)', () => {
-  it.each(['/categories', '/publishers', '/publishers/some-slug', '/resources/roadmap', '/resources/stacks', '/resources/wizard',
+  it.each(['/licenses', '/publishers', '/publishers/some-slug', '/resources/roadmap', '/resources/stacks', '/resources/wizard',
     '/stacks/tech-spec-table', '/licenses', '/status', '/changelog', '/roadmap', '/faq', '/ux-study', '/standards/checklist',
     '/standards/revocations', '/app/saved', '/review', '/review/abc', '/admin', '/admin/users', '/publisher/claim',
     '/publisher/analytics', '/publisher/webhooks', '/standards'])('isKnownPath_ProductionMockRoute_False (%s)', async (p) =>
@@ -35,10 +35,11 @@ describe('isKnownPath (drives the server 404)', () => {
     '/app/keys', '/publisher', '/publisher/resources', '/auth/sign-in'])('isKnownPath_ProductionRealRoute_True (%s)', async (p) =>
     expect((await load(PROD)).known.isKnownPath(p)).toBe(true));
 
-  it.each(['/categories', '/publishers/some-slug', '/resources/roadmap', '/admin/users', '/standards'])(
+  it.each(['/licenses', '/publishers/some-slug', '/resources/roadmap', '/admin/users', '/standards'])(
     'isKnownPath_BetaMockRoute_True (%s)', async (p) => expect((await load(BETA)).known.isKnownPath(p)).toBe(true));
 
-  it('isKnownPath_MockModeMockRoute_True', async () => expect((await load(MOCK)).known.isKnownPath('/categories')).toBe(true));
+  it('isKnownPath_ProductionCategories_True', async () => expect((await load(PROD)).known.isKnownPath('/categories')).toBe(true));
+  it('isKnownPath_MockModeMockRoute_True', async () => expect((await load(MOCK)).known.isKnownPath('/licenses')).toBe(true));
 
   it('isKnownPath_UnknownPath_FalseEverywhere', async () => {
     for (const env of [PROD, BETA, MOCK]) expect((await load(env)).known.isKnownPath('/no-such-page')).toBe(false);
@@ -66,14 +67,14 @@ describe('SiteLink', () => {
     return screen.queryByRole('link', { name: 'label' });
   };
 
-  it.each(['/categories', '/publishers/some-slug', '/status'])('SiteLink_ProductionMockRoute_RendersNothing (%s)', async (to) =>
+  it.each(['/licenses', '/publishers/some-slug', '/status'])('SiteLink_ProductionMockRoute_RendersNothing (%s)', async (to) =>
     expect(await show(PROD, to)).toBeNull());
 
   it('SiteLink_ProductionRealRoute_RendersLink', async () =>
     expect((await show(PROD, '/resources'))?.getAttribute('href')).toBe('/resources'));
 
   it('SiteLink_BetaMockRoute_RendersLink', async () =>
-    expect((await show(BETA, '/categories'))?.getAttribute('href')).toBe('/categories'));
+    expect((await show(BETA, '/licenses'))?.getAttribute('href')).toBe('/licenses'));
 
   it('SiteLink_ProductionMockRouteWithFallback_RendersPlainText', async () => {
     const { SiteLink } = (await load(PROD)).ui;
@@ -90,10 +91,10 @@ describe('HiddenRouteGate (client-side navigation)', () => {
     return screen.queryByText('page') ? 'page' : 'not found';
   };
 
-  it.each(['/categories', '/publisher/analytics/x'])('HiddenRouteGate_ProductionMockRoute_ShowsNotFound (%s)', async (p) =>
+  it.each(['/licenses', '/publisher/analytics/x'])('HiddenRouteGate_ProductionMockRoute_ShowsNotFound (%s)', async (p) =>
     expect(await at(PROD, p)).toBe('not found'));
   it('HiddenRouteGate_ProductionRealRoute_ShowsPage', async () => expect(await at(PROD, '/moderation')).toBe('page'));
-  it('HiddenRouteGate_BetaMockRoute_ShowsPage', async () => expect(await at(BETA, '/categories')).toBe('page'));
+  it('HiddenRouteGate_BetaMockRoute_ShowsPage', async () => expect(await at(BETA, '/licenses')).toBe('page'));
 });
 
 describe('trust signals (Itqan badge, access level)', () => {

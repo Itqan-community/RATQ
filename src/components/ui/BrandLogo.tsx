@@ -19,7 +19,7 @@ export const BrandLogo: React.FC<{ className?: string; markClassName?: string; n
     <BrandMark className={markClassName} />
     <span className={`${nameClassName} flex-col leading-tight text-start`}>
       <span className="text-sm font-bold text-fg whitespace-nowrap">{SITE_NAME_AR}</span>
-      <span className="text-[10px] font-medium tracking-wide text-fg-muted whitespace-nowrap" dir="ltr">{SITE_NAME}</span>
+      <span className="text-sm font-medium tracking-wide text-fg-muted whitespace-nowrap" dir="ltr">{SITE_NAME}</span>
     </span>
   </span>
 );

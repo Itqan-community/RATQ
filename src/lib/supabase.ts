@@ -6,7 +6,6 @@ import {
   DEMO_RESOURCES,
   DEMO_PUBLISHERS,
   LIVE_DATA,
-  DEMO_CATEGORIES,
   DEMO_LICENSES,
   DEMO_ACCESS_REQUESTS,
   DEMO_API_KEYS,
@@ -102,7 +101,7 @@ class MockRepository {
       featured_rank: 0,
       tech_stack: res.tech_stack || [],
       languages: res.languages || ['ar'],
-      categories: res.categories || ['cat_dev'],
+      taxonomy: res.taxonomy,
       tags: res.tags || [],
       contains_quranic_text: res.contains_quranic_text || false,
       quran_source_authority: res.quran_source_authority,
@@ -330,10 +329,6 @@ class MockRepository {
   // Publishers & Categories & Licenses
   getPublishers() {
     return [...this.publishers];
-  }
-
-  getCategories() {
-    return [...DEMO_CATEGORIES];
   }
 
   getLicenses() {

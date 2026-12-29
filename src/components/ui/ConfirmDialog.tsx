@@ -53,7 +53,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
           )}
           <div>
             <h3 className="text-base font-bold text-fg">{title}</h3>
-            <p className="text-xs text-fg-subtle mt-1">{effectiveDescription}</p>
+            <p className="text-base text-fg-subtle mt-1">{effectiveDescription}</p>
           </div>
         </div>
 

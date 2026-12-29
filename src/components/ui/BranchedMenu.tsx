@@ -77,7 +77,7 @@ export const BranchedMenu: React.FC<BranchedMenuProps> = ({
   trunk = 14,
   radius = 10,
   lineWidth = 1.5,
-  fontSize = 13,
+  fontSize = 14,
   drawDuration = 400,
   foldDuration = 300,
   className = '',
@@ -270,7 +270,7 @@ export const BranchedMenu: React.FC<BranchedMenuProps> = ({
                         ) : null}
                         <span className="branched-menu__label">{kid.label}</span>
                         {kid.badge !== undefined && (
-                          <span className="ms-auto text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-full bg-subtle text-fg-subtle border border-border-subtle">
+                          <span className="ms-auto text-xs font-mono font-semibold px-1.5 py-0.5 rounded-full bg-subtle text-fg-subtle border border-border-subtle">
                             {kid.badge}
                           </span>
                         )}

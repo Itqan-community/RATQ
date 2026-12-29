@@ -20,7 +20,7 @@ export const KeyTable: React.FC<KeyTableProps> = ({ keys, onRotate, onRevoke }) 
 
   if (keys.length === 0) {
     return (
-      <div className="py-8 text-center text-xs text-fg-subtle">
+      <div className="py-8 text-center text-sm text-fg-subtle">
         {t('key_table.empty')}
       </div>
     );
@@ -28,7 +28,7 @@ export const KeyTable: React.FC<KeyTableProps> = ({ keys, onRotate, onRevoke }) 
 
   return (
     <div className="w-full overflow-x-auto rounded-xl border border-border bg-canvas text-start">
-      <table className="w-full text-xs">
+      <table className="w-full text-sm">
         <thead className="bg-subtle border-b border-border text-fg-subtle">
           <tr>
             <th className="py-3 px-4 font-bold">{t('key_table.col_name')}</th>
@@ -50,22 +50,22 @@ export const KeyTable: React.FC<KeyTableProps> = ({ keys, onRotate, onRevoke }) 
               <td className="py-3 px-4 text-fg-muted font-medium">
                 {k.resource_title_ar || t('key_table.restricted_resource')}
               </td>
-              <td className="py-3 px-4 font-mono text-2xs text-fg-subtle" dir="ltr">
+              <td className="py-3 px-4 font-mono text-xs text-fg-subtle" dir="ltr">
                 {maskApiKey(k.key_prefix)}
               </td>
               <td className="py-3 px-4">
                 {k.status === 'active' && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded border border-emerald-200">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded border border-emerald-200">
                     <CheckCircle className="w-3 h-3" /> {t('key_table.active')}
                   </span>
                 )}
                 {k.status === 'rotating' && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-700 bg-amber-50 dark:bg-amber-950 px-2 py-0.5 rounded border border-amber-200">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-700 bg-amber-50 dark:bg-amber-950 px-2 py-0.5 rounded border border-amber-200">
                     <Clock className="w-3 h-3" /> {t('key_table.rotating')}
                   </span>
                 )}
                 {k.status === 'revoked' && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-red-700 bg-red-50 dark:bg-red-950 px-2 py-0.5 rounded border border-red-200">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-red-700 bg-red-50 dark:bg-red-950 px-2 py-0.5 rounded border border-red-200">
                     <AlertOctagon className="w-3 h-3" /> {t('key_table.revoked')}
                   </span>
                 )}
@@ -76,7 +76,7 @@ export const KeyTable: React.FC<KeyTableProps> = ({ keys, onRotate, onRevoke }) 
               <td className="py-3 px-4 font-mono text-fg-muted">
                 {t('key_table.requests', { n: k.usage_count.toLocaleString() })}
                 {k.last_used_at && (
-                  <div className="font-sans text-2xs text-fg-subtle">{t('key_table.last_used', { date: formatDate(k.last_used_at) })}</div>
+                  <div className="font-sans text-sm text-fg-subtle">{t('key_table.last_used', { date: formatDate(k.last_used_at) })}</div>
                 )}
               </td>
               <td className="py-3 px-4 text-end">

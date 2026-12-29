@@ -3,7 +3,9 @@
 import { DEMO_PUBLISHERS } from './mockData';
 import { mockRepo } from './supabase';
 import { cmsIdFromSlug, fetchCmsDetail, fetchCmsResources } from './cmsResources';
-import { categoriesFor, isHttpUrl, isLicenseId, licenseFor, safeUrl } from './resourceMapping';
+import { isHttpUrl, isLicenseId, licenseFor, safeUrl } from './resourceMapping';
+import { languageList } from './format';
+import { taxonomyFromNames } from './taxonomy';
 import { mediaUrl } from './resourceDetail';
 import type { Bilingual, Publisher, Resource } from '@/types';
 
@@ -67,6 +69,10 @@ export interface PayloadResourceDoc {
   tags?: unknown;
   data_formats?: unknown;
   has_api?: string | null;
+  // Taxonomy (English names, see Resources.ts); absent until the backend ships and on unclassified records.
+  taxonomy_type?: string | null;
+  taxonomy_category?: string | null;
+  taxonomy_subcategory?: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -145,7 +151,7 @@ export function toDesignResource(doc: PayloadResourceDoc): Resource {
     tech_stack: [],
     languages: [doc.content_language ?? 'ar'],
     content_language: doc.content_language ?? undefined,
-    categories: categoriesFor(doc.type),
+    taxonomy: taxonomyFromNames(doc.taxonomy_type, doc.taxonomy_category, doc.taxonomy_subcategory),
     tags: strings(doc.tags),
     contains_quranic_text: false,
     latest_version: doc.version ?? undefined,
@@ -174,7 +180,7 @@ export function toDesignResource(doc: PayloadResourceDoc): Resource {
     content_domain: bilingual(doc.content_domain, doc.content_domain_en),
     riwayah: bilingual(doc.riwayah, doc.riwayah_en),
     riwayah_images_only: bilingual(doc.riwayah_images_only, doc.riwayah_images_only_en),
-    source_languages: strings(doc.languages).length ? strings(doc.languages) : undefined,
+    source_languages: languageList(strings(doc.languages)),
     smallest_unit: bilingual(doc.smallest_unit, doc.smallest_unit_en),
     query_units: bilingual(doc.query_units, doc.query_units_en),
     numbering_reference: bilingual(doc.numbering_reference, doc.numbering_reference_en),

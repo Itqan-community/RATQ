@@ -79,7 +79,7 @@ export const AppNotificationsPage: React.FC = () => {
         </div>
       </div>
 
-      {notifError && <p role="alert" className="text-xs text-red-600">{notifError}</p>}
+      {notifError && <p role="alert" className="text-sm text-red-600">{notifError}</p>}
 
       {/* Notifications List */}
       <div className="space-y-3">
@@ -130,10 +130,10 @@ export const AppNotificationsPage: React.FC = () => {
                           <span className="w-2 h-2 rounded-full bg-qtd-500 animate-pulse" />
                         )}
                       </div>
-                      <p className="text-sm text-fg-muted leading-relaxed mb-3">
+                      <p className="text-base text-fg-muted leading-relaxed mb-3">
                         {isAr ? item.body_ar : item.body_ar}
                       </p>
-                      <div className="flex items-center gap-4 text-xs text-fg-subtle">
+                      <div className="flex items-center gap-4 text-sm text-fg-subtle">
                         <time className="font-mono">
                           {new Date(item.created_at).toLocaleString()}
                         </time>
@@ -156,7 +156,7 @@ export const AppNotificationsPage: React.FC = () => {
                       variant="ghost"
                       size="sm"
                       onClick={() => markItemAsRead(item.id)}
-                      className="text-xs text-fg-muted hover:text-fg shrink-0"
+                      className="text-sm text-fg-muted hover:text-fg shrink-0"
                     >
                       {isAr ? 'تمت القراءة' : 'Dismiss'}
                     </Button>

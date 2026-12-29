@@ -53,16 +53,17 @@ describe('toCmsResource', () => {
   });
 
   it.each([
-    ['text', 'tafsir', 'tafsir'],
-    ['text', 'translation', 'translation'],
-    ['recitation', undefined, 'recitation'],
-    ['mushaf', undefined, 'mushaf'],
-    ['font', undefined, 'font'],
-    ['tajweed', undefined, 'tajweed'],
-  ])('maps CMS category %s (tag %s) to resource_type %s', (category, tag, type) => {
+    ['text', 'tafsir', 'tafsir', 'text', 'mushaf', 'tafsir'],
+    ['text', 'translation', 'translation', 'text', 'mushaf', 'translations'],
+    ['text', undefined, 'text', 'text', 'mushaf', 'tafsir'],
+    ['recitation', undefined, 'recitation', 'audio', 'recitation', 'audio-recordings'],
+    ['mushaf', undefined, 'mushaf', 'media', 'mushaf', 'page-images'],
+    ['font', undefined, 'font', 'font', 'mushaf', 'fonts-typography'],
+    ['tajweed', undefined, 'tajweed', 'text', 'recitation', 'tajweed'],
+  ])('maps CMS category %s (tag %s) to resource_type %s and its approved taxonomy', (category, tag, type, taxType, taxCategory, subcategory) => {
     const r = toCmsResource(asset(1, { category, tags: tag ? [{ slug: tag, name: tag }] : [] }));
     expect(r.resource_type).toBe(type);
-    expect(r.categories.length).toBe(1);
+    expect(r.taxonomy).toEqual({ type: taxType, category: taxCategory, subcategory });
   });
 
   it('builds a CMS publisher (unverified, no invented claims) shared by id', () => {

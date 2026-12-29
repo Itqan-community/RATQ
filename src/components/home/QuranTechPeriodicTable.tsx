@@ -217,23 +217,23 @@ export const QuranTechPeriodicTable: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-qtd-50 dark:bg-qtd-950 text-qtd-700 dark:text-qtd-300 text-[11px] font-semibold mb-3 border border-qtd-200 dark:border-qtd-800">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-qtd-50 dark:bg-qtd-950 text-qtd-700 dark:text-qtd-300 text-xs font-semibold mb-3 border border-qtd-200 dark:border-qtd-800">
               <Atom className="w-3.5 h-3.5 text-qtd-600 dark:text-qtd-400" />
               <span>{t('periodic.kicker')}</span>
             </div>
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-fg tracking-tight">
               {t('periodic.title')}
             </h2>
-            <p className="text-xs sm:text-sm text-fg-muted mt-1.5 leading-relaxed">
+            <p className="text-base text-fg-muted mt-1.5 leading-relaxed">
               {t('periodic.subtitle')}
             </p>
           </div>
 
           {/* Simple Clean Family Filter Pills (Zero cognitive clutter) */}
-          <div className="flex flex-wrap items-center gap-1.5 bg-subtle/50 p-1 rounded-xl border border-border text-xs self-start sm:self-auto">
+          <div className="flex flex-wrap items-center gap-1.5 bg-subtle/50 p-1 rounded-xl border border-border text-sm self-start sm:self-auto">
             <button
               onClick={() => setSelectedFamily('all')}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer text-xs ${
+              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer text-sm ${
                 selectedFamily === 'all'
                   ? 'bg-canvas text-fg font-bold shadow-xs border border-border'
                   : 'text-fg-muted hover:text-fg'
@@ -243,7 +243,7 @@ export const QuranTechPeriodicTable: React.FC = () => {
             </button>
             <button
               onClick={() => setSelectedFamily('text')}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer text-xs ${
+              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer text-sm ${
                 selectedFamily === 'text'
                   ? 'bg-canvas text-emerald-600 dark:text-emerald-400 font-bold shadow-xs border border-border'
                   : 'text-fg-muted hover:text-fg'
@@ -253,7 +253,7 @@ export const QuranTechPeriodicTable: React.FC = () => {
             </button>
             <button
               onClick={() => setSelectedFamily('code')}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer text-xs ${
+              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer text-sm ${
                 selectedFamily === 'code'
                   ? 'bg-canvas text-qtd-600 dark:text-qtd-400 font-bold shadow-xs border border-border'
                   : 'text-fg-muted hover:text-fg'
@@ -263,7 +263,7 @@ export const QuranTechPeriodicTable: React.FC = () => {
             </button>
             <button
               onClick={() => setSelectedFamily('data')}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer text-xs ${
+              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer text-sm ${
                 selectedFamily === 'data'
                   ? 'bg-canvas text-purple-600 dark:text-purple-400 font-bold shadow-xs border border-border'
                   : 'text-fg-muted hover:text-fg'
@@ -273,7 +273,7 @@ export const QuranTechPeriodicTable: React.FC = () => {
             </button>
             <button
               onClick={() => setSelectedFamily('audio')}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer text-xs ${
+              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer text-sm ${
                 selectedFamily === 'audio'
                   ? 'bg-canvas text-amber-600 dark:text-amber-400 font-bold shadow-xs border border-border'
                   : 'text-fg-muted hover:text-fg'
@@ -322,17 +322,17 @@ export const QuranTechPeriodicTable: React.FC = () => {
                   </div>
 
                   {/* 1-Line Clean Short Description */}
-                  <p className="text-xs text-fg-muted leading-relaxed mt-2 line-clamp-2">
+                  <p className="text-sm text-fg-muted leading-relaxed mt-2 line-clamp-2">
                     {t(`periodic.desc.${el.code}`)}
                   </p>
                 </div>
 
                 {/* Card Bottom: Family Tag & Resource Count (replaces old "استعراض" button) */}
-                <div className="pt-3 mt-3 border-t border-border/50 flex items-center justify-between text-[11px] relative z-10">
-                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${style.badgeBg} ${style.badgeText}`}>
+                <div className="pt-3 mt-3 border-t border-border/50 flex items-center justify-between text-sm relative z-10">
+                  <span className={`px-1.5 py-0.5 rounded text-xs font-medium ${style.badgeBg} ${style.badgeText}`}>
                     {t(`periodic.family.${el.family}`)}
                   </span>
-                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-subtle text-fg-muted font-medium border border-border/60">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded-md bg-subtle text-fg-muted font-medium border border-border/60">
                     {t('periodic.count', { count })}
                   </span>
                 </div>

@@ -53,11 +53,11 @@ export const AppSettingsPage: React.FC = () => {
         </h1>
         <Card className="p-6 space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-fg mb-1.5">{isAr ? 'الاسم الظاهر' : 'Display Name'}</label>
+            <label className="block text-sm font-semibold text-fg mb-1.5">{isAr ? 'الاسم الظاهر' : 'Display Name'}</label>
             <Input value={profile.display_name} readOnly />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-fg mb-1.5">{isAr ? 'الدور' : 'Role'}</label>
+            <label className="block text-sm font-semibold text-fg mb-1.5">{isAr ? 'الدور' : 'Role'}</label>
             <Input value={currentRole} readOnly className="capitalize" />
           </div>
         </Card>
@@ -96,7 +96,7 @@ export const AppSettingsPage: React.FC = () => {
         <form onSubmit={handleSave} className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-fg mb-1.5">
+              <label className="block text-sm font-semibold text-fg mb-1.5">
                 {isAr ? 'الاسم الظاهر' : 'Display Name'}
               </label>
               <Input
@@ -105,7 +105,7 @@ export const AppSettingsPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-fg mb-1.5">
+              <label className="block text-sm font-semibold text-fg mb-1.5">
                 {isAr ? 'اسم المستخدم (المعرف)' : 'Username (Handle)'}
               </label>
               <Input value={profile.handle} disabled className="opacity-75" />
@@ -113,7 +113,7 @@ export const AppSettingsPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-fg mb-1.5">
+            <label className="block text-sm font-semibold text-fg mb-1.5">
               {isAr ? 'نبذة تعريفية' : 'Biography'}
             </label>
             <Textarea
@@ -125,7 +125,7 @@ export const AppSettingsPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-fg mb-1.5">
+            <label className="block text-sm font-semibold text-fg mb-1.5">
               {isAr ? 'المهارات والتقنيات (مفصولة بفاصلة)' : 'Skills & Technologies (comma separated)'}
             </label>
             <Input
@@ -152,7 +152,7 @@ export const AppSettingsPage: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-fg mb-1.5">
+            <label className="block text-sm font-semibold text-fg mb-1.5">
               {isAr ? 'نظام الأرقام المفضل' : 'Numeral System'}
             </label>
             <Select
@@ -166,7 +166,7 @@ export const AppSettingsPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-fg mb-1.5">
+            <label className="block text-sm font-semibold text-fg mb-1.5">
               {isAr ? 'المنطقة الزمنية' : 'Timezone'}
             </label>
             <Select
@@ -189,7 +189,7 @@ export const AppSettingsPage: React.FC = () => {
           <Shield className="w-5 h-5 text-red-600" />
           <span>{isAr ? 'الخصوصية وحماية البيانات (GDPR)' : 'Privacy & Data Rights'}</span>
         </h2>
-        <p className="text-xs text-fg-muted mb-6">
+        <p className="text-base text-fg-muted mb-6">
           {isAr
             ? 'يلتزم دليل التقنيات القرآنية بالشفافية الكاملة وحق المستخدم في الوصول إلى بياناته وحذفها متى شاء.'
             : 'Export your entire profile metadata or request permanent deletion.'}

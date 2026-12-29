@@ -37,25 +37,25 @@ const WizardHelper: React.FC<CatalogWizardHelperProps> = ({ className = '' }) =>
           </div>
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <h2 className="text-xs sm:text-sm font-bold text-white">
+              <h2 className="text-sm font-bold text-white">
                 {t('wizard.title', { count: mockRepo.getResources().length })}
               </h2>
-              <span className="px-2 py-0.5 rounded-full bg-qtd-800/80 text-qtd-200 text-[10px] font-semibold border border-qtd-700/60">
+              <span className="px-2 py-0.5 rounded-full bg-qtd-800/80 text-qtd-200 text-xs font-semibold border border-qtd-700/60">
                 {t('wizard.badge')}
               </span>
             </div>
-            <p className="text-2xs sm:text-xs text-gray-300 leading-relaxed">
+            <p className="text-base text-gray-300 leading-relaxed">
               {t('wizard.body')}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 w-full sm:w-auto justify-end shrink-0">
+        <div className="flex items-center gap-2 w-full sm:w-auto justify-end sm:shrink-0">
           <Button
             variant="primary"
             size="sm"
             onClick={() => navigate('/resources/wizard')}
-            className="gap-2 font-bold text-xs bg-white text-qtd-950 hover:bg-gray-100 shadow-md px-4 py-2 cursor-pointer w-full sm:w-auto"
+            className="gap-2 font-bold text-sm bg-white text-qtd-950 hover:bg-gray-100 shadow-md px-4 py-2 cursor-pointer flex-1 min-w-0 whitespace-normal sm:flex-none"
           >
             <Wand2 className="w-3.5 h-3.5 text-qtd-700" />
             <span>{t('wizard.cta')}</span>

@@ -79,7 +79,7 @@ export const AccessRequestDialog: React.FC<AccessRequestDialogProps> = ({
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={t('access_request.title')} maxWidth="md">
       <form onSubmit={handleSubmit} className="flex flex-col gap-4 text-start">
-        <div className="flex items-center gap-2 p-3 rounded-lg bg-gold-50 dark:bg-gold-950/40 border border-gold-200 text-gold-900 dark:text-gold-200 text-xs">
+        <div className="flex items-center gap-2 p-3 rounded-lg bg-gold-50 dark:bg-gold-950/40 border border-gold-200 text-gold-900 dark:text-gold-200 text-sm">
           <Lock className="w-4 h-4 shrink-0" />
           <span>
             <Trans t={t} i18nKey="access_request.approval_note" values={{ name: publisherName(resource.publisher, i18n.language === 'en') || t('access_request.publisher_fallback') }} components={{ b: <strong /> }} />
@@ -131,7 +131,7 @@ export const AccessRequestDialog: React.FC<AccessRequestDialogProps> = ({
           label={t('access_request.pledge')}
         />
 
-        {error && <p className="text-xs text-red-500 font-medium">{error}</p>}
+        {error && <p className="text-sm text-red-500 font-medium">{error}</p>}
 
         <div className="flex justify-end gap-2 pt-3 border-t border-border-subtle">
           <Button variant="outline" size="sm" type="button" onClick={onClose}>

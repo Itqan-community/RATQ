@@ -27,7 +27,7 @@ export const Tabs: React.FC<TabsProps> = ({ items, activeId, onChange, className
             key={tab.id}
             onClick={() => onChange(tab.id)}
             className={clsx(
-              'flex items-center gap-2 py-3 px-4 text-xs font-semibold border-b-2 -mb-px whitespace-nowrap transition-colors cursor-pointer select-none',
+              'flex items-center gap-2 py-3 px-4 text-sm font-semibold border-b-2 -mb-px whitespace-nowrap transition-colors cursor-pointer select-none',
               isActive
                 ? 'border-qtd-700 text-qtd-700 dark:border-qtd-400 dark:text-qtd-300'
                 : 'border-transparent text-fg-muted hover:text-fg hover:border-border'
@@ -38,7 +38,7 @@ export const Tabs: React.FC<TabsProps> = ({ items, activeId, onChange, className
             {tab.count !== undefined && (
               <span
                 className={clsx(
-                  'text-[10px] px-1.5 py-0.2 rounded-full font-bold',
+                  'text-xs px-1.5 py-0.2 rounded-full font-bold',
                   isActive
                     ? 'bg-qtd-100 text-qtd-800 dark:bg-qtd-900 dark:text-qtd-200'
                     : 'bg-muted text-fg-subtle'

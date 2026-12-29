@@ -120,16 +120,7 @@
     "drawer_title": "Library advanced filters",
     "reset": "Reset",
     "apply_filters": "Apply filters ({{count}} resources)",
-    "quick_toc": "Quick section navigation",
-    "cat_desc": {
-      "cat_quran_sources": "Approved Mushaf texts, Uthmani orthography, and diacritic and pause marks.",
-      "cat_tafsir": "Approved tafsir books, reasons of revelation, and grammatical analysis.",
-      "cat_dev": "Software packages and libraries for JS, Python, Dart and Swift.",
-      "cat_fonts": "Computer fonts designed for Uthmani script and symbol systems.",
-      "cat_datasets": "Structured datasets for AI and linguistics research.",
-      "cat_translations": "Translations of the meanings of the Holy Quran in approved world languages.",
-      "cat_recitations": "Recordings of recited Mushafs and the ten mutawatir recitations."
-    }
+    "quick_toc": "Quick section navigation"
   },
   "categories": {
     "c00": "The knowledge category tree",
@@ -949,5 +940,21 @@
     "pill_prompt": "Looking for an approved combination for your project?",
     "pill_dismiss": "Close the floating hint",
     "pill_close": "Close"
+  },
+  "taxonomy": {
+    "empty_title": "No resources here yet",
+    "empty_line": "This section is ready for its first resource. If you know one, tell us.",
+    "suggest": "Suggest a resource",
+    "unclassified": "Not yet classified",
+    "type": "Type",
+    "filters": "Filters",
+    "new": "New",
+    "stat_resources": "resources",
+    "stat_publishers": "publishers",
+    "stat_languages": "languages",
+    "stat_apis": "APIs",
+    "browse": "Browse",
+    "all": "All",
+    "remove_filter": "Remove filter: {{name}}"
   }
 }

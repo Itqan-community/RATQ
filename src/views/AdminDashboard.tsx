@@ -65,7 +65,7 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
           <div>
             <div className="text-2xl font-bold font-mono text-fg">1,240</div>
-            <div className="text-xs text-fg-muted font-medium">{isAr ? 'المستخدمون المسجلون' : 'Registered Users'}</div>
+            <div className="text-sm text-fg-muted font-medium">{isAr ? 'المستخدمون المسجلون' : 'Registered Users'}</div>
           </div>
         </Card>
 
@@ -75,7 +75,7 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
           <div>
             <div className="text-2xl font-bold font-mono text-fg">48</div>
-            <div className="text-xs text-fg-muted font-medium">{isAr ? 'الموارد المعتمدة' : 'Active Resources'}</div>
+            <div className="text-sm text-fg-muted font-medium">{isAr ? 'الموارد المعتمدة' : 'Active Resources'}</div>
           </div>
         </Card>
 
@@ -85,7 +85,7 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
           <div>
             <div className="text-2xl font-bold font-mono text-fg">99.98%</div>
-            <div className="text-xs text-fg-muted font-medium">{isAr ? 'جاهزية البنية التحتية' : 'System Uptime'}</div>
+            <div className="text-sm text-fg-muted font-medium">{isAr ? 'جاهزية البنية التحتية' : 'System Uptime'}</div>
           </div>
         </Card>
 
@@ -95,7 +95,7 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
           <div>
             <div className="text-2xl font-bold font-mono text-fg">412K</div>
-            <div className="text-xs text-fg-muted font-medium">{isAr ? 'استدعاءات هذا الشهر' : 'API Calls This Month'}</div>
+            <div className="text-sm text-fg-muted font-medium">{isAr ? 'استدعاءات هذا الشهر' : 'API Calls This Month'}</div>
           </div>
         </Card>
       </div>
@@ -110,7 +110,7 @@ export const AdminDashboardPage: React.FC = () => {
             <h3 className="font-bold text-fg text-lg mb-1">
               {isAr ? 'إدارة المستخدمين والصلاحيات' : 'User Accounts & Roles'}
             </h3>
-            <p className="text-xs text-fg-muted leading-relaxed mb-4">
+            <p className="text-base text-fg-muted leading-relaxed mb-4">
               {isAr
                 ? 'تعديل أدوار الحسابات (مطور، ناشر، محكّم، مشرف، مدير)، حظر الحسابات المخالفة.'
                 : 'Manage user profiles, assign roles, and handle account restrictions.'}
@@ -131,7 +131,7 @@ export const AdminDashboardPage: React.FC = () => {
             <h3 className="font-bold text-fg text-lg mb-1">
               {isAr ? 'إدارة الموارد والفهارس' : 'Resource Catalog Oversight'}
             </h3>
-            <p className="text-xs text-fg-muted leading-relaxed mb-4">
+            <p className="text-base text-fg-muted leading-relaxed mb-4">
               {isAr
                 ? 'استعراض جميع الموارد وتعديل شارات الإتقان وحجب الموارد المعيبة أو غير المرخصة.'
                 : 'Global resource registry management and badge assignments.'}
@@ -152,7 +152,7 @@ export const AdminDashboardPage: React.FC = () => {
             <h3 className="font-bold text-fg text-lg mb-1">
               {isAr ? 'أعلام الميزات (Feature Flags)' : 'System Feature Flags'}
             </h3>
-            <p className="text-xs text-fg-muted leading-relaxed mb-4">
+            <p className="text-base text-fg-muted leading-relaxed mb-4">
               {isAr
                 ? 'تفعيل وتعطيل الميزات البرمجية (البحث المتجهي، التسجيل المفتوح، المنتدى) لحظياً.'
                 : 'Toggle runtime features dynamically without deployments.'}
@@ -173,13 +173,13 @@ export const AdminDashboardPage: React.FC = () => {
             <Shield className="w-4 h-4 text-qtd-600" />
             <span>{isAr ? 'سجل التدقيق غير القابل للتعديل (ADR-005)' : 'Immutable Audit Log Stream'}</span>
           </h2>
-          <Link to="/admin/audit" className="text-xs text-qtd-600 hover:underline font-semibold">
+          <Link to="/admin/audit" className="text-sm text-qtd-600 hover:underline font-semibold">
             {isAr ? 'عرض كامل السجل' : 'View Full Log'}
           </Link>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-start text-xs">
+          <table className="w-full text-start text-sm">
             <thead className="bg-canvas-subtle border-b border-border text-fg-subtle">
               <tr>
                 <th className="py-2.5 px-3 font-bold text-start">{isAr ? 'المستخدم' : 'Actor'}</th>

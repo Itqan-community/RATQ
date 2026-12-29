@@ -1,6 +1,8 @@
 // src/types/index.ts
 // Comprehensive TypeScript Data Types for Quran Tech Directory
 
+import type { ResourceTaxonomy } from '@/lib/taxonomy';
+
 export type UserRole =
   | 'guest'
   | 'member'
@@ -102,20 +104,6 @@ export interface License {
   notes_en?: string;
 }
 
-export interface Category {
-  id: string;
-  slug: string;
-  name_ar: string;
-  name_en: string;
-  parent_id?: string;
-  path: string;
-  depth: number;
-  icon?: string;
-  description_ar?: string;
-  resource_count: number;
-  sort_order: number;
-}
-
 export interface ResourceTypeInfo {
   code: string;
   name_ar: string;
@@ -192,7 +180,7 @@ export interface Resource {
   install_instructions?: Record<string, string>;
   tech_stack: string[];
   languages: string[];
-  categories: string[];
+  taxonomy?: ResourceTaxonomy; // absent = not yet classified
   tags: string[];
   contains_quranic_text: boolean;
   quran_source_authority?: string;

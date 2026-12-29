@@ -21,7 +21,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({ title, items }) => {
     <aside className="w-full lg:w-64 shrink-0 text-start">
       <div className="sticky top-20 flex flex-col gap-1 p-2 rounded-xl border border-border bg-canvas shadow-2xs">
         <div className="px-3 py-2 mb-1 border-b border-border-subtle">
-          <h3 className="text-xs font-bold text-fg-subtle uppercase tracking-wider">{title}</h3>
+          <h3 className="text-sm font-bold text-fg-subtle uppercase tracking-wider">{title}</h3>
         </div>
 
         <nav className="flex flex-col gap-0.5">
@@ -44,7 +44,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({ title, items }) => {
                 end={isEnd}
                 className={({ isActive }) =>
                   clsx(
-                    'flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-colors',
+                    'flex items-center justify-between px-3 py-2 rounded-lg text-sm font-semibold transition-colors',
                     isActive
                       ? 'bg-qtd-50 text-qtd-800 dark:bg-qtd-950 dark:text-qtd-300'
                       : 'text-fg-muted hover:text-fg hover:bg-subtle'
@@ -56,7 +56,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({ title, items }) => {
                 <span>{item.label}</span>
               </div>
               {item.badge !== undefined && (
-                <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-muted text-fg-subtle">
+                <span className="text-xs font-bold px-1.5 py-0.2 rounded-full bg-muted text-fg-subtle">
                   {item.badge}
                 </span>
               )}

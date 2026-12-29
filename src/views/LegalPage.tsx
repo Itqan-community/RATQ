@@ -100,7 +100,7 @@ export const LegalPage: React.FC = () => {
               تواصل معنا عبر GitHub Issues (انظر صفحة "تواصل معنا") وسنعالج الطلب.
             </p>
           </section>
-          <p className="text-sm text-fg-subtle">هذه سياسة أولية لمنصة لا تزال في مرحلة Beta، وقد تُحدَّث مع تطور المنصة.</p>
+          <p className="text-base text-fg-subtle">هذه سياسة أولية لمنصة لا تزال في مرحلة Beta، وقد تُحدَّث مع تطور المنصة.</p>
         </div>
       ),
       content_en: (
@@ -127,7 +127,7 @@ export const LegalPage: React.FC = () => {
               Reach out via GitHub Issues (see the Contact page) and we&apos;ll handle the request.
             </p>
           </section>
-          <p className="text-sm text-fg-subtle">This is an initial policy for a platform still in Beta, and may be updated as the platform evolves.</p>
+          <p className="text-base text-fg-subtle">This is an initial policy for a platform still in Beta, and may be updated as the platform evolves.</p>
         </div>
       ),
     },
@@ -252,7 +252,7 @@ export const LegalPage: React.FC = () => {
                 {isAr ? currentDoc.title_ar : currentDoc.title_en}
               </h1>
               {currentDoc.slug !== 'privacy' && (
-                <p className="text-xs text-fg-subtle mt-2 font-mono">
+                <p className="text-sm text-fg-subtle mt-2 font-mono">
                   {isAr ? 'آخر تحديث: 2026-03-20 • إصدار 1.0' : 'Last updated: 2026-03-20 • Version 1.0'}
                 </p>
               )}

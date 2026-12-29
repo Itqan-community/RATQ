@@ -83,25 +83,25 @@ export const Licenses: React.FC = () => {
         <h1 className="text-2xl sm:text-3xl font-bold text-fg">
           {t('licenses.l17')}
         </h1>
-        <p className="text-xs sm:text-sm text-fg-subtle mt-2 leading-relaxed max-w-2xl">
+        <p className="text-base text-fg-subtle mt-2 leading-relaxed max-w-2xl">
           {t('licenses.l18')}
           {t('licenses.l19')}
         </p>
 
         {/* Informative Guidance Banner */}
-        <div className="mt-6 p-4 rounded-xl border border-border bg-subtle/60 flex items-start sm:items-center justify-between gap-4 text-xs">
+        <div className="mt-6 p-4 rounded-xl border border-border bg-subtle/60 flex items-start sm:items-center justify-between gap-4 text-sm">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-qtd-500/10 text-qtd-600 flex items-center justify-center shrink-0">
               <Info className="w-4 h-4" />
             </div>
             <div>
-              <p className="font-semibold text-fg">{t('licenses.l20')}</p>
-              <p className="text-fg-muted text-[11px] mt-0.5">
+              <p className="font-semibold text-fg text-base">{t('licenses.l20')}</p>
+              <p className="text-fg-muted text-base mt-0.5">
                 {t('licenses.l21')}
               </p>
             </div>
           </div>
-          <div className="shrink-0 hidden md:flex items-center gap-2 text-[11px] font-mono text-fg-subtle bg-canvas px-3 py-1.5 rounded-lg border border-border">
+          <div className="shrink-0 hidden md:flex items-center gap-2 text-xs font-mono text-fg-subtle bg-canvas px-3 py-1.5 rounded-lg border border-border">
             <span>{t('licenses.l22')}</span>
           </div>
         </div>
@@ -115,10 +115,10 @@ export const Licenses: React.FC = () => {
             <Unlock className="w-4 h-4" />
           </div>
           <div className="flex flex-col">
-            <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
+            <span className="text-sm font-bold text-emerald-700 dark:text-emerald-400">
               {t('licenses.l23')}
             </span>
-            <span className="text-[11px] text-fg-subtle">
+            <span className="text-sm text-fg-subtle">
               {t('licenses.l24')}
             </span>
           </div>
@@ -159,19 +159,19 @@ export const Licenses: React.FC = () => {
                     </div>
 
                     <span
-                      className={`inline-flex items-center text-[11px] font-semibold px-2.5 py-1 rounded-full border shrink-0 ${tier.badgeClass}`}
+                      className={`inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-full border shrink-0 ${tier.badgeClass}`}
                     >
                       {tier.label}
                     </span>
                   </div>
 
                   {/* License Description */}
-                  <p className="text-xs text-fg-muted mb-4 leading-relaxed">
+                  <p className="text-base text-fg-muted mb-4 leading-relaxed">
                     {en ? lic.notes_en : lic.notes_ar}
                   </p>
 
                   {/* 4 CC Dimensions Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-2xs p-3.5 rounded-xl bg-subtle/80 border border-border/60 mb-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm p-3.5 rounded-xl bg-subtle/80 border border-border/60 mb-4">
                     {/* 1. Commercial Use */}
                     <div className="flex items-center gap-2">
                       {lic.allows_commercial ? (
@@ -250,7 +250,7 @@ export const Licenses: React.FC = () => {
                   </div>
 
                   {/* Card Footer Actions */}
-                  <div className="pt-3.5 border-t border-border-subtle flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div className="pt-3.5 border-t border-border-subtle flex flex-wrap items-center justify-between gap-3 text-sm">
                     <div className="flex items-center gap-2">
                       <span className="font-semibold text-fg-subtle">
                         {count} {count === 1 ? t('licenses.l32') : t('licenses.l33')}
@@ -260,7 +260,7 @@ export const Licenses: React.FC = () => {
                           href={lic.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-[11px] text-fg-subtle hover:text-fg inline-flex items-center gap-1 transition-colors"
+                          className="text-sm text-fg-subtle hover:text-fg inline-flex items-center gap-1 transition-colors"
                         >
                           <span>{t('licenses.l34')}</span>
                           <ExternalLink className="w-3 h-3" />
@@ -288,10 +288,10 @@ export const Licenses: React.FC = () => {
             <Shield className="w-4 h-4" />
           </div>
           <div className="flex flex-col">
-            <span className="text-xs font-bold text-rose-700 dark:text-rose-400">
+            <span className="text-sm font-bold text-rose-700 dark:text-rose-400">
               {t('licenses.l36')}
             </span>
-            <span className="text-[11px] text-fg-subtle">
+            <span className="text-sm text-fg-subtle">
               {t('licenses.l37')}
             </span>
           </div>

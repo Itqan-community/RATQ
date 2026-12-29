@@ -114,7 +114,7 @@ export const ContactPage: React.FC = () => {
             <h4 className="font-bold text-qtd-900 dark:text-qtd-100 text-sm mb-2">
               {isAr ? 'ملاحظة حول مراجعات المصحف' : 'Sacred Review Inquiries'}
             </h4>
-            <p className="text-xs text-qtd-800 dark:text-qtd-300 leading-relaxed">
+            <p className="text-base text-qtd-800 dark:text-qtd-300 leading-relaxed">
               {isAr
                 ? 'البلاغات المتعلقة بنصوص الآيات أو قراءاتها تُحال فورياً للجنة التدقيق العلمي ويتم الرد عليها خلال 24 ساعة كحد أقصى.'
                 : 'Reports concerning Quranic text accuracy are routed to the Scholarly Audit Committee within 24 hours.'}
@@ -126,7 +126,7 @@ export const ContactPage: React.FC = () => {
         <div className="md:col-span-2">
           <Card className="p-6 md:p-8">
             {isLive() ? (
-              <div className="space-y-4 text-sm leading-relaxed">
+              <div className="space-y-4 text-base leading-relaxed">
                 <h3 className="text-xl font-bold text-fg">{isAr ? 'كيف تتواصل معنا' : 'How to reach us'}</h3>
                 <p className="text-fg-muted">
                   {isAr

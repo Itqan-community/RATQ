@@ -113,7 +113,7 @@ export const PublisherWebhooksPage: React.FC = () => {
                     </h3>
                     <div className="flex flex-wrap items-center gap-2 mt-1">
                       {ep.events.map((ev) => (
-                        <Badge key={ev} variant="outline" className="text-[10px] font-mono">
+                        <Badge key={ev} variant="outline" className="text-xs font-mono">
                           {ev}
                         </Badge>
                       ))}
@@ -121,7 +121,7 @@ export const PublisherWebhooksPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 text-xs text-fg-subtle pt-1 ps-13">
+                <div className="flex items-center gap-4 text-sm text-fg-subtle pt-1 ps-13">
                   <span className="flex items-center gap-1.5 text-emerald-600 font-semibold">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                     {ep.lastStatus} OK
@@ -141,7 +141,7 @@ export const PublisherWebhooksPage: React.FC = () => {
                   variant="outline"
                   loading={testingPing}
                   onClick={handleTestPing}
-                  className="gap-1.5 text-xs"
+                  className="gap-1.5 text-sm"
                 >
                   <Play className="w-3.5 h-3.5" />
                   <span>{isAr ? 'إرسال اختبار (Ping)' : 'Send Ping'}</span>
@@ -168,7 +168,7 @@ export const PublisherWebhooksPage: React.FC = () => {
       >
         <form onSubmit={handleAdd} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-fg mb-1.5">
+            <label className="block text-sm font-semibold text-fg mb-1.5">
               {isAr ? 'عنوان الرابط (HTTPS URL) *' : 'Endpoint URL (HTTPS) *'}
             </label>
             <Input
@@ -181,7 +181,7 @@ export const PublisherWebhooksPage: React.FC = () => {
             />
           </div>
 
-          <div className="p-3 rounded-lg bg-canvas-subtle border border-border text-2xs text-fg-muted flex items-start gap-2">
+          <div className="p-3 rounded-lg bg-canvas-subtle border border-border text-sm text-fg-muted flex items-start gap-2">
             <Shield className="w-4 h-4 text-qtd-600 shrink-0 mt-0.5" />
             <span>
               {isAr

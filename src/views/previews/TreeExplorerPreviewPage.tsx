@@ -71,13 +71,13 @@ const TREE_DATA: TreeNode[] = [
         labelAr: 'الرسم العثماني وعلامات الضبط',
         icon: BookOpen,
         resourceFilter: (r) =>
-          r.categories.includes('cat_quran_sources') || r.tags.includes('رسم-عثماني'),
+          ['page-layouts', 'page-images', 'scripts-qiraat'].includes(r.taxonomy?.subcategory ?? '') || r.tags.includes('رسم-عثماني'),
       },
       {
         id: 'text_manuscripts',
         labelAr: 'فهارس ومخطوطات مصحفية',
         icon: FileText,
-        resourceFilter: (r) => r.categories.includes('cat_quran_sources'),
+        resourceFilter: (r) => ['page-layouts', 'page-images', 'scripts-qiraat'].includes(r.taxonomy?.subcategory ?? ''),
       },
     ],
   },
@@ -117,7 +117,7 @@ const TREE_DATA: TreeNode[] = [
         id: 'audio_murattal',
         labelAr: 'المصاحف المرتلة المعتمدة',
         icon: Headphones,
-        resourceFilter: (r) => r.categories.includes('cat_recitations'),
+        resourceFilter: (r) => r.taxonomy?.category === 'recitation',
       },
       {
         id: 'audio_timing',
@@ -135,7 +135,7 @@ const TREE_DATA: TreeNode[] = [
         id: 'fonts_mushaf',
         labelAr: 'خطوط المصحف الشريف',
         icon: Type,
-        resourceFilter: (r) => r.resource_type === 'font' || r.categories.includes('cat_fonts'),
+        resourceFilter: (r) => r.resource_type === 'font' || r.taxonomy?.subcategory === 'fonts-typography',
       },
     ],
   },
@@ -148,7 +148,7 @@ const TREE_DATA: TreeNode[] = [
         labelAr: 'مدونات لغوية ومجموعات بيانات',
         icon: Database,
         resourceFilter: (r) =>
-          r.resource_type === 'dataset' || r.categories.includes('cat_datasets'),
+          r.resource_type === 'dataset' || r.taxonomy?.type === 'dataset',
       },
     ],
   },
@@ -160,7 +160,7 @@ const TREE_DATA: TreeNode[] = [
         id: 'tafsir_books',
         labelAr: 'كتب التفسير المحققة',
         icon: BookMarked,
-        resourceFilter: (r) => r.categories.includes('cat_tafsir'),
+        resourceFilter: (r) => r.taxonomy?.subcategory === 'tafsir',
       },
     ],
   },
@@ -393,7 +393,7 @@ export const TreeExplorerPreviewPage: React.FC = () => {
         <h1 className="text-2xl sm:text-3xl font-bold text-fg">
           مكتبة الموارد القرآنية الموثقة
         </h1>
-        <p className="text-xs sm:text-sm text-fg-subtle mt-1">
+        <p className="text-base text-fg-subtle mt-1">
           استكشف مكتبات البرمجة، مجموعات البيانات، واجهات API، وخطوط المصحف الخاضعة لمعايير إتقان.
         </p>
       </div>
@@ -404,12 +404,12 @@ export const TreeExplorerPreviewPage: React.FC = () => {
         <div className="lg:col-span-3 border-b lg:border-b-0 lg:border-e border-border bg-subtle/30 flex flex-col">
           {/* Tree Header & Search */}
           <div className="p-3.5 border-b border-border/80 bg-canvas space-y-2">
-            <div className="flex items-center justify-between text-xs font-bold text-fg-subtle">
+            <div className="flex items-center justify-between text-sm font-bold text-fg-subtle">
               <span className="flex items-center gap-1.5 font-semibold text-fg">
                 <FolderTree className="w-4 h-4 text-qtd-600" />
                 <span>مستكشف المجلدات</span>
               </span>
-              <span className="text-[10px] bg-subtle px-2 py-0.5 rounded text-fg-subtle">
+              <span className="text-xs bg-subtle px-2 py-0.5 rounded text-fg-subtle">
                 {allResources.length} مورد
               </span>
             </div>
@@ -419,16 +419,16 @@ export const TreeExplorerPreviewPage: React.FC = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="تصفية المجلدات..."
-                className="w-full pl-3 pr-8 py-1.5 rounded-lg border border-border bg-canvas text-xs placeholder:text-fg-subtle focus:outline-none focus:border-qtd-500"
+                className="w-full pl-3 pr-8 py-1.5 rounded-lg border border-border bg-canvas text-sm placeholder:text-fg-subtle focus:outline-none focus:border-qtd-500"
               />
               <Search className="w-3.5 h-3.5 text-fg-subtle absolute right-2.5 top-2.5" />
             </div>
           </div>
 
           {/* Tree Nodes List (Using BranchedMenu with Curved Branch Lines) */}
-          <div className="p-3 overflow-y-auto flex-1 text-xs">
+          <div className="p-3 overflow-y-auto flex-1 text-sm">
             {branchedMenuItems.length === 0 ? (
-              <div className="text-center py-8 text-fg-muted text-xs">
+              <div className="text-center py-8 text-fg-muted text-sm">
                 لا توجد مجلدات مطابقة للبحث
               </div>
             ) : (
@@ -444,7 +444,7 @@ export const TreeExplorerPreviewPage: React.FC = () => {
                 trunk={14}
                 radius={10}
                 lineWidth={1.5}
-                fontSize={12}
+                fontSize={14}
                 drawDuration={350}
                 foldDuration={250}
                 isRtl={true}
@@ -456,7 +456,7 @@ export const TreeExplorerPreviewPage: React.FC = () => {
         {/* Right Panel: Content & Resource Inspector (lg:col-span-9) */}
         <div className="lg:col-span-9 flex flex-col bg-canvas">
           {/* Breadcrumbs Bar & Toolbar Filters */}
-          <div className="p-3.5 border-b border-border bg-subtle/40 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="p-3.5 border-b border-border bg-subtle/40 flex flex-wrap items-center justify-between gap-3 text-sm">
             <div className="flex items-center gap-1.5 text-fg-subtle truncate min-w-0">
               <span className="text-fg-subtle font-medium">الكتالوج</span>
               <span>/</span>
@@ -465,12 +465,12 @@ export const TreeExplorerPreviewPage: React.FC = () => {
               <span className="text-qtd-600 font-semibold shrink-0">({nodeResources.length} مورد متوافق)</span>
             </div>
 
-            <div className="flex items-center gap-2 flex-wrap">
+            <div className="relative flex items-center gap-2 flex-wrap">
               {/* الفلاتر المتقدمة */}
               <button
                 type="button"
                 onClick={() => setIsFilterDrawerOpen(true)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-sm font-semibold transition-all cursor-pointer ${
                   drawerFiltersCount > 0
                     ? 'border-qtd-500 bg-qtd-600 text-white shadow-xs hover:bg-qtd-700'
                     : 'border-border bg-canvas hover:bg-subtle text-fg hover:border-qtd-300'
@@ -480,21 +480,21 @@ export const TreeExplorerPreviewPage: React.FC = () => {
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 <span>الفلاتر المتقدمة</span>
                 {drawerFiltersCount > 0 && (
-                  <span className="w-4 h-4 rounded-full bg-white text-qtd-700 text-[10px] font-mono flex items-center justify-center font-bold">
+                  <span className="w-4 h-4 rounded-full bg-white text-qtd-700 text-xs font-mono flex items-center justify-center font-bold">
                     {drawerFiltersCount}
                   </span>
                 )}
               </button>
 
               {/* شارة إتقان */}
-              <div className="relative" ref={badgeDropdownRef}>
+              <div className="md:relative" ref={badgeDropdownRef}>
                 <button
                   type="button"
                   onClick={() => {
                     setIsBadgeDropdownOpen((prev) => !prev);
                     setIsAccessDropdownOpen(false);
                   }}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-sm font-semibold transition-all cursor-pointer ${
                     selectedBadges.length > 0
                       ? 'border-qtd-500 bg-qtd-50 dark:bg-qtd-950/70 text-qtd-800 dark:text-qtd-200 font-bold shadow-2xs'
                       : 'border-border bg-canvas hover:bg-subtle text-fg hover:border-qtd-300'
@@ -504,7 +504,7 @@ export const TreeExplorerPreviewPage: React.FC = () => {
                   <ShieldCheck className="w-3.5 h-3.5 text-qtd-600" />
                   <span>شارة إتقان</span>
                   {selectedBadges.length > 0 && (
-                    <span className="w-4 h-4 rounded-full bg-qtd-700 text-white text-[10px] font-mono flex items-center justify-center font-bold">
+                    <span className="w-4 h-4 rounded-full bg-qtd-700 text-white text-xs font-mono flex items-center justify-center font-bold">
                       {selectedBadges.length}
                     </span>
                   )}
@@ -517,16 +517,16 @@ export const TreeExplorerPreviewPage: React.FC = () => {
 
                 {/* Badge Dropdown Popover */}
                 {isBadgeDropdownOpen && (
-                  <div className="absolute start-0 top-full mt-2 w-56 z-50 rounded-2xl border border-border bg-canvas shadow-xl p-2.5 animate-in fade-in zoom-in-95 duration-150">
+                  <div className="absolute start-0 md:top-full mt-2 w-56 z-50 rounded-2xl border border-border bg-canvas shadow-xl p-2.5 animate-in fade-in zoom-in-95 duration-150">
                     <div className="flex items-center justify-between pb-2 mb-1.5 border-b border-border-subtle px-1">
-                      <span className="text-[11px] font-bold text-fg-subtle">تصفية بشارة إتقان</span>
+                      <span className="text-sm font-bold text-fg-subtle">تصفية بشارة إتقان</span>
                       {selectedBadges.length > 0 && (
                         <button
                           type="button"
                           onClick={() => {
                             selectedBadges.forEach((b: string) => toggleBadge(b));
                           }}
-                          className="text-[10px] text-qtd-700 dark:text-qtd-300 hover:underline cursor-pointer font-medium"
+                          className="text-sm text-qtd-700 dark:text-qtd-300 hover:underline cursor-pointer font-medium"
                         >
                           مسح التحديد
                         </button>
@@ -542,7 +542,7 @@ export const TreeExplorerPreviewPage: React.FC = () => {
                             key={opt.id}
                             type="button"
                             onClick={() => toggleBadge(opt.id)}
-                            className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs transition-colors cursor-pointer text-start ${
+                            className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-sm transition-colors cursor-pointer text-start ${
                               isChecked
                                 ? 'bg-qtd-50 dark:bg-qtd-950/60 text-qtd-800 dark:text-qtd-200 font-semibold'
                                 : 'hover:bg-subtle text-fg'
@@ -570,14 +570,14 @@ export const TreeExplorerPreviewPage: React.FC = () => {
               </div>
 
               {/* مستوى الوصول */}
-              <div className="relative" ref={accessDropdownRef}>
+              <div className="md:relative" ref={accessDropdownRef}>
                 <button
                   type="button"
                   onClick={() => {
                     setIsAccessDropdownOpen((prev) => !prev);
                     setIsBadgeDropdownOpen(false);
                   }}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-sm font-semibold transition-all cursor-pointer ${
                     selectedAccess.length > 0
                       ? 'border-qtd-500 bg-qtd-50 dark:bg-qtd-950/70 text-qtd-800 dark:text-qtd-200 font-bold shadow-2xs'
                       : 'border-border bg-canvas hover:bg-subtle text-fg hover:border-qtd-300'
@@ -587,7 +587,7 @@ export const TreeExplorerPreviewPage: React.FC = () => {
                   <Unlock className="w-3.5 h-3.5 text-qtd-600" />
                   <span>مستوى الوصول</span>
                   {selectedAccess.length > 0 && (
-                    <span className="w-4 h-4 rounded-full bg-qtd-700 text-white text-[10px] font-mono flex items-center justify-center font-bold">
+                    <span className="w-4 h-4 rounded-full bg-qtd-700 text-white text-xs font-mono flex items-center justify-center font-bold">
                       {selectedAccess.length}
                     </span>
                   )}
@@ -600,16 +600,16 @@ export const TreeExplorerPreviewPage: React.FC = () => {
 
                 {/* Access Dropdown Popover */}
                 {isAccessDropdownOpen && (
-                  <div className="absolute end-0 top-full mt-2 w-60 z-50 rounded-2xl border border-border bg-canvas shadow-xl p-2.5 animate-in fade-in zoom-in-95 duration-150">
+                  <div className="absolute start-0 md:start-auto md:end-0 md:top-full mt-2 w-60 z-50 rounded-2xl border border-border bg-canvas shadow-xl p-2.5 animate-in fade-in zoom-in-95 duration-150">
                     <div className="flex items-center justify-between pb-2 mb-1.5 border-b border-border-subtle px-1">
-                      <span className="text-[11px] font-bold text-fg-subtle">مستوى الوصول</span>
+                      <span className="text-sm font-bold text-fg-subtle">مستوى الوصول</span>
                       {selectedAccess.length > 0 && (
                         <button
                           type="button"
                           onClick={() => {
                             selectedAccess.forEach((a: string) => toggleAccess(a));
                           }}
-                          className="text-[10px] text-qtd-700 dark:text-qtd-300 hover:underline cursor-pointer font-medium"
+                          className="text-sm text-qtd-700 dark:text-qtd-300 hover:underline cursor-pointer font-medium"
                         >
                           مسح التحديد
                         </button>
@@ -625,7 +625,7 @@ export const TreeExplorerPreviewPage: React.FC = () => {
                             key={opt.id}
                             type="button"
                             onClick={() => toggleAccess(opt.id)}
-                            className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs transition-colors cursor-pointer text-start ${
+                            className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-sm transition-colors cursor-pointer text-start ${
                               isChecked
                                 ? 'bg-qtd-50 dark:bg-qtd-950/60 text-qtd-800 dark:text-qtd-200 font-semibold'
                                 : 'hover:bg-subtle text-fg'
@@ -644,7 +644,7 @@ export const TreeExplorerPreviewPage: React.FC = () => {
                               <Icon className="w-3.5 h-3.5 text-qtd-600 shrink-0" />
                               <div className="flex flex-col min-w-0">
                                 <span className="font-medium">{opt.label}</span>
-                                <span className="text-[10px] text-fg-subtle font-normal truncate">{opt.desc}</span>
+                                <span className="text-sm text-fg-subtle font-normal truncate">{opt.desc}</span>
                               </div>
                             </div>
                           </button>
@@ -660,7 +660,7 @@ export const TreeExplorerPreviewPage: React.FC = () => {
           <div className="p-5 flex-1 grid grid-cols-1 md:grid-cols-12 gap-5">
             {/* Resources In Selected Folder (Clean Cards without Tags) */}
             <div className="md:col-span-5 space-y-2 max-h-[520px] overflow-y-auto pe-1">
-              <span className="text-[11px] font-bold text-fg-subtle block mb-1">
+              <span className="text-sm font-bold text-fg-subtle block mb-1">
                 الموارد داخل هذا المسار:
               </span>
 
@@ -678,12 +678,12 @@ export const TreeExplorerPreviewPage: React.FC = () => {
                     }`}
                   >
                     <div className="mb-1.5">
-                      <h4 className="text-xs font-bold text-fg truncate">{res.title_ar}</h4>
+                      <h4 className="text-sm font-bold text-fg truncate">{res.title_ar}</h4>
                       {res.title_en && (
-                        <p className="text-[10px] text-fg-subtle truncate mt-0.5">{res.title_en}</p>
+                        <p className="text-sm text-fg-subtle truncate mt-0.5">{res.title_en}</p>
                       )}
                     </div>
-                    <p className="text-[11px] text-fg-muted line-clamp-2 leading-relaxed">{res.summary_ar}</p>
+                    <p className="text-sm text-fg-muted line-clamp-2 leading-relaxed">{res.summary_ar}</p>
                   </button>
                 );
               })}
@@ -705,19 +705,19 @@ export const TreeExplorerPreviewPage: React.FC = () => {
                     </div>
                     <h3 className="text-lg font-bold text-fg">{selectedResource.title_ar}</h3>
                     {selectedResource.title_en && (
-                      <p className="text-xs font-mono text-fg-subtle">{selectedResource.title_en}</p>
+                      <p className="text-sm font-mono text-fg-subtle">{selectedResource.title_en}</p>
                     )}
                   </div>
 
                   {/* Summary */}
-                  <p className="text-xs text-fg-muted leading-relaxed">
+                  <p className="text-base text-fg-muted leading-relaxed">
                     {selectedResource.summary_ar}
                   </p>
 
                   {/* Tech Specs */}
-                  <div className="p-3.5 rounded-xl bg-canvas border border-border space-y-2 text-xs">
-                    <span className="font-bold text-fg block text-[11px]">المواصفات التقنية:</span>
-                    <div className="grid grid-cols-2 gap-2 text-[11px]">
+                  <div className="p-3.5 rounded-xl bg-canvas border border-border space-y-2 text-sm">
+                    <span className="font-bold text-fg block text-sm">المواصفات التقنية:</span>
+                    <div className="grid grid-cols-2 gap-2 text-sm">
                       <div>
                         <span className="text-fg-subtle block">الناشر:</span>
                         <span className="font-semibold text-fg">
@@ -745,16 +745,16 @@ export const TreeExplorerPreviewPage: React.FC = () => {
 
                   {/* Ecosystem Apps Widget */}
                   {selectedResourceApps.length > 0 && (
-                    <div className="p-3.5 rounded-xl bg-canvas border border-border space-y-2 text-xs">
+                    <div className="p-3.5 rounded-xl bg-canvas border border-border space-y-2 text-sm">
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-fg block text-[11px]">
+                        <span className="font-bold text-fg block text-sm">
                           تطبيقات تعتمد على المورد:
                         </span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-qtd-50 dark:bg-qtd-950 text-qtd-700 dark:text-qtd-300 border border-qtd-200 dark:border-qtd-800">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-qtd-50 dark:bg-qtd-950 text-qtd-700 dark:text-qtd-300 border border-qtd-200 dark:border-qtd-800">
                           {selectedResourceApps.length}
                         </span>
                       </div>
-                      <p className="text-[11px] text-fg-muted leading-relaxed">
+                      <p className="text-base text-fg-muted leading-relaxed">
                         مُعتمد ومُدمج في معمارية المنظومات والتطبيقات القرآنية التالية:
                       </p>
                       <div className="pt-0.5 pb-0.5">
@@ -770,19 +770,19 @@ export const TreeExplorerPreviewPage: React.FC = () => {
                   )}
                 </div>
               ) : (
-                <div className="text-center py-16 text-fg-muted text-xs">
+                <div className="text-center py-16 text-fg-muted text-sm">
                   اختر مورداً من القائمة لاستعراض تفاصيله
                 </div>
               )}
 
               {selectedResource && (
                 <div className="pt-4 border-t border-border mt-4 flex items-center justify-between">
-                  <span className="text-[11px] text-fg-subtle">
+                  <span className="text-sm text-fg-subtle">
                     معرف المورد: <code className="font-mono">{selectedResource.slug}</code>
                   </span>
                   <Link
                     to={`/resources/${selectedResource.slug}`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-qtd-700 hover:bg-qtd-800 text-white text-xs font-bold transition-all shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-qtd-700 hover:bg-qtd-800 text-white text-sm font-bold transition-all shadow-2xs"
                   >
                     <span>فتح صفحة التوثيق</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -814,7 +814,7 @@ export const TreeExplorerPreviewPage: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-fg">الفلاتر المتقدمة للمكتبة</h3>
-                    <p className="text-2xs text-fg-subtle">مطابقة لفلاتر المكتبة الافتراضية الأصلية</p>
+                    <p className="text-base text-fg-subtle">مطابقة لفلاتر المكتبة الافتراضية الأصلية</p>
                   </div>
                 </div>
 
@@ -838,14 +838,14 @@ export const TreeExplorerPreviewPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="px-4 py-2.5 rounded-xl border border-border text-xs font-semibold text-fg-subtle hover:text-fg hover:bg-subtle transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl border border-border text-sm font-semibold text-fg-subtle hover:text-fg hover:bg-subtle transition-colors cursor-pointer"
                 >
                   إعادة ضبط الكل
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsFilterDrawerOpen(false)}
-                  className="flex-1 px-4 py-2.5 rounded-xl bg-qtd-700 hover:bg-qtd-800 text-white text-xs font-bold transition-colors cursor-pointer shadow-xs text-center"
+                  className="flex-1 px-4 py-2.5 rounded-xl bg-qtd-700 hover:bg-qtd-800 text-white text-sm font-bold transition-colors cursor-pointer shadow-xs text-center"
                 >
                   تطبيق وعرض ({nodeResources.length} مورد)
                 </button>

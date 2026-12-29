@@ -18,15 +18,15 @@ export function Markdown({ text }: { text: string }) {
       components={{
         h1: ({ node, ...p }) => <h4 className="text-sm font-bold mt-4 mb-2" {...p} />,
         h2: ({ node, ...p }) => <h4 className="text-sm font-bold mt-4 mb-2" {...p} />,
-        h3: ({ node, ...p }) => <h5 className="text-xs font-bold mt-3 mb-1" {...p} />,
-        h4: ({ node, ...p }) => <h5 className="text-xs font-bold mt-3 mb-1" {...p} />,
+        h3: ({ node, ...p }) => <h5 className="text-sm font-bold mt-3 mb-1" {...p} />,
+        h4: ({ node, ...p }) => <h5 className="text-sm font-bold mt-3 mb-1" {...p} />,
         p: ({ node, ...p }) => <p className="my-2" {...p} />,
         ul: ({ node, ...p }) => <ul className="list-disc ps-5 my-2" {...p} />,
         ol: ({ node, ...p }) => <ol className="list-decimal ps-5 my-2" {...p} />,
         a: ({ node, href, ...p }) =>
           href ? <a className="text-primary underline" href={href} target="_blank" rel="noopener noreferrer" {...p} /> : <span {...p} />,
-        pre: ({ node, ...p }) => <pre dir="ltr" className="my-2 overflow-x-auto rounded-lg bg-subtle p-3 font-mono text-[11px] leading-relaxed" {...p} />,
-        code: ({ node, className, ...p }) => <code className={`font-mono text-[11px] ${className ?? ''}`} {...p} />,
+        pre: ({ node, ...p }) => <pre dir="ltr" className="my-2 overflow-x-auto rounded-lg bg-subtle p-3 font-mono text-xs leading-relaxed" {...p} />,
+        code: ({ node, className, ...p }) => <code className={`font-mono text-xs ${className ?? ''}`} {...p} />,
         table: ({ node, ...p }) => (
           <div className="my-2 overflow-x-auto">
             <table className="w-full border-collapse text-start" {...p} />

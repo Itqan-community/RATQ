@@ -6,23 +6,23 @@ import { isHiddenRoute, showTrustSignals, trustCopy } from '@/lib/mockRoutes';
 const LIVE = true, MOCK = false, BETA = true, PROD = false;
 
 describe('isHiddenRoute', () => {
-  it.each(['/categories', '/resources/roadmap', '/resources/stacks', '/publishers/some-slug', '/publisher/analytics/x', '/admin/users'])(
+  it.each(['/licenses', '/resources/roadmap', '/resources/stacks', '/publishers/some-slug', '/publisher/analytics/x', '/admin/users'])(
     'isHiddenRoute_LiveProductionMockPath_True (%s)',
     (p) => expect(isHiddenRoute(p, LIVE, PROD)).toBe(true)
   );
 
-  it.each(['/', '/resources', '/resources/payload-foo', '/moderation', '/publisher/resources', '/categoriesx'])(
+  it.each(['/', '/resources', '/resources/payload-foo', '/moderation', '/publisher/resources', '/categories', '/categoriesx'])(
     'isHiddenRoute_LiveProductionRealPath_False (%s)',
     (p) => expect(isHiddenRoute(p, LIVE, PROD)).toBe(false)
   );
 
-  it.each(['/categories', '/publishers/some-slug', '/admin'])(
+  it.each(['/licenses', '/publishers/some-slug', '/admin'])(
     'isHiddenRoute_BetaBuild_False (%s)',
     (p) => expect(isHiddenRoute(p, LIVE, BETA)).toBe(false)
   );
 
   it('isHiddenRoute_MockModeBuild_False', () => {
-    expect(isHiddenRoute('/categories', MOCK, PROD)).toBe(false);
+    expect(isHiddenRoute('/licenses', MOCK, PROD)).toBe(false);
   });
 
   // The Itqan standard backs badges the platform cannot award yet: production hides it, beta and mock keep it.
@@ -100,7 +100,7 @@ describe('beta build flag', () => {
     expect((await loadMockRobots(undefined))('/about')).toBeUndefined());
 
   it('mockRobots_ProductionBuildMockPage_Noindex', async () =>
-    expect((await loadMockRobots(undefined))('/categories')).toEqual({ index: false, follow: false }));
+    expect((await loadMockRobots(undefined))('/licenses')).toEqual({ index: false, follow: false }));
 
   it('robots_ProductionBuild_AllowsSiteAndListsSitemap', async () => {
     const { robots } = await load(undefined);
