@@ -120,6 +120,11 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
         </button>
       </div>
 
+      {/* Catalog facets, built from the loaded resources; each shows only when it has options */}
+      {group('kinds', t('taxonomy.type'), url?.kinds ?? [])}
+      {group('languages', t('filters.language'), url?.languages ?? [])}
+      {group('riwayat', t('filters.riwayah'), url?.riwayat ?? [])}
+
       {/* Itqan Badges */}
       {!hideBadges && (
         <div className="flex flex-col gap-2.5">
@@ -161,11 +166,6 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
           </div>
         </div>
       )}
-
-      {/* Catalog facets, built from the loaded resources; each shows only when it has options */}
-      {group('kinds', t('taxonomy.type'), url?.kinds ?? [])}
-      {group('languages', t('filters.language'), url?.languages ?? [])}
-      {group('riwayat', t('filters.riwayah'), url?.riwayat ?? [])}
 
       {/* Resource types: design previews only, the catalog filters on the taxonomy type */}
       {!url && (
