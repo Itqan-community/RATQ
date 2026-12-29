@@ -14,6 +14,7 @@ import { getAppsUsingResource } from '@/lib/appEcosystem';
 import { localizeResource } from '@/lib/localizeResource';
 import { versionLabel } from '@/lib/format';
 import { hasLicenseBadge, isOpenAccess } from '@/lib/resourceMapping';
+import { subcategoryById, taxonomyName, typeById } from '@/lib/taxonomy';
 
 export interface ResourceCardProps {
   resource: Resource;
@@ -114,6 +115,20 @@ const ImagesOnlyTag: React.FC = () => {
   );
 };
 
+// Type (what it is) and Subcategory (what it is about); nothing for a record that is not classified yet.
+const TaxonomyChips: React.FC<{ resource: Resource }> = ({ resource }) => {
+  const en = useTranslation('site').i18n.language === 'en';
+  const type = resource.taxonomy && typeById(resource.taxonomy.type);
+  const sub = resource.taxonomy && subcategoryById(resource.taxonomy.subcategory);
+  if (!type || !sub) return null;
+  return (
+    <div className="flex flex-wrap gap-1.5 mb-2 text-xs">
+      <span className="rounded bg-qtd-50 text-qtd-800 px-2 py-0.5">{taxonomyName(type, en)}</span>
+      <span className="rounded bg-muted text-fg px-2 py-0.5">{taxonomyName(sub, en)}</span>
+    </div>
+  );
+};
+
 export const ResourceCard: React.FC<ResourceCardProps> = ({
   resource,
   viewMode = 'grid',
@@ -145,6 +160,8 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
               <ImagesOnlyTag />
             </div>
           )}
+
+          <TaxonomyChips resource={resource} />
 
           {/* Header: Title */}
           <div className="mb-1.5">
@@ -216,6 +233,8 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
             </span>
           )}
         </div>
+
+        <TaxonomyChips resource={resource} />
 
         {/* Title and Short Description */}
         <ResourceCardTitle
