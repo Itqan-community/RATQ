@@ -1,4 +1,5 @@
 import type { Access,AccessResult, CollectionConfig, Field, FieldAccess, Where } from 'payload'
+import { findCategory, findSubcategory, findType } from '../lib/taxonomy'
 
 const canReadResource: Access = ({ req }) => {
   if (req.user?.role === 'admin') return true
@@ -121,6 +122,21 @@ const sheetFields: Field[] = [
   ),
   ...['languages', 'tags', 'data_formats'].map((name): Field => ({ name, type: 'json', validate: shortStringList })),
   { name: 'has_api', type: 'select', options: ['yes', 'no', 'planned', 'iframe'] },
+]
+
+// The quran.tech taxonomy, stored as the exact English names in src/lib/taxonomy.json. Empty is allowed (publishers'
+// own records have none); only admins and the importer write it.
+const taxonomyField = (name: string, find: (value: unknown, siblingData: Record<string, unknown>) => string | undefined): Field => ({
+  name,
+  type: 'text',
+  access: importerOnly,
+  validate: (value: unknown, { siblingData }: { siblingData: unknown }) =>
+    !value || find(value, siblingData as Record<string, unknown>) === value || 'Not a taxonomy name (or not under the chosen Category).',
+})
+const taxonomyFields: Field[] = [
+  taxonomyField('taxonomy_type', findType),
+  taxonomyField('taxonomy_category', (value) => findCategory(value)?.en),
+  taxonomyField('taxonomy_subcategory', (value, siblingData) => findSubcategory(siblingData.taxonomy_category, value)),
 ]
 
 export const Resources: CollectionConfig = {
@@ -343,5 +359,6 @@ export const Resources: CollectionConfig = {
       admin: { description: 'Timestamp of the last successful GitHub API refresh.' },
     },
     ...sheetFields,
+    ...taxonomyFields,
   ],
 }
