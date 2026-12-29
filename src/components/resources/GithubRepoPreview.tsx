@@ -17,16 +17,16 @@ export const GithubRepoPreview: React.FC<{ resource: Pick<Resource, 'github_topi
       {topics.length > 0 && (
         <ul className="flex flex-wrap gap-2 mb-4">
           {topics.map((topic) => (
-            <li key={topic} dir="ltr" className="px-2.5 py-1 rounded-full bg-muted text-2xs font-mono text-fg">{topic}</li>
+            <li key={topic} dir="ltr" className="px-2.5 py-1 rounded-full bg-muted text-xs font-mono text-fg break-all">{topic}</li>
           ))}
         </ul>
       )}
       {commits.length > 0 && (
         <>
-          <h4 className="text-xs font-bold text-fg-subtle mb-2">{t('detail.gh_commits')}</h4>
+          <h4 className="text-sm font-bold text-fg-subtle mb-2">{t('detail.gh_commits')}</h4>
           <ul className="divide-y divide-border-subtle">
             {commits.map((c) => (
-              <li key={c.sha} className="py-2.5 first:pt-0 last:pb-0 text-xs">
+              <li key={c.sha} className="py-2.5 first:pt-0 last:pb-0 text-sm break-words">
                 {isHttpUrl(c.url) ? (
                   <a href={c.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-fg hover:underline">
                     {c.message || c.sha.slice(0, 7)}
@@ -34,7 +34,7 @@ export const GithubRepoPreview: React.FC<{ resource: Pick<Resource, 'github_topi
                 ) : (
                   <span className="font-semibold text-fg">{c.message || c.sha.slice(0, 7)}</span>
                 )}
-                <div className="mt-1 flex flex-wrap gap-x-3 text-2xs text-fg-subtle">
+                <div className="mt-1 flex flex-wrap gap-x-3 text-sm text-fg-subtle">
                   <span>{c.author}</span>
                   <span>{formatDate(c.date)}</span>
                   <span dir="ltr" className="font-mono">{c.sha.slice(0, 7)}</span>

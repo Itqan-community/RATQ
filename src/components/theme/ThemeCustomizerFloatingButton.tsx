@@ -63,7 +63,7 @@ export const ThemeCustomizerFloatingButton: React.FC<ThemeCustomizerFloatingButt
         {/* Floating tooltip label shown to the RIGHT of the button */}
         <div
           dir={isAr ? 'rtl' : 'ltr'}
-          className="opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none bg-white dark:bg-slate-50 text-slate-800 text-xs font-semibold py-1.5 px-3 rounded-lg shadow-lg border border-slate-200 dark:border-slate-300 whitespace-nowrap transform -translate-x-1 group-hover:translate-x-0"
+          className="opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none bg-white dark:bg-slate-50 text-slate-800 text-sm font-semibold py-1.5 px-3 rounded-lg shadow-lg border border-slate-200 dark:border-slate-300 whitespace-nowrap transform -translate-x-1 group-hover:translate-x-0"
         >
           {isAr ? 'تخصيص المظهر والخط' : 'Theme & Font Customizer'}
         </div>

@@ -78,7 +78,7 @@ export const AdminResourcesPage: React.FC = () => {
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-start text-sm">
-            <thead className="bg-canvas-subtle border-b border-border text-fg-subtle text-xs">
+            <thead className="bg-canvas-subtle border-b border-border text-fg-subtle text-sm">
               <tr>
                 <th className="py-3.5 px-4 font-bold text-start">{isAr ? 'المورد' : 'Resource'}</th>
                 <th className="py-3.5 px-4 font-bold text-start">{isAr ? 'الناشر' : 'Publisher'}</th>
@@ -98,7 +98,7 @@ export const AdminResourcesPage: React.FC = () => {
                     </div>
                     <div className="text-xs text-fg-muted font-mono">{r.slug}</div>
                   </td>
-                  <td className="py-4 px-4 text-xs font-semibold text-fg">
+                  <td className="py-4 px-4 text-sm font-semibold text-fg">
                     {r.publisher?.name_ar || 'ناشر'}
                   </td>
                   <td className="py-4 px-4">
@@ -124,7 +124,7 @@ export const AdminResourcesPage: React.FC = () => {
                           setSelectedResource(r);
                           setNewBadgeLevel(r.itqan_level);
                         }}
-                        className="text-xs gap-1"
+                        className="text-sm gap-1"
                         title={isAr ? 'تعديل الشارة' : 'Set Badge'}
                       >
                         <Award className="w-3.5 h-3.5" />
@@ -139,7 +139,7 @@ export const AdminResourcesPage: React.FC = () => {
                         size="sm"
                         variant="ghost"
                         onClick={() => handleToggleSuspend(r.id)}
-                        className={`text-xs p-1.5 h-8 w-8 ${
+                        className={`text-sm p-1.5 h-8 w-8 ${
                           r.status === 'published' ? 'text-red-600' : 'text-emerald-600'
                         }`}
                         title={r.status === 'published' ? 'تعليق المورد' : 'إلغاء التعليق'}
@@ -162,14 +162,14 @@ export const AdminResourcesPage: React.FC = () => {
         title={isAr ? `تعيين شارة الإتقان: ${selectedResource?.title_ar}` : 'Assign Itqan Badge'}
       >
         <div className="space-y-4">
-          <p className="text-xs text-fg-muted">
+          <p className="text-base text-fg-muted">
             {isAr
               ? 'اختر مستوى الشارة بناءً على نتائج التدقيق الفني واستيفاء معايير مجلس الإتقان.'
               : 'Set the official Itqan tier for this resource.'}
           </p>
 
           <div>
-            <label className="block text-xs font-semibold text-fg mb-1.5">
+            <label className="block text-sm font-semibold text-fg mb-1.5">
               {isAr ? 'مستوى شارة الإتقان' : 'Itqan Tier'}
             </label>
             <Select

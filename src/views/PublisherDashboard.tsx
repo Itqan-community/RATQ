@@ -60,15 +60,15 @@ export const PublisherDashboardPage: React.FC = () => {
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,var(--qtd-primary-500)_0%,transparent_70%)] opacity-25 pointer-events-none" />
 
             {/* Corner Decorative Accents */}
-            <span className="absolute top-1 start-1.5 text-[8px] text-qtd-300/40 font-serif leading-none">✦</span>
-            <span className="absolute bottom-1 end-1.5 text-[8px] text-qtd-300/40 font-serif leading-none">✦</span>
+            <span className="absolute top-1 start-1.5 text-xs text-qtd-300/40 font-serif leading-none">✦</span>
+            <span className="absolute bottom-1 end-1.5 text-xs text-qtd-300/40 font-serif leading-none">✦</span>
 
             {/* Typographic Text Logo */}
             <div className="relative z-10 flex flex-col items-center justify-center leading-none">
               <span className="text-xl sm:text-2xl font-black font-ui text-white tracking-tight drop-shadow-xs">
                 {live ? (publisher.name_en || '?').charAt(0).toUpperCase() : isAr ? 'ق·ت' : 'QTF'}
               </span>
-              <span className="text-[8.5px] sm:text-[9.5px] font-bold text-qtd-300 font-ui tracking-wide mt-1 leading-tight whitespace-nowrap">
+              <span className="text-sm font-bold text-qtd-300 font-ui tracking-wide mt-1 leading-tight whitespace-nowrap">
                 {isAr ? 'التقنيات القرآنية' : 'QuranTech'}
               </span>
             </div>
@@ -86,7 +86,7 @@ export const PublisherDashboardPage: React.FC = () => {
                 </Badge>
               )}
             </div>
-            <p className="text-white/80 text-xs sm:text-sm max-w-xl line-clamp-1">
+            <p className="text-white/80 text-sm sm:text-sm max-w-xl line-clamp-1">
               {isAr
                 ? publisher.description_ar || publisher.bio_ar
                 : publisher.bio_en || publisher.description_ar}
@@ -94,7 +94,7 @@ export const PublisherDashboardPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-3 sm:shrink-0">
           <Link to="/publisher/resources/new">
             <Button variant="primary" size="sm" className="bg-qtd-500 hover:bg-qtd-600 text-white gap-1.5">
               <Plus className="w-4 h-4" />
@@ -117,7 +117,7 @@ export const PublisherDashboardPage: React.FC = () => {
           </div>
           <div>
             <div className="text-2xl font-bold font-mono text-fg">{publishedResources.length}</div>
-            <div className="text-xs text-fg-muted font-medium">{isAr ? 'الموارد المنشورة' : 'Published Resources'}</div>
+            <div className="text-sm text-fg-muted font-medium">{isAr ? 'الموارد المنشورة' : 'Published Resources'}</div>
           </div>
         </Card>
 
@@ -127,7 +127,7 @@ export const PublisherDashboardPage: React.FC = () => {
           </div>
           <div>
             <div className="text-2xl font-bold font-mono text-fg">{totalDownloads.toLocaleString()}</div>
-            <div className="text-xs text-fg-muted font-medium">{isAr ? 'إجمالي التحميلات' : 'Total Downloads'}</div>
+            <div className="text-sm text-fg-muted font-medium">{isAr ? 'إجمالي التحميلات' : 'Total Downloads'}</div>
           </div>
         </Card>
 
@@ -137,7 +137,7 @@ export const PublisherDashboardPage: React.FC = () => {
           </div>
           <div>
             <div className="text-2xl font-bold font-mono text-fg">{pendingRequests.length}</div>
-            <div className="text-xs text-fg-muted font-medium">{isAr ? 'طلبات تصريح بانتظار البت' : 'Pending Approvals'}</div>
+            <div className="text-sm text-fg-muted font-medium">{isAr ? 'طلبات تصريح بانتظار البت' : 'Pending Approvals'}</div>
           </div>
         </Card>
 
@@ -147,7 +147,7 @@ export const PublisherDashboardPage: React.FC = () => {
           </div>
           <div>
             <div className="text-2xl font-bold font-mono text-fg">{live ? '-' : '4.9 / 5'}</div>
-            <div className="text-xs text-fg-muted font-medium">{isAr ? 'متوسط تقييم الأقران' : 'Avg Community Rating'}</div>
+            <div className="text-sm text-fg-muted font-medium">{isAr ? 'متوسط تقييم الأقران' : 'Avg Community Rating'}</div>
           </div>
         </Card>
       </div>
@@ -160,7 +160,7 @@ export const PublisherDashboardPage: React.FC = () => {
             <h2 className="text-lg font-bold text-fg">
               {isAr ? 'الموارد البرمجية الخاصة بك' : 'Your Published Resources'}
             </h2>
-            <Link to="/publisher/resources" className="text-xs text-qtd-600 hover:underline font-semibold">
+            <Link to="/publisher/resources" className="text-sm text-qtd-600 hover:underline font-semibold">
               {isAr ? 'إدارة الموارد' : 'Manage All'}
             </Link>
           </div>
@@ -176,7 +176,7 @@ export const PublisherDashboardPage: React.FC = () => {
                       </h3>
                       <ItqanBadge level={res.itqan_level} />
                     </div>
-                    <p className="text-xs text-fg-muted line-clamp-1">
+                    <p className="text-sm text-fg-muted line-clamp-1">
                       {isAr ? res.summary_ar : res.summary_en}
                     </p>
                     <div className="flex items-center gap-3 text-xs text-fg-subtle pt-1 font-mono">
@@ -207,32 +207,32 @@ export const PublisherDashboardPage: React.FC = () => {
             <h2 className="text-lg font-bold text-fg">
               {isAr ? 'طلبات بانتظار القرار' : 'Inbound Requests'}
             </h2>
-            <Link to="/publisher/requests" className="text-xs text-qtd-600 hover:underline font-semibold">
+            <Link to="/publisher/requests" className="text-sm text-qtd-600 hover:underline font-semibold">
               {isAr ? 'عرض الطلبات' : 'View Requests'}
             </Link>
           </div>
 
           <div className="space-y-3">
             {pendingRequests.length === 0 ? (
-              <Card className="p-6 text-center text-fg-muted text-xs">
+              <Card className="p-6 text-center text-fg-muted text-sm">
                 {isAr ? 'لا توجد طلبات تصريح معلقة حالياً.' : 'No pending access requests.'}
               </Card>
             ) : (
               pendingRequests.map((req) => (
                 <Card key={req.id} className="p-4 border-amber-300 dark:border-amber-900/60">
                   <div className="flex items-start justify-between gap-2 mb-2">
-                    <span className="text-xs font-bold text-fg">
+                    <span className="text-sm font-bold text-fg">
                       {req.requester?.display_name || 'مطور معتمد'}
                     </span>
-                    <Badge variant="warning" className="text-[10px]">
+                    <Badge variant="warning" className="text-sm">
                       {isAr ? 'قيد المراجعة' : 'Pending'}
                     </Badge>
                   </div>
-                  <p className="text-xs text-fg-muted line-clamp-2 mb-3">
+                  <p className="text-sm text-fg-muted line-clamp-2 mb-3">
                     {req.purpose_ar}
                   </p>
                   <Link to="/publisher/requests">
-                    <Button variant="outline" size="sm" className="w-full text-xs">
+                    <Button variant="outline" size="sm" className="w-full text-sm">
                       {isAr ? 'مراجعة واتخاذ قرار' : 'Review & Decide'}
                     </Button>
                   </Link>
@@ -246,7 +246,7 @@ export const PublisherDashboardPage: React.FC = () => {
             <h3 className="font-bold text-fg text-sm mb-3">
               {isAr ? 'أدوات الناشر' : 'Publisher Tools'}
             </h3>
-            <ul className="space-y-2 text-xs [&>li:empty]:hidden">
+            <ul className="space-y-2 text-sm [&>li:empty]:hidden">
               <li>
                 <Link to="/publisher/analytics" className="text-qtd-600 hover:underline flex items-center justify-between">
                   <span>{isAr ? 'إحصائيات الاستهلاك والتحميلات' : 'Usage & Download Analytics'}</span>

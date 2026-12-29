@@ -112,7 +112,7 @@ export const ResourceDetails: React.FC = () => {
     return (
       <div className="max-w-md mx-auto py-20 px-4 text-center">
         <h2 className="text-xl font-bold text-fg mb-2">{t('detail.not_found_title')}</h2>
-        <p className="text-xs text-fg-subtle mb-6">
+        <p className="text-base text-fg-subtle mb-6">
           {t('detail.not_found_body')}
         </p>
         <Button variant="primary" onClick={() => navigate('/resources')}>
@@ -204,9 +204,10 @@ export const ResourceDetails: React.FC = () => {
   };
 
   return (
-    <div className="max-w-container mx-auto px-4 sm:px-6 py-8 w-full text-start">
+    // break-words: names, hosts and descriptions carry unspaced file names and URLs that widen phones
+    <div className="max-w-container mx-auto px-4 sm:px-6 py-8 w-full text-start break-words">
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-xs text-fg-subtle mb-6">
+      <nav className="flex items-center gap-2 text-sm text-fg-subtle mb-6">
         <Link to="/" className="hover:text-fg">{t('detail.breadcrumb_home')}</Link>
         <span>/</span>
         <Link to="/resources" className="hover:text-fg">{t('detail.breadcrumb_library')}</Link>
@@ -224,14 +225,14 @@ export const ResourceDetails: React.FC = () => {
               <Package className="w-7 h-7" />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                <h1 dir={loc.titleDir} className="text-xl sm:text-2xl font-bold text-fg">{loc.title}</h1>
+                <h1 dir={loc.titleDir} className="min-w-0 text-xl sm:text-2xl font-bold text-fg">{loc.title}</h1>
                 <ItqanBadge level={resource.itqan_level} size="md" />
               </div>
 
               {resource.title_en && resource.title_en !== loc.title && (
-                <p dir="ltr" className="text-xs font-mono text-fg-subtle mb-2 text-start">{resource.title_en}</p>
+                <p dir="ltr" className="text-sm font-mono text-fg-subtle mb-2 text-start">{resource.title_en}</p>
               )}
 
               <div className="flex flex-wrap items-center gap-2">
@@ -243,7 +244,7 @@ export const ResourceDetails: React.FC = () => {
                   </span>
                 )}
                 {headerHost && (
-                  <span dir="ltr" className="inline-flex items-center gap-1 text-xs font-mono text-fg-subtle bg-white/80 dark:bg-slate-900/80 border border-border/70 px-2 py-0.5 rounded shadow-2xs">
+                  <span dir="ltr" className="inline-flex items-center gap-1 break-all text-xs font-mono text-fg-subtle bg-white/80 dark:bg-slate-900/80 border border-border/70 px-2 py-0.5 rounded shadow-2xs">
                     <Globe className="w-3 h-3" /> {headerHost}
                   </span>
                 )}
@@ -341,7 +342,7 @@ export const ResourceDetails: React.FC = () => {
               <div className="flex flex-col gap-6">
                 <div>
                   <h3 className="text-sm font-bold text-fg mb-2">{t('detail.overview_heading')}</h3>
-                  <div dir={loc.descriptionDir} className={`text-xs text-fg leading-relaxed bg-subtle/30 p-4 rounded-xl border border-border-subtle ${looksLikeMarkdown(loc.description) ? '' : 'whitespace-pre-line'}`}>
+                  <div dir={loc.descriptionDir} className={`text-base text-fg leading-relaxed bg-subtle/30 p-4 rounded-xl border border-border-subtle ${looksLikeMarkdown(loc.description) ? '' : 'whitespace-pre-line'}`}>
                     {looksLikeMarkdown(loc.description) ? <Markdown text={loc.description} /> : loc.description}
                   </div>
                 </div>
@@ -367,11 +368,11 @@ export const ResourceDetails: React.FC = () => {
                       <span className="w-9 h-9 rounded-full bg-subtle text-fg flex items-center justify-center shrink-0">
                         <Globe className="w-4 h-4" />
                       </span>
-                      <div>
+                      <div className="min-w-0">
                         <h3 className="text-sm font-bold text-fg">
                           {banner.kind === 'site' ? t('detail.banner_visit_site') : t('detail.banner_view_cms')}
                         </h3>
-                        <p className="text-2xs text-fg-subtle leading-relaxed">
+                        <p className="text-base text-fg-subtle leading-relaxed">
                           {banner.kind === 'site'
                             ? t('detail.banner_available_on', { host: banner.host })
                             : t('detail.banner_published_cms')}
@@ -414,10 +415,10 @@ export const ResourceDetails: React.FC = () => {
 
             {/* Access & API Tab (only when the resource has API fields) */}
             {tab === 'access' && api && (
-              <div className="p-6 rounded-xl border border-border bg-canvas flex flex-col gap-4 text-xs shadow-2xs">
+              <div className="p-6 rounded-xl border border-border bg-canvas flex flex-col gap-4 text-base shadow-2xs">
                 {api.baseUrl && (
                   <div className="p-3.5 rounded-lg bg-qtd-50 dark:bg-qtd-950 border border-qtd-200 dark:border-qtd-800">
-                    <div className="text-[11px] font-bold text-qtd-800 dark:text-qtd-300 uppercase tracking-wider mb-1">{t('detail.api_endpoint')}</div>
+                    <div className="text-sm font-bold text-qtd-800 dark:text-qtd-300 uppercase tracking-wider mb-1">{t('detail.api_endpoint')}</div>
                     <div dir="ltr" className="font-mono text-sm text-fg break-all text-start">{api.baseUrl}</div>
                   </div>
                 )}
@@ -450,11 +451,11 @@ export const ResourceDetails: React.FC = () => {
 
             {/* License & Source Tab: never empty (license, attribution, provider and its original page) */}
             {tab === 'license' && (
-              <div className="p-6 rounded-xl border border-border bg-canvas flex flex-col gap-4 text-xs shadow-2xs">
+              <div className="p-6 rounded-xl border border-border bg-canvas flex flex-col gap-4 text-base shadow-2xs">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex flex-col gap-1.5">
-                    <div className="text-[11px] font-bold text-fg-subtle uppercase tracking-wider">{t('detail.license_col')}</div>
-                    <p className="font-semibold text-sm text-fg break-words">{licenseText ?? t('detail.license_unspecified')}</p>
+                    <div className="text-sm font-bold text-fg-subtle uppercase tracking-wider">{t('detail.license_col')}</div>
+                    <p className="font-semibold text-fg break-words">{licenseText ?? t('detail.license_unspecified')}</p>
                     {attribution && <p className="text-fg-muted"><strong>{t('detail.src_attribution')}:</strong> {attribution}</p>}
                     {resource.license?.url && isHttpUrl(resource.license.url) && (
                       <a href={resource.license.url} target="_blank" rel="noreferrer" className="text-qtd-700 hover:underline font-medium">
@@ -463,8 +464,8 @@ export const ResourceDetails: React.FC = () => {
                     )}
                   </div>
                   <div className="flex flex-col gap-1.5 sm:border-s sm:ps-4 border-border-subtle">
-                    <div className="text-[11px] font-bold text-fg-subtle uppercase tracking-wider">{t('detail.source_col')}</div>
-                    <p className="font-semibold text-sm text-fg">{publisherLabel || t('detail.source_unknown')}</p>
+                    <div className="text-sm font-bold text-fg-subtle uppercase tracking-wider">{t('detail.source_col')}</div>
+                    <p className="font-semibold text-fg break-words">{publisherLabel || t('detail.source_unknown')}</p>
                     {original && (
                       <a href={original} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-qtd-700 hover:underline font-medium">
                         {t('detail.view_original')} <ExternalLink className="w-3 h-3" />
@@ -515,7 +516,7 @@ export const ResourceDetails: React.FC = () => {
               <div className="flex flex-col gap-6">
                 {/* Submit Review Box */}
                 {isLiveRes && !isAuthenticated ? (
-                  <div className="p-5 rounded-xl border border-border bg-canvas text-xs text-fg-muted flex flex-wrap items-center justify-between gap-3">
+                  <div className="p-5 rounded-xl border border-border bg-canvas text-sm text-fg-muted flex flex-wrap items-center justify-between gap-3">
                     <span>{t('detail.sign_in_to_comment')}</span>
                     <Link to={signInHref(returnTo)}>
                       <Button variant="primary" size="sm">{t('detail.sign_in')}</Button>
@@ -523,10 +524,10 @@ export const ResourceDetails: React.FC = () => {
                   </div>
                 ) : (
                 <form onSubmit={handleAddReview} className="p-5 rounded-xl border border-border bg-canvas flex flex-col gap-3">
-                  <h4 className="text-xs font-bold text-fg">{t('detail.review_form_title')}</h4>
+                  <h4 className="text-sm font-bold text-fg">{t('detail.review_form_title')}</h4>
                   {!isLiveRes && (
                   <div className="flex items-center gap-2">
-                    <span className="text-2xs text-fg-subtle">{t('detail.rating')}</span>
+                    <span className="text-sm text-fg-subtle">{t('detail.rating')}</span>
                     <RatingStars
                       rating={reviewRating}
                       interactive
@@ -541,17 +542,17 @@ export const ResourceDetails: React.FC = () => {
                     maxLength={COMMENT_MAX}
                     onChange={(e) => setReviewBody(e.target.value)}
                     placeholder={t('detail.review_placeholder')}
-                    className="w-full rounded-md border border-border bg-subtle p-3 text-xs text-fg focus:outline-none focus:ring-1 focus:ring-qtd-500"
+                    className="w-full rounded-md border border-border bg-subtle p-3 text-sm text-fg focus:outline-none focus:ring-1 focus:ring-qtd-500"
                   />
                   <div className="flex items-center justify-between">
-                    <span className="text-2xs text-fg-subtle font-mono">{reviewBody.length}/{COMMENT_MAX}</span>
+                    <span className="text-xs text-fg-subtle font-mono">{reviewBody.length}/{COMMENT_MAX}</span>
                     <Button variant="primary" size="sm" type="submit">
                       {t('detail.submit_review')}
                     </Button>
                   </div>
-                  {reviewError && <p role="alert" className="text-2xs text-red-600">{reviewError}</p>}
+                  {reviewError && <p role="alert" className="text-sm text-red-600">{reviewError}</p>}
                   {reviewSubmitted && (
-                    <p className="text-2xs text-emerald-600 font-semibold">
+                    <p className="text-sm text-emerald-600 font-semibold">
                       {t('detail.review_thanks')}
                     </p>
                   )}
@@ -564,10 +565,10 @@ export const ResourceDetails: React.FC = () => {
                     <div key={rev.id} className="p-4 rounded-xl border border-border-subtle bg-canvas">
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-fg">{rev.profile?.display_name || t('detail.anonymous_dev')}</span>
+                          <span className="text-sm font-bold text-fg">{rev.profile?.display_name || t('detail.anonymous_dev')}</span>
                           {!isLiveRes && <RatingStars rating={rev.rating} size={12} />}
                         </div>
-                        <span className="text-2xs text-fg-subtle flex items-center gap-3">
+                        <span className="text-sm text-fg-subtle flex items-center gap-3">
                           {formatDate(rev.created_at)}
                           {isLiveRes && rev.profile_id === myProfileId && (
                             <button
@@ -584,7 +585,7 @@ export const ResourceDetails: React.FC = () => {
                           )}
                         </span>
                       </div>
-                      <p dir="auto" className="text-xs text-fg-muted leading-relaxed">{rev.body_ar}</p>
+                      <p dir="auto" className="text-base text-fg-muted leading-relaxed">{rev.body_ar}</p>
                     </div>
                   ))}
                 </div>
@@ -598,7 +599,7 @@ export const ResourceDetails: React.FC = () => {
           {/* Publisher Card */}
           {resource.publisher && (
             <div className="p-5 rounded-xl border border-border bg-canvas text-start">
-              <span className="text-[11px] font-bold text-fg-subtle uppercase tracking-wider block mb-3">
+              <span className="text-sm font-bold text-fg-subtle uppercase tracking-wider block mb-3">
                 {t('detail.publisher_card')}
               </span>
               <div className="flex items-center gap-3 mb-3">
@@ -606,16 +607,16 @@ export const ResourceDetails: React.FC = () => {
                   {publisherLabel?.charAt(0)}
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-fg">{publisherLabel}</h4>
+                  <h4 className="text-sm font-bold text-fg">{publisherLabel}</h4>
                   {verifiedPublisher && (
-                    <span className="text-[10px] text-emerald-600 font-semibold flex items-center gap-1">
+                    <span className="text-sm text-emerald-600 font-semibold flex items-center gap-1">
                       <CheckCircle className="w-3 h-3" /> {t('detail.verified_publisher')}
                     </span>
                   )}
                 </div>
               </div>
               {resource.publisher.description_ar && (
-                <p className="text-xs text-fg-muted leading-relaxed mb-4">
+                <p className="text-base text-fg-muted leading-relaxed mb-4">
                   {resource.publisher.description_ar}
                 </p>
               )}
@@ -631,14 +632,14 @@ export const ResourceDetails: React.FC = () => {
           {ecosystemApps.length > 0 && (
             <div className="p-5 rounded-xl border border-border bg-canvas text-start">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-bold text-fg-subtle uppercase tracking-wider">
+                <span className="text-sm font-bold text-fg-subtle uppercase tracking-wider">
                   {t('detail.apps_title')}
                 </span>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-qtd-50 dark:bg-qtd-950 text-qtd-700 dark:text-qtd-300 border border-qtd-200 dark:border-qtd-800">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-qtd-50 dark:bg-qtd-950 text-qtd-700 dark:text-qtd-300 border border-qtd-200 dark:border-qtd-800">
                   {ecosystemApps.length}
                 </span>
               </div>
-              <p className="text-xs text-fg-muted mb-3.5 leading-relaxed">
+              <p className="text-base text-fg-muted mb-3.5 leading-relaxed">
                 {t('detail.apps_hint')}
               </p>
               <div className="pt-0.5 pb-1">
@@ -654,8 +655,8 @@ export const ResourceDetails: React.FC = () => {
           )}
 
           {/* Quick Metrics Card */}
-          <div className="p-5 rounded-xl border border-border bg-canvas text-start flex flex-col gap-3 text-xs">
-            <span className="text-[11px] font-bold text-fg-subtle uppercase tracking-wider">
+          <div className="p-5 rounded-xl border border-border bg-canvas text-start flex flex-col gap-3 text-sm">
+            <span className="text-sm font-bold text-fg-subtle uppercase tracking-wider">
               {t('detail.stats_title')}
             </span>
             {!resource.id.startsWith('payload_') && (
@@ -685,8 +686,8 @@ export const ResourceDetails: React.FC = () => {
           </div>
 
           {/* Technical details (old prod's "quick summary" + "technical details") */}
-          <div className="p-5 rounded-xl border border-border bg-canvas text-start flex flex-col gap-3 text-xs">
-            <span className="text-[11px] font-bold text-fg-subtle uppercase tracking-wider">
+          <div className="p-5 rounded-xl border border-border bg-canvas text-start flex flex-col gap-3 text-sm">
+            <span className="text-sm font-bold text-fg-subtle uppercase tracking-wider">
               {t('detail.tech_title')}
             </span>
             {(() => {
@@ -721,7 +722,7 @@ export const ResourceDetails: React.FC = () => {
                   <div className="flex flex-col">{essentials.map(line)}</div>
                   {techOpen && groups.map((g) => (
                     <div key={g.group} className="flex flex-col">
-                      <div className="pt-1 pb-0.5 text-[10px] font-bold text-fg-subtle uppercase tracking-wider">{t(`detail.tech_group_${g.group}`)}</div>
+                      <div className="pt-1 pb-0.5 text-sm font-bold text-fg-subtle uppercase tracking-wider">{t(`detail.tech_group_${g.group}`)}</div>
                       {g.rows.map(line)}
                     </div>
                   ))}
@@ -742,7 +743,7 @@ export const ResourceDetails: React.FC = () => {
           </div>
 
           {/* Actions & Report */}
-          <div className="flex items-center justify-between text-xs text-fg-subtle px-1">
+          <div className="flex items-center justify-between text-sm text-fg-subtle px-1">
             {hasFeedback && (
               <button
                 type="button"
@@ -812,7 +813,7 @@ export const ResourceDetails: React.FC = () => {
             </div>
             <div>
               <h3 className="text-lg font-bold text-fg mb-1">{t('detail.report_done_title')}</h3>
-              <p className="text-xs text-fg-muted max-w-sm mx-auto leading-relaxed">
+              <p className="text-base text-fg-muted max-w-sm mx-auto leading-relaxed">
                 {t('detail.report_done_body')}
               </p>
             </div>
@@ -831,9 +832,9 @@ export const ResourceDetails: React.FC = () => {
         ) : (
           <form onSubmit={handleReportSubmit} className="space-y-4 text-start">
             {/* Target Resource Summary */}
-            <div className="p-3 rounded-xl bg-canvas-subtle border border-border flex items-center justify-between gap-3 text-xs">
+            <div className="p-3 rounded-xl bg-canvas-subtle border border-border flex items-center justify-between gap-3 text-sm">
               <div>
-                <span className="text-fg-subtle block text-[11px]">{t('detail.report_target')}</span>
+                <span className="text-fg-subtle block text-sm">{t('detail.report_target')}</span>
                 <span dir={loc.titleDir} className="font-bold text-fg">{loc.title}</span>
               </div>
               <div className="flex items-center gap-2 shrink-0">
@@ -858,7 +859,7 @@ export const ResourceDetails: React.FC = () => {
             />
 
             {reportReason === 'sacred_error' && (
-              <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs flex items-start gap-2">
+              <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-sm flex items-start gap-2">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                 <div className="leading-relaxed">
                   <strong>{t('detail.sacred_warning_title')}</strong> {t('detail.sacred_warning_body')}
@@ -884,7 +885,7 @@ export const ResourceDetails: React.FC = () => {
               placeholder="https://example.com/issue-screenshot.png"
             />
 
-            {reportError && <p role="alert" className="text-xs text-red-600">{reportError}</p>}
+            {reportError && <p role="alert" className="text-sm text-red-600">{reportError}</p>}
 
             <div className="flex justify-end gap-2 pt-3 border-t border-border">
               <Button variant="ghost" type="button" onClick={() => setReportModalOpen(false)}>
@@ -915,17 +916,17 @@ export const ResourceDetails: React.FC = () => {
                 {hasLicenseBadge(resource) && <LicenseBadge licenseId={resource.license_id} spdx={resource.license_spdx} />}
               </div>
             </div>
-            <p dir={loc.descriptionDir} className="text-xs text-fg-muted line-clamp-2 leading-relaxed">
+            <p dir={loc.descriptionDir} className="text-sm text-fg-muted line-clamp-2 leading-relaxed">
               {loc.summary}
             </p>
-            <div className="text-[11px] text-fg-subtle font-mono pt-1">
+            <div className="text-xs text-fg-subtle font-mono pt-1">
               {t('detail.publisher_label')} {publisherLabel || t('detail.publisher_unknown')}
             </div>
           </div>
 
           {/* Direct URL with Copy Button */}
           <div>
-            <label className="block text-xs font-semibold text-fg mb-1.5">
+            <label className="block text-sm font-semibold text-fg mb-1.5">
               {t('detail.direct_link')}
             </label>
             <div className="flex items-center gap-2">
@@ -963,7 +964,7 @@ export const ResourceDetails: React.FC = () => {
 
           {/* Social Sharing Buttons */}
           <div>
-            <label className="block text-xs font-semibold text-fg mb-2">
+            <label className="block text-sm font-semibold text-fg mb-2">
               {t('detail.quick_share')}
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -974,7 +975,7 @@ export const ResourceDetails: React.FC = () => {
                 )}&url=${encodeURIComponent(typeof window !== 'undefined' ? window.location.href : '')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5 px-2 py-2.5 rounded-lg border border-border bg-canvas hover:bg-canvas-subtle hover:border-qtd-400 text-xs font-medium text-fg transition-colors whitespace-nowrap"
+                className="flex items-center justify-center gap-1.5 px-2 py-2.5 rounded-lg border border-border bg-canvas hover:bg-canvas-subtle hover:border-qtd-400 text-sm font-medium text-fg transition-colors whitespace-nowrap"
               >
                 <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 24.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -989,7 +990,7 @@ export const ResourceDetails: React.FC = () => {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5 px-2 py-2.5 rounded-lg border border-border bg-canvas hover:bg-canvas-subtle hover:border-emerald-400 text-xs font-medium text-fg transition-colors whitespace-nowrap"
+                className="flex items-center justify-center gap-1.5 px-2 py-2.5 rounded-lg border border-border bg-canvas hover:bg-canvas-subtle hover:border-emerald-400 text-sm font-medium text-fg transition-colors whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span className="whitespace-nowrap">{t('detail.share_whatsapp')}</span>
@@ -1002,7 +1003,7 @@ export const ResourceDetails: React.FC = () => {
                 )}&text=${encodeURIComponent(loc.title)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5 px-2 py-2.5 rounded-lg border border-border bg-canvas hover:bg-canvas-subtle hover:border-sky-400 text-xs font-medium text-fg transition-colors whitespace-nowrap"
+                className="flex items-center justify-center gap-1.5 px-2 py-2.5 rounded-lg border border-border bg-canvas hover:bg-canvas-subtle hover:border-sky-400 text-sm font-medium text-fg transition-colors whitespace-nowrap"
               >
                 <Send className="w-4 h-4 text-sky-500 shrink-0" />
                 <span className="whitespace-nowrap">{t('detail.share_telegram')}</span>
@@ -1015,7 +1016,7 @@ export const ResourceDetails: React.FC = () => {
                 )}&body=${encodeURIComponent(
                   t('detail.share_mail_body', { title: loc.title, url: typeof window !== 'undefined' ? window.location.href : '' })
                 )}`}
-                className="flex items-center justify-center gap-1.5 px-2 py-2.5 rounded-lg border border-border bg-canvas hover:bg-canvas-subtle hover:border-qtd-400 text-xs font-medium text-fg transition-colors whitespace-nowrap"
+                className="flex items-center justify-center gap-1.5 px-2 py-2.5 rounded-lg border border-border bg-canvas hover:bg-canvas-subtle hover:border-qtd-400 text-sm font-medium text-fg transition-colors whitespace-nowrap"
               >
                 <Mail className="w-4 h-4 text-fg-muted shrink-0" />
                 <span className="whitespace-nowrap">{t('detail.share_email')}</span>
@@ -1026,7 +1027,7 @@ export const ResourceDetails: React.FC = () => {
           {/* Markdown for Developers */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-semibold text-fg">
+              <label className="text-sm font-semibold text-fg">
                 {t('detail.markdown_label')}
               </label>
               <button
@@ -1039,7 +1040,7 @@ export const ResourceDetails: React.FC = () => {
                   setCopiedMarkdown(true);
                   setTimeout(() => setCopiedMarkdown(false), 2000);
                 }}
-                className="text-xs text-qtd-600 hover:underline flex items-center gap-1 font-medium cursor-pointer"
+                className="text-sm text-qtd-600 hover:underline flex items-center gap-1 font-medium cursor-pointer"
               >
                 {copiedMarkdown ? (
                   <>
@@ -1054,7 +1055,7 @@ export const ResourceDetails: React.FC = () => {
                 )}
               </button>
             </div>
-            <div className="p-2.5 rounded-lg bg-canvas-card border border-border font-mono text-[11px] text-fg-muted overflow-x-auto select-all">
+            <div className="p-2.5 rounded-lg bg-canvas-card border border-border font-mono text-xs text-fg-muted overflow-x-auto select-all">
               {`[![دليل التقنيات القرآنية - ${resource.title_ar}](https://img.shields.io/badge/دليل_التقنيات_القرآنية-${encodeURIComponent(
                 resource.title_ar
               )}-0d9488)](${typeof window !== 'undefined' ? window.location.href : ''})`}

@@ -39,7 +39,7 @@ const AppIconItem: React.FC<AppIconItemProps> = ({ app, dimensionPx, linkToTechS
   const content = hasError ? (
     <div
       style={boxStyle}
-      className="rounded-lg bg-qtd-500/10 border border-qtd-500/30 text-qtd-700 dark:text-qtd-300 font-bold flex items-center justify-center text-xs shadow-2xs select-none"
+      className="rounded-lg bg-qtd-500/10 border border-qtd-500/30 text-qtd-700 dark:text-qtd-300 font-bold flex items-center justify-center text-sm shadow-2xs select-none"
     >
       {app.name_ar.trim().charAt(0)}
     </div>
@@ -69,7 +69,7 @@ const AppIconItem: React.FC<AppIconItemProps> = ({ app, dimensionPx, linkToTechS
       <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rotate-45 bg-zinc-900 dark:bg-zinc-100 border-t border-l border-zinc-700/60 dark:border-zinc-300" />
 
       {/* Tooltip Card */}
-      <div className="relative px-2.5 py-1 rounded-md bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-[11px] font-semibold whitespace-nowrap shadow-xl border border-zinc-700/60 dark:border-zinc-300 flex items-center gap-1.5 text-center">
+      <div className="relative px-2.5 py-1 rounded-md bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-sm font-semibold whitespace-nowrap shadow-xl border border-zinc-700/60 dark:border-zinc-300 flex items-center gap-1.5 text-center">
         <span>{app.name_ar}</span>
       </div>
     </div>
@@ -151,13 +151,13 @@ export const ResourceAppBadges: React.FC<ResourceAppBadgesProps> = ({
       )}
     >
       {showLabel && (
-        <span className="text-[11px] font-medium text-fg-subtle shrink-0 flex items-center gap-1 select-none">
+        <span className="text-sm font-medium text-fg-subtle shrink-0 flex items-center gap-1 select-none">
           <CheckCircle2 className="w-3.5 h-3.5 text-qtd-600 dark:text-qtd-400 shrink-0" />
           <span>{t('detail.adopted_in')}</span>
         </span>
       )}
 
-      <div className="flex items-center gap-1.5 shrink-0">
+      <div className="flex flex-wrap items-center gap-1.5 min-w-0">
         {displayedApps.map((app) => (
           <AppIconItem key={app.id} app={app} dimensionPx={dimensionPx} linkToTechStack={linkToTechStack} />
         ))}
@@ -165,7 +165,7 @@ export const ResourceAppBadges: React.FC<ResourceAppBadgesProps> = ({
         {remainingCount > 0 && (
           <div
             style={overflowStyle}
-            className="relative group/overflow rounded-lg bg-muted/90 dark:bg-muted ring-1 ring-black/10 dark:ring-white/20 flex items-center justify-center font-mono font-bold text-[11px] text-fg-muted shadow-xs hover:bg-subtle transition-colors cursor-help shrink-0 select-none"
+            className="relative group/overflow rounded-lg bg-muted/90 dark:bg-muted ring-1 ring-black/10 dark:ring-white/20 flex items-center justify-center font-mono font-bold text-xs text-fg-muted shadow-xs hover:bg-subtle transition-colors cursor-help shrink-0 select-none"
           >
             +{remainingCount}
 
@@ -175,7 +175,7 @@ export const ResourceAppBadges: React.FC<ResourceAppBadgesProps> = ({
               className="absolute top-full mt-2 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 invisible group-hover/overflow:opacity-100 group-hover/overflow:visible transition-all duration-75 delay-0"
             >
               <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rotate-45 bg-zinc-900 dark:bg-zinc-100 border-t border-l border-zinc-700/60 dark:border-zinc-300" />
-              <div className="relative px-2.5 py-1 rounded-md bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-[11px] font-semibold whitespace-nowrap shadow-xl border border-zinc-700/60 dark:border-zinc-300 text-center">
+              <div className="relative px-2.5 py-1 rounded-md bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-sm font-semibold whitespace-nowrap shadow-xl border border-zinc-700/60 dark:border-zinc-300 text-center">
                 <span>{t('detail.other_apps', { names: remainingNames })}</span>
               </div>
             </div>

@@ -77,7 +77,7 @@ export const SignInPage: React.FC = () => {
           <h1 className="text-2xl md:text-3xl font-extrabold text-fg tracking-tight">
             {isAr ? 'تسجيل الدخول' : 'Sign In'}
           </h1>
-          <p className="text-fg-muted text-sm mt-1">
+          <p className="text-fg-muted text-base mt-1">
             {isAr ? 'مرحباً بك مجدداً في دليل التقنيات القرآنية' : 'Welcome back to Quran Tech Directory'}
           </p>
         </div>
@@ -110,7 +110,7 @@ export const SignInPage: React.FC = () => {
                 <label className="block text-sm font-semibold text-fg">
                   {isAr ? 'كلمة المرور' : 'Password'}
                 </label>
-                <Link to="/auth/forgot" className="text-xs text-qtd-600 hover:underline">
+                <Link to="/auth/forgot" className="text-sm text-qtd-600 hover:underline">
                   {isAr ? 'نسيت كلمة المرور؟' : 'Forgot password?'}
                 </Link>
               </div>
@@ -147,12 +147,12 @@ export const SignInPage: React.FC = () => {
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-border" />
             </div>
-            <span className="relative bg-canvas-card px-3 text-xs text-fg-subtle">
+            <span className="relative bg-canvas-card px-3 text-sm text-fg-subtle">
               {isAr ? 'أو الدخول التجريبي كـ' : 'Or quick demo login as'}
             </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 text-xs">
+          <div className="grid grid-cols-2 gap-2 text-sm">
             <Button
               type="button"
               variant="outline"
@@ -188,7 +188,7 @@ export const SignInPage: React.FC = () => {
           </div>
           </>)}
 
-          <p className="text-center text-xs text-fg-muted mt-6">
+          <p className="text-center text-base text-fg-muted mt-6">
             {isAr ? 'ليس لديك حساب بعد؟' : "Don't have an account?"}{' '}
             <Link to={signInHref(redirect, 'sign-up')} className="text-qtd-600 font-semibold hover:underline">
               {isAr ? 'إنشاء حساب جديد' : 'Sign up'}

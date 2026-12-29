@@ -107,11 +107,11 @@ export const AppRequestsPage: React.FC = () => {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-xs text-fg-subtle">{req.id}</span>
                     <span className="text-fg-subtle">•</span>
-                    <span className="text-xs text-fg-muted font-medium">
+                    <span className="text-sm text-fg-muted font-medium">
                       {isAr ? `تاريخ التقديم: ${new Date(req.submitted_at || req.created_at).toLocaleDateString()}` : `Submitted: ${new Date(req.submitted_at || req.created_at).toLocaleDateString()}`}
                     </span>
                     <span className="text-fg-subtle">•</span>
-                    <span className="text-xs text-fg-muted">
+                    <span className="text-sm text-fg-muted">
                       {isAr ? `المدة المطلوبة: ${req.requested_days} يوماً` : `Duration: ${req.requested_days} days`}
                     </span>
                   </div>
@@ -120,13 +120,13 @@ export const AppRequestsPage: React.FC = () => {
                     {req.resource?.title_ar || 'مورد قرآني'}
                   </h3>
 
-                  <p className="text-sm text-fg-muted leading-relaxed">
+                  <p className="text-base text-fg-muted leading-relaxed">
                     <span className="font-semibold text-fg me-1">{isAr ? 'الغرض:' : 'Purpose:'}</span>
                     {req.purpose_ar}
                   </p>
 
                   {req.decision_note_ar && (
-                    <div className="p-3 rounded-lg bg-canvas-subtle border border-border text-xs text-fg-muted mt-3">
+                    <div className="p-3 rounded-lg bg-canvas-subtle border border-border text-sm text-fg-muted mt-3">
                       <span className="font-semibold text-fg me-1">
                         {isAr ? 'ملاحظة قرار الناشر:' : 'Publisher decision note:'}
                       </span>

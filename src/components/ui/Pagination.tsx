@@ -30,7 +30,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         {t('ui.prev')}
       </Button>
 
-      <span className="text-xs font-medium text-fg-muted">
+      <span className="text-sm font-medium text-fg-muted">
         {t('ui.page_of', { current: currentPage, total: totalPages })}
       </span>
 

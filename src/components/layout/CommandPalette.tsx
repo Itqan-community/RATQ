@@ -75,7 +75,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
         <div className="max-h-96 overflow-y-auto p-2">
           {filteredResources.length > 0 && (
             <div className="mb-3">
-              <span className="text-[11px] font-bold text-fg-subtle px-3 py-1 block uppercase">
+              <span className="text-sm font-bold text-fg-subtle px-3 py-1 block uppercase">
                 {t('palette.resources')}
               </span>
               {filteredResources.map((res) => {
@@ -87,13 +87,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                     navigate(`/resources/${res.slug}`);
                     onClose();
                   }}
-                  className="w-full flex items-center justify-between px-3 py-2 text-xs rounded-lg hover:bg-subtle transition-colors text-start cursor-pointer"
+                  className="w-full flex items-center justify-between px-3 py-2 text-sm rounded-lg hover:bg-subtle transition-colors text-start cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
                     <BookOpen className="w-4 h-4 text-qtd-600 shrink-0" />
                     <div>
                       <p dir={loc.titleDir} className="font-bold text-fg">{loc.title}</p>
-                      <p dir={loc.descriptionDir} className="text-2xs text-fg-subtle">{loc.summary.slice(0, 50)}...</p>
+                      <p dir={loc.descriptionDir} className="text-base text-fg-subtle">{loc.summary.slice(0, 50)}...</p>
                     </div>
                   </div>
                   <ArrowLeft className="w-3.5 h-3.5 text-fg-subtle rtl:rotate-0 rotate-180" />
@@ -104,7 +104,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
           )}
 
           <div>
-            <span className="text-[11px] font-bold text-fg-subtle px-3 py-1 block uppercase">
+            <span className="text-sm font-bold text-fg-subtle px-3 py-1 block uppercase">
               {t('palette.quick_links')}
             </span>
             {quickLinks.map((link) => {
@@ -116,7 +116,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                     navigate(link.path);
                     onClose();
                   }}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-fg rounded-lg hover:bg-subtle transition-colors text-start cursor-pointer"
+                  className="w-full flex items-center gap-2.5 px-3 py-2 text-sm font-semibold text-fg rounded-lg hover:bg-subtle transition-colors text-start cursor-pointer"
                 >
                   <Icon className="w-4 h-4 text-fg-subtle shrink-0" />
                   <span>{link.label}</span>
@@ -127,7 +127,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
         </div>
 
         {/* Footer info */}
-        <div className="px-4 py-2 border-t border-border-subtle bg-muted/40 flex items-center justify-between text-[11px] text-fg-subtle">
+        <div className="px-4 py-2 border-t border-border-subtle bg-muted/40 flex items-center justify-between text-sm text-fg-subtle">
           <span>{t('palette.nav_hint')}</span>
           <span>{t('palette.esc')}</span>
         </div>

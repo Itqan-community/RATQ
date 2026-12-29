@@ -817,7 +817,7 @@ export const TechStacksPage: React.FC = () => {
         featured_rank: 0,
         tech_stack: [selectedStack.name_en, layer.category],
         languages: ['ar'],
-        categories: ['cat_dev'],
+        taxonomy: { type: 'library', category: 'tools-settings', subcategory: 'developer-tools' },
         tags: [layer.category, 'معمارية إنتاجية'],
         contains_quranic_text: layer.category === 'text',
         latest_version: '1.2.0',
@@ -847,12 +847,12 @@ export const TechStacksPage: React.FC = () => {
     <div className="max-w-container mx-auto px-4 sm:px-6 py-6 w-full text-start">
       {/* Top Header: Breadcrumbs */}
       <div className="mb-6">
-        <div className="flex items-center gap-2 text-xs text-fg-subtle">
+        <div className="flex items-center gap-2 text-sm text-fg-subtle">
           <Link to="/" className="hover:text-qtd-700 transition-colors">
             الرئيسية
           </Link>
           <span>/</span>
-          <h1 className="text-qtd-700 font-bold text-xs inline">حزم التطبيقات</h1>
+          <h1 className="text-qtd-700 font-bold text-sm inline">حزم التطبيقات</h1>
         </div>
       </div>
 
@@ -866,7 +866,7 @@ export const TechStacksPage: React.FC = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="ابحث عن تطبيق، حزمة معتمدة، أو طبقة معمارية..."
-            className="w-full ps-9 pe-3 py-2 rounded-xl border border-border bg-subtle/50 text-xs sm:text-sm placeholder:text-fg-subtle focus:outline-none focus:border-qtd-500 focus:bg-canvas transition-all"
+            className="w-full ps-9 pe-3 py-2 rounded-xl border border-border bg-subtle/50 text-sm placeholder:text-fg-subtle focus:outline-none focus:border-qtd-500 focus:bg-canvas transition-all"
           />
         </div>
 
@@ -883,7 +883,7 @@ export const TechStacksPage: React.FC = () => {
                 key={key}
                 type="button"
                 onClick={() => setSelectedCategory(key)}
-                className={`h-9 px-3 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 ${
+                className={`h-9 px-3 rounded-xl border text-sm font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 ${
                   isSelected
                     ? 'border-qtd-600 bg-qtd-700 text-white shadow-xs font-bold dark:bg-qtd-600 dark:border-qtd-500'
                     : 'border-border/80 bg-canvas text-fg-muted hover:text-fg hover:border-border hover:bg-subtle'
@@ -891,7 +891,7 @@ export const TechStacksPage: React.FC = () => {
               >
                 <span>{label}</span>
                 <span
-                  className={`text-[10px] font-mono px-1.5 py-0.5 rounded-md ${
+                  className={`text-xs font-mono px-1.5 py-0.5 rounded-md ${
                     isSelected
                       ? 'bg-white/20 text-white font-bold'
                       : 'bg-subtle text-fg-subtle'
@@ -909,12 +909,12 @@ export const TechStacksPage: React.FC = () => {
       <div className="space-y-6">
           {/* App Selector Pills (Vertical: Larger Icon + Arabic Name Underneath) */}
           <div className="p-3.5 sm:p-4 rounded-2xl border border-border bg-canvas shadow-xs">
-            <div className="flex items-center justify-between text-xs font-bold text-fg mb-3 px-1">
+            <div className="flex items-center justify-between text-sm font-bold text-fg mb-3 px-1">
               <span className="flex items-center gap-1.5">
                 <Layers className="w-4 h-4 text-qtd-600" />
                 <span>اختر التطبيق لاستعراض جدول مواصفاته:</span>
               </span>
-              <span className="text-[11px] font-mono text-fg-subtle">
+              <span className="text-xs font-mono text-fg-subtle">
                 {filteredStacks.length} تطبيقات
               </span>
             </div>
@@ -955,7 +955,7 @@ export const TechStacksPage: React.FC = () => {
 
                     {/* Small Arabic Name Under Icon */}
                     <span
-                      className={`text-[11px] leading-snug line-clamp-2 mt-2 w-full break-words ${
+                      className={`text-sm leading-snug line-clamp-2 mt-2 w-full break-words ${
                         isSelected ? 'font-bold text-cyan-950 dark:text-cyan-200' : 'font-medium'
                       }`}
                       title={stack.name_ar}
@@ -990,14 +990,14 @@ export const TechStacksPage: React.FC = () => {
                   <span className="text-xs font-mono text-fg-subtle">
                     ({selectedStack.name_en})
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-md bg-cyan-50/80 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800 text-[10px] font-bold">
+                  <span className="px-2.5 py-0.5 rounded-md bg-cyan-50/80 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800 text-xs font-bold">
                     {APP_TYPE_LABELS[selectedStack.app_type] || selectedStack.app_type}
                   </span>
                 </div>
-                <p className="text-xs text-cyan-800 dark:text-cyan-300 font-semibold mb-1">
+                <p className="text-sm text-cyan-800 dark:text-cyan-300 font-semibold mb-1">
                   {selectedStack.tagline_ar}
                 </p>
-                <p className="text-xs text-fg-muted max-w-3xl leading-relaxed">
+                <p className="text-base text-fg-muted max-w-3xl leading-relaxed">
                   {selectedStack.description_ar}
                 </p>
               </div>
@@ -1008,7 +1008,7 @@ export const TechStacksPage: React.FC = () => {
                 href={selectedStack.live_url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-cyan-200 dark:border-cyan-800/80 bg-canvas/80 hover:bg-cyan-50 dark:hover:bg-cyan-950/50 text-xs font-semibold text-fg transition-colors shadow-2xs shrink-0 self-start md:self-center"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-cyan-200 dark:border-cyan-800/80 bg-canvas/80 hover:bg-cyan-50 dark:hover:bg-cyan-950/50 text-sm font-semibold text-fg transition-colors shadow-2xs shrink-0 self-start md:self-center"
               >
                 <span>زيارة التطبيق الحي</span>
                 <ExternalLink className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
@@ -1022,21 +1022,21 @@ export const TechStacksPage: React.FC = () => {
             <div className="p-4 border-b border-border bg-subtle/30 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <Table className="w-4 h-4 text-qtd-600" />
-                <h3 className="text-xs font-bold text-fg">
+                <h3 className="text-sm font-bold text-fg">
                   جدول المواصفات البرمجية والطبقات المعمارية ({selectedStack.layers.length} مكونات معتمدة)
                 </h3>
               </div>
 
-              <span className="text-[11px] font-mono text-fg-subtle">
+              <span className="text-xs font-mono text-fg-subtle">
                 مرتبة من الطبقة المرجعية إلى واجهة المستخدم
               </span>
             </div>
 
             {/* Flat Sleek Table */}
             <div className="overflow-x-auto">
-              <table className="w-full text-start text-xs border-collapse">
+              <table className="w-full text-start text-sm border-collapse">
                 <thead>
-                  <tr className="border-b border-border bg-subtle/50 text-2xs uppercase tracking-wider text-fg-subtle font-mono">
+                  <tr className="border-b border-border bg-subtle/50 text-xs uppercase tracking-wider text-fg-subtle font-mono">
                     <th className="py-3 px-4 text-start font-bold w-14">#</th>
                     <th className="py-3 px-4 text-start font-bold">الطبقة المعمارية (Layer)</th>
                     <th className="py-3 px-4 text-start font-bold min-w-[240px]">الحزمة / المورد المعتمد (Package)</th>
@@ -1056,7 +1056,7 @@ export const TechStacksPage: React.FC = () => {
                         className="hover:bg-subtle/40 transition-colors group"
                       >
                         {/* Layer Index */}
-                        <td className="py-3.5 px-4 font-mono font-bold text-fg-subtle text-2xs">
+                        <td className="py-3.5 px-4 font-mono font-bold text-fg-subtle text-xs">
                           <span className="inline-block px-1.5 py-0.5 rounded bg-muted/60 text-fg-muted">
                             L{idx + 1}
                           </span>
@@ -1068,7 +1068,7 @@ export const TechStacksPage: React.FC = () => {
                             <div className="w-7 h-7 rounded-lg border border-border-subtle bg-subtle text-fg-muted flex items-center justify-center shrink-0">
                               <Icon className="w-3.5 h-3.5" />
                             </div>
-                            <span className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border ${meta.badgeCls}`}>
+                            <span className={`px-2 py-0.5 rounded-md text-xs font-semibold border ${meta.badgeCls}`}>
                               {meta.label}
                             </span>
                           </div>
@@ -1086,7 +1086,7 @@ export const TechStacksPage: React.FC = () => {
                             </button>
                             {layer.resourceSlug && (
                               <div className="flex items-center gap-1.5 mt-0.5">
-                                <span className="font-mono text-2xs text-fg-subtle">
+                                <span className="font-mono text-xs text-fg-subtle">
                                   {layer.resourceSlug}
                                 </span>
                                 <button
@@ -1112,7 +1112,7 @@ export const TechStacksPage: React.FC = () => {
                         </td>
 
                         {/* License */}
-                        <td className="py-3.5 px-4 font-mono text-[11px]">
+                        <td className="py-3.5 px-4 font-mono text-xs">
                           <LicenseBadge licenseId="mit" spdx="MIT / Free" size="sm" />
                         </td>
 
@@ -1122,7 +1122,7 @@ export const TechStacksPage: React.FC = () => {
                             variant="outline"
                             size="sm"
                             onClick={() => handleOpenResource(layer)}
-                            className="text-[11px] h-7 px-2.5 gap-1 font-semibold text-fg-muted hover:text-fg"
+                            className="text-sm h-7 px-2.5 gap-1 font-semibold text-fg-muted hover:text-fg"
                           >
                             <span>فحص</span>
                             <ExternalLink className="w-3 h-3 opacity-60" />
@@ -1136,7 +1136,7 @@ export const TechStacksPage: React.FC = () => {
             </div>
 
             {/* Table Footer: Summary & Quick Spec Stats */}
-            <div className="p-3.5 border-t border-border bg-subtle/20 flex flex-wrap items-center justify-between gap-3 text-2xs text-fg-subtle">
+            <div className="p-3.5 border-t border-border bg-subtle/20 flex flex-wrap items-center justify-between gap-3 text-sm text-fg-subtle">
               <div className="flex items-center gap-4">
                 <span>
                   إجمالي الطبقات: <strong className="text-fg font-mono">{selectedStack.layers.length}</strong>
@@ -1164,7 +1164,7 @@ export const TechStacksPage: React.FC = () => {
                     navigator.clipboard.writeText(txt);
                     alert('تم نسخ مواصفات المنظومة بصيغة نصية بنجاح.');
                   }}
-                  className="h-7 text-[11px] gap-1"
+                  className="h-7 text-sm gap-1"
                 >
                   <Copy className="w-3 h-3" />
                   <span>نسخ الجدول كنص</span>
@@ -1202,7 +1202,7 @@ export const TechStacksPage: React.FC = () => {
                 <h3 className="text-sm sm:text-base font-bold text-fg leading-tight">
                   {selectedResourceModal.title_ar}
                 </h3>
-                <p className="text-2xs font-mono text-fg-subtle mt-0.5 truncate">
+                <p className="text-sm font-mono text-fg-subtle mt-0.5 truncate">
                   {selectedResourceModal.title_en}
                 </p>
               </div>
@@ -1218,24 +1218,24 @@ export const TechStacksPage: React.FC = () => {
             </div>
 
             {/* Body */}
-            <div className="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs flex-1">
+            <div className="p-4 sm:p-5 overflow-y-auto space-y-4 text-sm flex-1">
               <div>
-                <h4 className="text-xs font-bold text-fg mb-1">نبذة عن المورد:</h4>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <h4 className="text-sm font-bold text-fg mb-1">نبذة عن المورد:</h4>
+                <p className="text-base text-fg-muted leading-relaxed">
                   {selectedResourceModal.summary_ar}
                 </p>
               </div>
 
               {selectedResourceModal.description_ar && (
                 <div>
-                  <h4 className="text-xs font-bold text-fg mb-1">التفاصيل الفنية:</h4>
-                  <div className="p-3 rounded-xl bg-subtle/50 border border-border-subtle text-xs text-fg-muted leading-relaxed whitespace-pre-line max-h-40 overflow-y-auto">
+                  <h4 className="text-sm font-bold text-fg mb-1">التفاصيل الفنية:</h4>
+                  <div className="p-3 rounded-xl bg-subtle/50 border border-border-subtle text-base text-fg-muted leading-relaxed whitespace-pre-line max-h-40 overflow-y-auto">
                     {selectedResourceModal.description_ar}
                   </div>
                 </div>
               )}
 
-              <div className="pt-3 border-t border-border-subtle flex flex-wrap items-center gap-4 text-xs text-fg-subtle">
+              <div className="pt-3 border-t border-border-subtle flex flex-wrap items-center gap-4 text-sm text-fg-subtle">
                 <div className="flex items-center gap-1">
                   <RatingStars rating={selectedResourceModal.rating_avg} size={13} />
                   <span className="font-bold text-fg">({selectedResourceModal.rating_avg})</span>

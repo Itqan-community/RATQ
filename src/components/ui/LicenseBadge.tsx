@@ -82,7 +82,7 @@ export const LicenseBadge: React.FC<LicenseBadgeProps> = ({
       className={twMerge(
         clsx(
           'inline-flex items-center gap-1 font-mono font-normal rounded-full border select-none transition-colors',
-          size === 'sm' ? 'text-[11px] px-2 py-0.5' : 'text-xs px-2.5 py-0.5',
+          size === 'sm' ? 'text-xs px-2 py-0.5' : 'text-xs px-2.5 py-0.5',
           colorClass,
           className
         )
@@ -91,7 +91,7 @@ export const LicenseBadge: React.FC<LicenseBadgeProps> = ({
       {showIcon && <Scale className="w-3 h-3 opacity-75 shrink-0" />}
       <span>{label}</span>
       {allowsCommercial && (
-        <span className="text-[10px] text-qtd-700 bg-qtd-100 dark:bg-qtd-900 dark:text-qtd-300 px-1 rounded">
+        <span className="text-xs text-qtd-700 bg-qtd-100 dark:bg-qtd-900 dark:text-qtd-300 px-1 rounded">
           {t('ui.commercial_ok')}
         </span>
       )}

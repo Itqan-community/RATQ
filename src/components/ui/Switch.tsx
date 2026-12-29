@@ -19,11 +19,11 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
         {(label || description) && (
           <div className="flex flex-col text-start">
             {label && (
-              <span className={twMerge('text-xs font-semibold text-fg', labelClassName)}>
+              <span className={twMerge('text-sm font-semibold text-fg', labelClassName)}>
                 {label}
               </span>
             )}
-            {description && <span className="text-xs text-fg-subtle">{description}</span>}
+            {description && <span className="text-sm text-fg-subtle">{description}</span>}
           </div>
         )}
         <div className="relative inline-flex items-center shrink-0">

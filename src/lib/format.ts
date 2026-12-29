@@ -66,7 +66,20 @@ export const versionLabel = (v: string): string => (/^\d/.test(v) ? `v${v}` : v)
 
 // Sheet languages are English names ("Urdu", "Turkish (tr)"). The platform's language names (Intl) supply the Arabic;
 // ICU names a few differently from the sheet, so those map by hand. Anything unknown stays as written.
-const SHEET_LANGUAGE_CODES: Record<string, string> = { bengali: 'bn', sinhalese: 'si', tagalog: 'tl', tajiki: 'tg', dari: 'prs', fulani: 'ff', ganda: 'lg' };
+// Names with a qualifier are listed in full, so two variants never share one Arabic label.
+const SHEET_LANGUAGE_CODES: Record<string, string> = {
+  bengali: 'bn', sinhalese: 'si', tagalog: 'tl', tajiki: 'tg', dari: 'prs', fulani: 'ff', ganda: 'lg',
+  'spanish (latin american)': 'es-419', 'filipino (bisayan)': 'ceb', 'filipino (maguindanaon)': 'mdh',
+};
+
+// Cells the sheet uses for "no data", and text-direction notes: none of them is a language.
+const NOT_A_LANGUAGE = new Set(['not applicable', 'not available', 'not specified', 'not stated', 'to be completed', 'left-to-right', 'right-to-left']);
+
+// One spelling per language at read time: "Urdu (ur)" and "Urdu" are the same. Applies to stored and URL values.
+export function languageList(names: string[]): string[] | undefined {
+  const out = [...new Set(names.map((n) => n.replace(/\s*\([a-z]{2,3}\)$/, '').trim()).filter((n) => n && !NOT_A_LANGUAGE.has(n.toLowerCase())))];
+  return out.length ? out : undefined;
+}
 let codeByName: Map<string, string> | undefined;
 
 export function languageName(name: string, en: boolean): string {
@@ -83,7 +96,7 @@ export function languageName(name: string, en: boolean): string {
     }
     const explicit = /\(([a-z]{2,3})\)$/.exec(name)?.[1];
     const first = name.replace(/\s*\(.*$/, '').trim().toLowerCase();
-    const code = explicit ?? SHEET_LANGUAGE_CODES[first] ?? codeByName.get(first);
+    const code = explicit ?? SHEET_LANGUAGE_CODES[name.toLowerCase()] ?? SHEET_LANGUAGE_CODES[first] ?? codeByName.get(first);
     return (code && display.of(code)) || name;
   } catch {
     return name;

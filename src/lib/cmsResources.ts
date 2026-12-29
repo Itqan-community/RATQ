@@ -1,6 +1,7 @@
 // Itqan CMS assets -> design Resource. Port of live's repositories/cms.ts (same endpoints, same cms-<id> slugs).
 // The CMS answers browsers with CORS for quran.tech and beta.ratq.itqan.dev (verified), so it is fetched directly.
-import { categoriesFor, detectLang, licenseFor } from './resourceMapping';
+import { detectLang, licenseFor } from './resourceMapping';
+import { classifyFanar } from './taxonomy';
 import { detectLanguage } from './localizeResource';
 import type { Publisher, Resource } from '@/types';
 
@@ -109,7 +110,7 @@ export function toCmsResource(asset: CmsAsset, ar?: CmsAsset): Resource {
     tech_stack: [],
     languages: [lang],
     content_language: lang,
-    categories: categoriesFor(type),
+    taxonomy: classifyFanar(asset.id, asset.category, (asset.tags ?? []).map((t) => t.slug)),
     tags: [],
     contains_quranic_text: false,
     downloads_count: 0,

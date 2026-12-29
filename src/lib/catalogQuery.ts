@@ -1,7 +1,8 @@
 // Catalog URL state and filter semantics, ported from live (?search,type,license xN,publisher xN,sort) so
 // bookmarked links keep working. Pure functions only; the Catalog view owns the router wiring.
-import { languageName, normalizeArabic } from './format';
+import { languageList, languageName, normalizeArabic } from './format';
 import { pickText, publisherName } from './localizeResource';
+import { TYPES, UNCLASSIFIED, categoryById, categoryOfSubcategory, typeById } from './taxonomy';
 import type { Bilingual, Resource } from '@/types';
 
 export const SORT_OPTIONS = ['relevance', 'downloads', 'newest', 'oldest', 'name_asc', 'name_desc'] as const;
@@ -16,11 +17,40 @@ export interface CatalogQuery {
   riwayat: string[];
   languages: string[];
   hasApi: string[];
+  // Taxonomy: one tree node (category id or 'unclassified', optionally a subcategory id) and any number of type ids.
+  category: string;
+  subcategory: string;
+  kinds: string[];
   sort: SortOption;
 }
 
-export function parseCatalogQuery(p: URLSearchParams): CatalogQuery {
+// Old section ids (?category=cat_x) still open a list.
+const LEGACY_SECTIONS = new Map<string, [string, string][]>([
+  ['cat_quran_sources', [['category', 'mushaf']]],
+  ['cat_recitations', [['category', 'recitation']]],
+  ['cat_tafsir', [['subcategory', 'tafsir']]],
+  ['cat_translations', [['subcategory', 'translations']]],
+  ['cat_fonts', [['subcategory', 'fonts-typography']]],
+  ['cat_datasets', [['kind', 'dataset']]],
+  ['cat_dev', [['kind', 'library'], ['kind', 'api'], ['kind', 'tool']]],
+]);
+
+function canonicalParams(p: URLSearchParams): URLSearchParams {
+  const legacy = LEGACY_SECTIONS.get(p.get('category') ?? '');
+  if (!legacy) return p;
+  const out = new URLSearchParams(p);
+  out.delete('category');
+  legacy.forEach(([k, v]) => out.append(k, v));
+  return out;
+}
+
+export function parseCatalogQuery(raw: URLSearchParams): CatalogQuery {
+  const p = canonicalParams(raw);
   const sort = p.get('sort');
+  // Unknown values are dropped so a stale link never hides everything; a subcategory decides its category.
+  const subcategory = p.get('subcategory') ?? '';
+  const parent = categoryOfSubcategory(subcategory);
+  const category = p.get('category') ?? '';
   return {
     // ?q is the beta-era alias (home hero search used it); ?search wins when both exist.
     search: p.get('search') ?? p.get('q') ?? '',
@@ -29,23 +59,32 @@ export function parseCatalogQuery(p: URLSearchParams): CatalogQuery {
     publishers: p.getAll('publisher'),
     domains: p.getAll('domain'),
     riwayat: p.getAll('riwayah'),
-    languages: p.getAll('language'),
+    languages: languageList(p.getAll('language')) ?? [],
     hasApi: p.getAll('has_api'),
+    category: parent?.id ?? (categoryById(category) || category === UNCLASSIFIED ? category : ''),
+    subcategory: parent ? subcategory : '',
+    kinds: p.getAll('kind').filter((k) => typeById(k)),
     sort: SORT_OPTIONS.includes(sort as SortOption) ? (sort as SortOption) : 'relevance',
   };
 }
 
 // Returns a copy of `prev` with the patched keys rewritten in live's shape. Any change resets pagination.
 export function withQuery(prev: URLSearchParams, patch: Partial<CatalogQuery>): URLSearchParams {
-  const p = new URLSearchParams(prev);
+  const p = new URLSearchParams(canonicalParams(prev));
   p.delete('page');
+  for (const key of ['category', 'subcategory'] as const) {
+    const v = patch[key];
+    if (v === undefined) continue;
+    p.delete(key);
+    if (v) p.set(key, v);
+  }
   if (patch.search !== undefined) {
     p.delete('q');
     p.delete('search');
     if (patch.search) p.set('search', patch.search);
   }
   const repeated: [keyof CatalogQuery, string][] = [['types', 'type'], ['licenses', 'license'], ['publishers', 'publisher'],
-    ['domains', 'domain'], ['riwayat', 'riwayah'], ['languages', 'language'], ['hasApi', 'has_api'],
+    ['domains', 'domain'], ['riwayat', 'riwayah'], ['languages', 'language'], ['hasApi', 'has_api'], ['kinds', 'kind'],
   ];
   for (const [field, key] of repeated) {
     const v = patch[field] as string[] | undefined;
@@ -74,12 +113,19 @@ const sortTime = (d?: string) => {
   return Number.isNaN(t) ? 0 : t;
 };
 
+// Newest first: the day a resource was added, then how recently its source changed (a bulk import puts hundreds on one
+// day, where the time of day is only row order), then id so the order never depends on which source answered first.
+const byNewest = (a: Resource, b: Resource) =>
+  sortTime(b.created_at?.slice(0, 10)) - sortTime(a.created_at?.slice(0, 10)) ||
+  sortTime(b.source_last_updated) - sortTime(a.source_last_updated) ||
+  String(b.id).localeCompare(String(a.id), 'en', { numeric: true });
+
 export function sortResources(list: Resource[], sort: SortOption): Resource[] {
   const out = [...list];
   switch (sort) {
     case 'downloads': return out.sort((a, b) => b.downloads_count - a.downloads_count);
-    case 'newest': return out.sort((a, b) => sortTime(b.created_at) - sortTime(a.created_at));
-    case 'oldest': return out.sort((a, b) => sortTime(a.created_at) - sortTime(b.created_at));
+    case 'newest': return out.sort(byNewest);
+    case 'oldest': return out.sort((a, b) => byNewest(b, a));
     case 'name_asc': return out.sort((a, b) => a.title_ar.localeCompare(b.title_ar, 'ar'));
     case 'name_desc': return out.sort((a, b) => b.title_ar.localeCompare(a.title_ar, 'ar'));
     default: return out;
@@ -176,6 +222,19 @@ export const hasApiOptions = (list: Resource[]) =>
   facetOptions(list, hasApiKeys, (_, k) => k, false)
     .filter((o) => HAS_API_FILTER.includes(o.key))
     .sort((a, b) => HAS_API_FILTER.indexOf(a.key) - HAS_API_FILTER.indexOf(b.key));
+
+// Taxonomy. The tree selects one node; records without taxonomy live under UNCLASSIFIED.
+export function matchesNode(r: Resource, category: string, subcategory: string): boolean {
+  if (subcategory) return r.taxonomy?.subcategory === subcategory;
+  if (category === UNCLASSIFIED) return !r.taxonomy;
+  return !category || r.taxonomy?.category === category;
+}
+export const kindKeys = (r: Resource) => (r.taxonomy ? [r.taxonomy.type] : []);
+export function kindOptions(list: Resource[], en: boolean): FacetOption[] {
+  const order = TYPES.map((t) => t.id);
+  return facetOptions(list, kindKeys, (_, k) => (en ? typeById(k)!.en : typeById(k)!.ar), en)
+    .sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
+}
 
 // Riwayah: one cell can list several, each with a bracketed note, so a cell is split into one option per riwayah.
 // The split and the note stripping repeat the sheet importer's rule (payload-backend/src/lib/sheetImport/parse.ts,

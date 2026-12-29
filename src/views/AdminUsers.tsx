@@ -70,7 +70,7 @@ export const AdminUsersPage: React.FC = () => {
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-start text-sm">
-            <thead className="bg-canvas-subtle border-b border-border text-fg-subtle text-xs">
+            <thead className="bg-canvas-subtle border-b border-border text-fg-subtle text-sm">
               <tr>
                 <th className="py-3 px-4 font-bold text-start">{isAr ? 'المستخدم' : 'User'}</th>
                 <th className="py-3 px-4 font-bold text-start">{isAr ? 'المعرف' : 'Handle'}</th>
@@ -96,7 +96,7 @@ export const AdminUsersPage: React.FC = () => {
                   <td className="py-3 px-4 font-mono text-xs text-fg-muted">
                     @{u.handle}
                   </td>
-                  <td className="py-3 px-4 text-xs text-fg-muted">
+                  <td className="py-3 px-4 text-sm text-fg-muted">
                     {u.skills.slice(0, 2).join(', ')}
                   </td>
                   <td className="py-3 px-4">
@@ -117,7 +117,7 @@ export const AdminUsersPage: React.FC = () => {
                         onClick={() => {
                           setEditingUser(u);
                         }}
-                        className="text-xs gap-1"
+                        className="text-sm gap-1"
                       >
                         <Edit className="w-3.5 h-3.5" />
                         <span>{isAr ? 'الأدوار' : 'Roles'}</span>
@@ -126,7 +126,7 @@ export const AdminUsersPage: React.FC = () => {
                         size="sm"
                         variant="ghost"
                         onClick={() => handleToggleBlock(u.id)}
-                        className={`text-xs p-1.5 h-8 w-8 ${
+                        className={`text-sm p-1.5 h-8 w-8 ${
                           u.is_blocked ? 'text-emerald-600' : 'text-red-600'
                         }`}
                         title={u.is_blocked ? 'إلغاء الحظر' : 'حظر الحساب'}
@@ -149,14 +149,14 @@ export const AdminUsersPage: React.FC = () => {
         title={isAr ? `تعديل صلاحيات: ${editingUser?.display_name}` : 'Assign Role'}
       >
         <div className="space-y-4">
-          <p className="text-xs text-fg-muted">
+          <p className="text-base text-fg-muted">
             {isAr
               ? 'حدد الدور الوظيفي للمستخدم في المنصة، تتيح أدوار المحكم والمشرف صلاحيات خاصة.'
               : 'Choose user role. Reviewer and Moderator roles grant elevated privileges.'}
           </p>
 
           <div>
-            <label className="block text-xs font-semibold text-fg mb-1.5">
+            <label className="block text-sm font-semibold text-fg mb-1.5">
               {isAr ? 'الدور المعتمد' : 'Assigned Role'}
             </label>
             <Select

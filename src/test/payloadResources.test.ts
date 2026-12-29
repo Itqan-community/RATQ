@@ -101,16 +101,14 @@ describe('toDesignResource', () => {
     });
   });
 
-  it.each([
-    ['sdk', 'cat_dev'],
-    ['recitation', 'cat_recitations'],
-    ['tafsir', 'cat_tafsir'],
-    ['font', 'cat_fonts'],
-    ['dataset', 'cat_datasets'],
-    ['translation', 'cat_translations'],
-    ['mushaf', 'cat_quran_sources'],
-  ])('puts a %s resource in category %s so the catalog shows it', (type, cat) => {
-    expect(toDesignResource({ ...doc, type }).categories).toEqual([cat]);
+  it('toDesignResource_TaxonomyNames_BecomeTaxonomyIds', () => {
+    const r = toDesignResource({ ...doc, taxonomy_type: 'Library', taxonomy_category: 'Tools & Settings', taxonomy_subcategory: 'Developer Tools' });
+    expect(r.taxonomy).toEqual({ type: 'library', category: 'tools-settings', subcategory: 'developer-tools' });
+  });
+
+  it('toDesignResource_NoTaxonomyYet_IsUnclassifiedNotGuessedFromType', () => {
+    expect(toDesignResource({ ...doc, type: 'tafsir' }).taxonomy).toBeUndefined();
+    expect(toDesignResource({ ...doc, taxonomy_type: null, taxonomy_category: null, taxonomy_subcategory: null }).taxonomy).toBeUndefined();
   });
 
   it('attributes to the real Payload publisher instead of one generic community publisher', () => {

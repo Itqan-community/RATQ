@@ -45,7 +45,7 @@ export const Standards: React.FC = () => {
       <div className="mb-12 pb-6 border-b border-border">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
-            <span className="text-xs font-bold text-qtd-700 uppercase tracking-wider block mb-1">
+            <span className="text-sm font-bold text-qtd-700 uppercase tracking-wider block mb-1">
               {t('standards.s00')}
             </span>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-fg leading-tight">
@@ -65,7 +65,7 @@ export const Standards: React.FC = () => {
           </div>
         </div>
 
-        <p className="text-xs sm:text-sm text-fg-muted mt-4 leading-relaxed max-w-3xl">
+        <p className="text-base text-fg-muted mt-4 leading-relaxed max-w-3xl">
           {t('standards.s03')}
         </p>
       </div>
@@ -77,14 +77,14 @@ export const Standards: React.FC = () => {
           <div>
             <div className="flex items-center justify-between mb-3">
               <ItqanBadge level="basic" size="md" />
-              <span className="text-2xs font-bold text-fg-subtle">{t('standards.s04')}</span>
+              <span className="text-sm font-bold text-fg-subtle">{t('standards.s04')}</span>
             </div>
             <h3 className="text-base font-bold text-fg mb-2">{t('standards.s05')}</h3>
-            <p className="text-xs text-fg-muted leading-relaxed mb-4">
+            <p className="text-base text-fg-muted leading-relaxed mb-4">
               {t('standards.s06')}
             </p>
           </div>
-          <div className="pt-4 border-t border-border-subtle text-2xs text-fg-subtle">
+          <div className="pt-4 border-t border-border-subtle text-sm text-fg-subtle">
             {t('standards.s07')}
           </div>
         </div>
@@ -94,14 +94,14 @@ export const Standards: React.FC = () => {
           <div>
             <div className="flex items-center justify-between mb-3">
               <ItqanBadge level="verified" size="md" />
-              <span className="text-2xs font-bold text-qtd-700 dark:text-qtd-400">{t('standards.s08')}</span>
+              <span className="text-sm font-bold text-qtd-700 dark:text-qtd-400">{t('standards.s08')}</span>
             </div>
             <h3 className="text-base font-bold text-fg mb-2">{t('standards.s09')}</h3>
-            <p className="text-xs text-fg-muted leading-relaxed mb-4">
+            <p className="text-base text-fg-muted leading-relaxed mb-4">
               {t('standards.s10')}
             </p>
           </div>
-          <div className="pt-4 border-t border-border-subtle text-2xs text-fg-subtle">
+          <div className="pt-4 border-t border-border-subtle text-sm text-fg-subtle">
             {t('standards.s11')}
           </div>
         </div>
@@ -111,14 +111,14 @@ export const Standards: React.FC = () => {
           <div>
             <div className="flex items-center justify-between mb-3">
               <ItqanBadge level="certified" size="md" />
-              <span className="text-2xs font-bold text-cyan-700 dark:text-cyan-400">{t('standards.s12')}</span>
+              <span className="text-sm font-bold text-cyan-700 dark:text-cyan-400">{t('standards.s12')}</span>
             </div>
             <h3 className="text-base font-bold text-fg mb-2">{t('standards.s13')}</h3>
-            <p className="text-xs text-fg-muted leading-relaxed mb-4">
+            <p className="text-base text-fg-muted leading-relaxed mb-4">
               {t('standards.s14')}
             </p>
           </div>
-          <div className="pt-4 border-t border-border-subtle text-2xs text-fg-subtle">
+          <div className="pt-4 border-t border-border-subtle text-sm text-fg-subtle">
             {t('standards.s15')}
           </div>
         </div>
@@ -128,14 +128,14 @@ export const Standards: React.FC = () => {
           <div>
             <div className="flex items-center justify-between mb-3">
               <ItqanBadge level="gold" size="md" />
-              <span className="text-2xs font-bold text-gold-700 dark:text-gold-400">{t('standards.s16')}</span>
+              <span className="text-sm font-bold text-gold-700 dark:text-gold-400">{t('standards.s16')}</span>
             </div>
             <h3 className="text-base font-bold text-fg mb-2">{t('standards.s17')}</h3>
-            <p className="text-xs text-fg-muted leading-relaxed mb-4">
+            <p className="text-base text-fg-muted leading-relaxed mb-4">
               {t('standards.s18')}
             </p>
           </div>
-          <div className="pt-4 border-t border-border-subtle text-2xs text-fg-subtle">
+          <div className="pt-4 border-t border-border-subtle text-sm text-fg-subtle">
             {t('standards.s19')}
           </div>
         </div>
@@ -147,12 +147,12 @@ export const Standards: React.FC = () => {
           <AlertTriangle className="w-5 h-5 text-amber-600" />
           <span>{t('standards.s20')}</span>
         </h2>
-        <p className="text-xs text-fg-muted leading-relaxed max-w-3xl mb-4">
+        <p className="text-base text-fg-muted leading-relaxed max-w-3xl mb-4">
           {t('standards.s21')}
         </p>
         <Link
           to="/standards/revocations"
-          className="text-xs font-bold text-qtd-700 hover:underline inline-flex items-center gap-1"
+          className="text-sm font-bold text-qtd-700 hover:underline inline-flex items-center gap-1"
         >
           <span>{t('standards.s22')}</span>
           <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-0 rotate-180" />
@@ -183,7 +183,7 @@ export const Standards: React.FC = () => {
                   <FileText className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-2xs font-bold text-qtd-700 dark:text-qtd-400 uppercase tracking-wider block font-mono">
+                  <span className="text-xs font-bold text-qtd-700 dark:text-qtd-400 uppercase tracking-wider block font-mono">
                     {t('standards.s24')}
                   </span>
                   <h2 className="text-base sm:text-lg font-bold text-fg leading-tight">
@@ -218,25 +218,25 @@ export const Standards: React.FC = () => {
             <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
               {/* Weight Distribution Breakdown */}
               <div className="p-4 rounded-xl bg-subtle/70 border border-border">
-                <div className="flex items-center justify-between text-xs font-bold text-fg mb-2.5">
+                <div className="flex items-center justify-between text-sm font-bold text-fg mb-2.5">
                   <span>{t('standards.s28')}</span>
                   <span className="text-qtd-700 dark:text-qtd-400 font-mono">{t('standards.s29')}</span>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-sm">
                   <div className="p-2 rounded-lg bg-canvas border border-qtd-200 dark:border-qtd-900">
-                    <span className="text-2xs text-fg-subtle block">{t('standards.s30')}</span>
+                    <span className="text-sm text-fg-subtle block">{t('standards.s30')}</span>
                     <span className="font-bold text-qtd-700 dark:text-qtd-400 font-mono">35%</span>
                   </div>
                   <div className="p-2 rounded-lg bg-canvas border border-cyan-200 dark:border-cyan-900">
-                    <span className="text-2xs text-fg-subtle block">{t('standards.s31')}</span>
+                    <span className="text-sm text-fg-subtle block">{t('standards.s31')}</span>
                     <span className="font-bold text-cyan-700 dark:text-cyan-400 font-mono">25%</span>
                   </div>
                   <div className="p-2 rounded-lg bg-canvas border border-amber-200 dark:border-amber-900">
-                    <span className="text-2xs text-fg-subtle block">{t('standards.s32')}</span>
+                    <span className="text-sm text-fg-subtle block">{t('standards.s32')}</span>
                     <span className="font-bold text-amber-700 dark:text-amber-400 font-mono">30%</span>
                   </div>
                   <div className="p-2 rounded-lg bg-canvas border border-purple-200 dark:border-purple-900">
-                    <span className="text-2xs text-fg-subtle block">{t('standards.s33')}</span>
+                    <span className="text-sm text-fg-subtle block">{t('standards.s33')}</span>
                     <span className="font-bold text-purple-700 dark:text-purple-400 font-mono">10%</span>
                   </div>
                 </div>
@@ -251,7 +251,7 @@ export const Standards: React.FC = () => {
                     35%
                   </span>
                 </div>
-                <ul className="space-y-3 text-xs leading-relaxed text-fg-muted">
+                <ul className="space-y-3 text-sm leading-relaxed text-fg-muted">
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-qtd-600 shrink-0 mt-0.5" />
                     <div>
@@ -288,7 +288,7 @@ export const Standards: React.FC = () => {
                     25%
                   </span>
                 </div>
-                <ul className="space-y-3 text-xs leading-relaxed text-fg-muted">
+                <ul className="space-y-3 text-sm leading-relaxed text-fg-muted">
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-cyan-600 shrink-0 mt-0.5" />
                     <div>
@@ -316,7 +316,7 @@ export const Standards: React.FC = () => {
                   <ShieldCheck className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                   <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="text-sm font-bold text-fg">{t('standards.s43')}</h3>
-                    <span className="text-[10px] font-bold text-amber-800 bg-amber-100 dark:text-amber-200 dark:bg-amber-900/60 px-2 py-0.5 rounded">
+                    <span className="text-xs font-bold text-amber-800 bg-amber-100 dark:text-amber-200 dark:bg-amber-900/60 px-2 py-0.5 rounded">
                       {t('standards.s44')}
                     </span>
                   </div>
@@ -324,7 +324,7 @@ export const Standards: React.FC = () => {
                     30%
                   </span>
                 </div>
-                <ul className="space-y-3 text-xs leading-relaxed text-fg-muted">
+                <ul className="space-y-3 text-sm leading-relaxed text-fg-muted">
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                     <div>
@@ -361,7 +361,7 @@ export const Standards: React.FC = () => {
                     10%
                   </span>
                 </div>
-                <ul className="space-y-3 text-xs leading-relaxed text-fg-muted">
+                <ul className="space-y-3 text-sm leading-relaxed text-fg-muted">
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-purple-600 shrink-0 mt-0.5" />
                     <div>
@@ -380,7 +380,7 @@ export const Standards: React.FC = () => {
               {/* Standards Levels Correlation Note */}
               <div className="p-4 rounded-xl bg-qtd-50/50 dark:bg-qtd-950/30 border border-qtd-200 dark:border-qtd-900 flex items-start gap-3">
                 <Info className="w-4 h-4 text-qtd-600 dark:text-qtd-400 shrink-0 mt-0.5" />
-                <p className="text-2xs sm:text-xs text-fg-muted leading-relaxed">
+                <p className="text-base text-fg-muted leading-relaxed">
                   {t('standards.s52')}
                 </p>
               </div>

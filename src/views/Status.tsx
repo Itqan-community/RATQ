@@ -70,7 +70,7 @@ export const StatusPage: React.FC = () => {
         <h1 className="text-2xl md:text-3xl font-bold text-fg mb-2">
           {isAr ? 'جميع الأنظمة تعمل بكفاءة تامة' : 'All Systems Fully Operational'}
         </h1>
-        <p className="text-fg-muted text-sm max-w-lg mx-auto">
+        <p className="text-fg-muted text-base max-w-lg mx-auto">
           {isAr
             ? 'تخضع جميع الخدمات وبوابات البيانات لمراقبة حية على مدار الساعة لضمان استقرار التطبيقات والمشاريع المعتمدة.'
             : 'All microservices, database clusters, and API gateways are monitored 24/7.'}
@@ -88,15 +88,15 @@ export const StatusPage: React.FC = () => {
           const Icon = srv.icon;
           return (
             <Card key={idx} className="p-5 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-canvas-subtle border border-border flex items-center justify-center text-qtd-600">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 shrink-0 rounded-lg bg-canvas-subtle border border-border flex items-center justify-center text-qtd-600">
                   <Icon className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h3 className="font-bold text-fg text-base">
                     {isAr ? srv.name_ar : srv.name_en}
                   </h3>
-                  <div className="flex items-center gap-3 text-xs text-fg-subtle mt-0.5">
+                  <div className="flex flex-wrap items-center gap-x-3 text-sm text-fg-subtle mt-0.5">
                     <span>{isAr ? `زمن الاستجابة: ${srv.latency}` : `Latency: ${srv.latency}`}</span>
                     <span>•</span>
                     <span>{isAr ? `الجاهزية: ${srv.uptime}` : `Uptime: ${srv.uptime}`}</span>
@@ -126,7 +126,7 @@ export const StatusPage: React.FC = () => {
         <p className="font-medium text-fg">
           {isAr ? 'لا توجد أي انقطاعات أو حوادث مسجلة خلال هذه الفترة.' : 'No incidents reported in the past 90 days.'}
         </p>
-        <p className="text-xs text-fg-subtle mt-1">
+        <p className="text-base text-fg-subtle mt-1">
           {isAr ? 'متوسط نسبة الجاهزية الإجمالية: 99.98%' : 'Overall platform uptime average: 99.98%'}
         </p>
       </Card>

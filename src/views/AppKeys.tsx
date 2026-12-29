@@ -155,11 +155,11 @@ export const AppKeysPage: React.FC = () => {
               <h3 className="font-bold text-white text-base">
                 {isAr ? 'حماية معمارية المفاتيح (SHA-256)' : 'Zero Raw Key Storage Guarantee'}
               </h3>
-              <Badge variant="primary" className="bg-qtd-500/30 text-qtd-300 border-qtd-500/40 text-[10px]">
+              <Badge variant="primary" className="bg-qtd-500/30 text-qtd-300 border-qtd-500/40 text-sm">
                 {isAr ? 'مشفّر' : 'Encrypted'}
               </Badge>
             </div>
-            <p className="text-white/80 text-xs leading-relaxed">
+            <p className="text-white/80 text-base leading-relaxed">
               {isAr
                 ? 'لا يتم تخزين المفاتيح الخام في قواعد البيانات إطلاقاً. تقتصر قاعدة البيانات على حفظ أول 8 خانات وبصمة SHA-256. لن تتمكن من رؤية المفتاح مرة أخرى بعد إغلاق نافذة العرض.'
                 : 'Raw keys are never stored in plain text. Only an 8-character prefix and a SHA-256 hash exist in Postgres.'}
@@ -174,7 +174,7 @@ export const AppKeysPage: React.FC = () => {
           <h2 className="text-lg font-bold text-fg">
             {isAr ? 'المفاتيح الحالية' : 'Active Keys'}
           </h2>
-          <span className="text-xs text-fg-muted">
+          <span className="text-sm text-fg-muted">
             {isAr ? `إجمالي المفاتيح: ${keys.length}` : `Total keys: ${keys.length}`}
           </span>
         </div>
@@ -189,14 +189,14 @@ export const AppKeysPage: React.FC = () => {
         title={isAr ? 'إصدار مفتاح API جديد' : 'Generate API Key'}
       >
         <form onSubmit={handleCreateKey} className="space-y-4">
-          <p className="text-xs text-fg-muted">
+          <p className="text-base text-fg-muted">
             {isAr
               ? 'اختر المورد وحدد اسماً وصفياً للمفتاح ليساعدك على تتبعه في تطبيقاتك.'
               : 'Choose the authorized resource and provide an identifier for this key.'}
           </p>
 
           <div>
-            <label className="block text-xs font-semibold text-fg mb-1.5">
+            <label className="block text-sm font-semibold text-fg mb-1.5">
               {isAr ? 'اسم المفتاح (مثال: سيرفر الإنتاج، تطبيق الجوال)' : 'Key Label'}
             </label>
             <Input
@@ -208,7 +208,7 @@ export const AppKeysPage: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="key-target-resource" className="block text-xs font-semibold text-fg mb-1.5">
+            <label htmlFor="key-target-resource" className="block text-sm font-semibold text-fg mb-1.5">
               {isAr ? 'المورد المصرح به' : 'Target Resource'}
             </label>
             <Select
@@ -224,7 +224,7 @@ export const AppKeysPage: React.FC = () => {
 
           {live && (
             <div>
-              <label htmlFor="key-scope" className="block text-xs font-semibold text-fg mb-1.5">
+              <label htmlFor="key-scope" className="block text-sm font-semibold text-fg mb-1.5">
                 {isAr ? 'الصلاحيات' : 'Scope'}
               </label>
               <Select
@@ -240,7 +240,7 @@ export const AppKeysPage: React.FC = () => {
           )}
 
           {!live && (
-          <div className="p-3 rounded-lg bg-canvas-subtle border border-border text-2xs text-fg-muted flex items-start gap-2">
+          <div className="p-3 rounded-lg bg-canvas-subtle border border-border text-sm text-fg-muted flex items-start gap-2">
             <ShieldCheck className="w-4 h-4 text-qtd-600 shrink-0 mt-0.5" />
             <span>
               {isAr
@@ -249,7 +249,7 @@ export const AppKeysPage: React.FC = () => {
             </span>
           </div>
           )}
-          {keyError && <p role="alert" className="text-xs text-red-600">{keyError}</p>}
+          {keyError && <p role="alert" className="text-sm text-red-600">{keyError}</p>}
 
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="ghost" onClick={() => setIsCreateOpen(false)}>

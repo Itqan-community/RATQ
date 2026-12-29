@@ -276,7 +276,7 @@ export const QuranTechPeriodicCarousel: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Right Column (in RTL): Title, Description, and CTA Button */}
           <div className="lg:col-span-5 text-start flex flex-col justify-center">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-qtd-50 dark:bg-qtd-950 text-qtd-700 dark:text-qtd-300 text-[11px] font-semibold mb-3.5 border border-qtd-200 dark:border-qtd-800 w-fit">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-qtd-50 dark:bg-qtd-950 text-qtd-700 dark:text-qtd-300 text-xs font-semibold mb-3.5 border border-qtd-200 dark:border-qtd-800 w-fit">
               <Layers className="w-3.5 h-3.5 text-qtd-600 dark:text-qtd-400" />
               <span>عرض العمق البصري • Depth Carousel</span>
             </div>
@@ -285,7 +285,7 @@ export const QuranTechPeriodicCarousel: React.FC = () => {
               فهرس الأصول والموارد المعياري
             </h2>
 
-            <p className="text-xs sm:text-sm text-fg-muted leading-relaxed mb-6">
+            <p className="text-base text-fg-muted leading-relaxed mb-6">
               تصفح كافة الأصول القرآنية الـ 11 مع تأثير العمق ثلاثي الأبعاد والتمرير السلس. يمكنك السحب
               بالفأرة أو استخدام الأسهم للتنقل.
             </p>
@@ -295,7 +295,7 @@ export const QuranTechPeriodicCarousel: React.FC = () => {
                 <Button
                   variant="primary"
                   size="md"
-                  className="gap-2 shadow-sm font-semibold text-xs sm:text-sm px-5 py-2.5"
+                  className="gap-2 shadow-sm font-semibold text-sm px-5 py-2.5"
                 >
                   <span>عرض جميع الأصول</span>
                   <ArrowLeft className="w-4 h-4 rtl:rotate-0 rotate-180" />
@@ -347,7 +347,7 @@ export const QuranTechPeriodicCarousel: React.FC = () => {
                     {/* Top: Resource Count Badge */}
                     <div>
                       <div className="flex items-center justify-end mb-3.5">
-                        <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-subtle text-fg-muted font-medium border border-border/80">
+                        <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-subtle text-fg-muted font-medium border border-border/80">
                           {count} مورد
                         </span>
                       </div>
@@ -365,22 +365,22 @@ export const QuranTechPeriodicCarousel: React.FC = () => {
                       </div>
 
                       {/* Short Description */}
-                      <p className="text-xs text-fg-muted leading-relaxed line-clamp-3">
+                      <p className="text-sm text-fg-muted leading-relaxed line-clamp-3">
                         {element.short_desc}
                       </p>
                     </div>
 
                     {/* Bottom: Category Family Pill & Direct Link */}
-                    <div className="pt-3.5 border-t border-border/60 flex items-center justify-between text-xs">
+                    <div className="pt-3.5 border-t border-border/60 flex items-center justify-between text-sm">
                       <span
-                        className={`px-2 py-0.5 rounded-md text-[11px] font-medium ${familyColor.badgeBg} ${familyColor.badgeText}`}
+                        className={`px-2 py-0.5 rounded-md text-xs font-medium ${familyColor.badgeBg} ${familyColor.badgeText}`}
                       >
                         {element.family_ar}
                       </span>
 
                       <Link
                         to={`/resources?type=${element.code}`}
-                        className="text-xs font-semibold text-qtd-700 dark:text-qtd-400 hover:underline flex items-center gap-1 group"
+                        className="text-sm font-semibold text-qtd-700 dark:text-qtd-400 hover:underline flex items-center gap-1 group"
                         onClick={(e) => {
                           // Allow navigation when clicking on the active card
                           e.stopPropagation();

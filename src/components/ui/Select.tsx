@@ -24,7 +24,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className="w-full flex flex-col gap-1.5 text-start">
         {label && (
-          <label htmlFor={selectId} className="text-xs font-semibold text-fg">
+          <label htmlFor={selectId} className="text-sm font-semibold text-fg">
             {label}
             {props.required && <span className="text-red-500 ms-1">*</span>}
           </label>
@@ -54,8 +54,8 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             <ChevronDown className="w-4 h-4" />
           </div>
         </div>
-        {error && <p className="text-xs text-red-500 font-medium">{error}</p>}
-        {!error && hint && <p className="text-xs text-fg-subtle">{hint}</p>}
+        {error && <p className="text-sm text-red-500 font-medium">{error}</p>}
+        {!error && hint && <p className="text-base text-fg-subtle">{hint}</p>}
       </div>
     );
   }

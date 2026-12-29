@@ -29,19 +29,19 @@ export const StandardsRevocations: React.FC = () => {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 w-full text-start">
       <div className="mb-8">
-        <span className="text-xs font-bold text-amber-600 uppercase tracking-wider block mb-1">
+        <span className="text-sm font-bold text-amber-600 uppercase tracking-wider block mb-1">
           {t('revocations.r08')}
         </span>
         <h1 className="text-2xl font-bold text-fg flex items-center gap-2">
           <ShieldAlert className="w-6 h-6 text-amber-600" />
           <span>{t('revocations.r09')}</span>
         </h1>
-        <p className="text-xs text-fg-subtle mt-1.5 leading-relaxed">
+        <p className="text-base text-fg-subtle mt-1.5 leading-relaxed">
           {t('revocations.r10')}
         </p>
       </div>
 
-      <div className="w-full overflow-x-auto rounded-xl border border-border bg-canvas text-xs">
+      <div className="w-full overflow-x-auto rounded-xl border border-border bg-canvas text-sm">
         <table className="w-full">
           <thead className="bg-subtle border-b border-border text-fg-subtle">
             <tr>

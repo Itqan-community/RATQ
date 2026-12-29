@@ -43,8 +43,8 @@ export const ContributorsPage: React.FC = () => {
                 {c.name}
               </a>
             </div>
-            <p className="text-sm leading-7 text-fg-muted">{isAr ? c.contributionAr : c.contribution}</p>
-            <div className="mt-auto flex flex-wrap gap-4 text-xs font-bold">
+            <p className="leading-7 text-fg-muted">{isAr ? c.contributionAr : c.contribution}</p>
+            <div className="mt-auto flex flex-wrap gap-4 text-sm font-bold">
               <a href={c.issueUrl} target="_blank" rel="noopener noreferrer" className="text-qtd-700 hover:underline">
                 {t('contributors.viewIssue')}
               </a>

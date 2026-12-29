@@ -39,7 +39,7 @@ export const AppOverviewPage: React.FC = () => {
           <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-2">
             {isAr ? `أهلاً بك، ${profile.display_name}` : `Welcome, ${profile.display_name}`}
           </h1>
-          <p className="text-white/80 text-sm md:text-base leading-relaxed mb-6">
+          <p className="text-white/80 text-base md:text-base leading-relaxed mb-6">
             {isAr
               ? 'أدر مفاتيحك البرمجية، وتابع طلبات الوصول للمصادر المقيدة، واستفد من البنية التحتية لحزم علوم القرآن.'
               : 'Manage API credentials, track restricted access permits, and utilize QuranTech infrastructure.'}
@@ -68,7 +68,7 @@ export const AppOverviewPage: React.FC = () => {
           </div>
           <div>
             <div className="text-2xl font-bold font-mono text-fg">{activeKeysCount}</div>
-            <div className="text-xs text-fg-muted font-medium">{isAr ? 'مفاتيح API نشطة' : 'Active API Keys'}</div>
+            <div className="text-sm text-fg-muted font-medium">{isAr ? 'مفاتيح API نشطة' : 'Active API Keys'}</div>
           </div>
         </Card>
 
@@ -78,7 +78,7 @@ export const AppOverviewPage: React.FC = () => {
           </div>
           <div>
             <div className="text-2xl font-bold font-mono text-fg">{pendingRequestsCount}</div>
-            <div className="text-xs text-fg-muted font-medium">{isAr ? 'طلبات قيد المراجعة' : 'Pending Requests'}</div>
+            <div className="text-sm text-fg-muted font-medium">{isAr ? 'طلبات قيد المراجعة' : 'Pending Requests'}</div>
           </div>
         </Card>
 
@@ -88,7 +88,7 @@ export const AppOverviewPage: React.FC = () => {
           </div>
           <div>
             <div className="text-2xl font-bold font-mono text-fg">{approvedRequestsCount}</div>
-            <div className="text-xs text-fg-muted font-medium">{isAr ? 'تصاريح معتمدة' : 'Approved Permits'}</div>
+            <div className="text-sm text-fg-muted font-medium">{isAr ? 'تصاريح معتمدة' : 'Approved Permits'}</div>
           </div>
         </Card>
 
@@ -98,7 +98,7 @@ export const AppOverviewPage: React.FC = () => {
           </div>
           <div>
             <div className="text-2xl font-bold font-mono text-fg">1,420</div>
-            <div className="text-xs text-fg-muted font-medium">{isAr ? 'استدعاءات هذا الشهر' : 'Calls This Month'}</div>
+            <div className="text-sm text-fg-muted font-medium">{isAr ? 'استدعاءات هذا الشهر' : 'Calls This Month'}</div>
           </div>
         </Card>
       </div>
@@ -111,7 +111,7 @@ export const AppOverviewPage: React.FC = () => {
             <h2 className="text-lg font-bold text-fg">
               {isAr ? 'طلبات الوصول الأخيرة' : 'Recent Access Requests'}
             </h2>
-            <Link to="/app/requests" className="text-xs text-qtd-600 hover:underline font-semibold">
+            <Link to="/app/requests" className="text-sm text-qtd-600 hover:underline font-semibold">
               {isAr ? 'عرض الكل' : 'View All'}
             </Link>
           </div>
@@ -124,10 +124,10 @@ export const AppOverviewPage: React.FC = () => {
                     <h3 className="font-bold text-fg text-base mb-1">
                       {req.resource?.title_ar || 'مورد قرآني'}
                     </h3>
-                    <p className="text-xs text-fg-muted line-clamp-1 mb-2">
+                    <p className="text-sm text-fg-muted line-clamp-1 mb-2">
                       {req.purpose_ar}
                     </p>
-                    <div className="flex items-center gap-3 text-xs text-fg-subtle">
+                    <div className="flex items-center gap-3 text-sm text-fg-subtle">
                       <span className="font-mono">{req.id}</span>
                       <span>•</span>
                       <span>{req.requested_days} {isAr ? 'يوم' : 'days'}</span>
@@ -156,7 +156,7 @@ export const AppOverviewPage: React.FC = () => {
               <Layers className="w-4 h-4 text-qtd-600" />
               {isAr ? 'البدء السريع باستخدام الحزمة البرمجية' : 'Quick Integration Snippet'}
             </h3>
-            <p className="text-xs text-fg-muted mb-4">
+            <p className="text-base text-fg-muted mb-4">
               {isAr
                 ? 'استدعاء آمن للمصادر المصرح بها عبر ترويسة x-api-key مع حماية المعدل:'
                 : 'Authenticate and fetch Quranic assets securely using the standard header:'}
@@ -175,7 +175,7 @@ export const AppOverviewPage: React.FC = () => {
             <h2 className="text-lg font-bold text-fg">
               {isAr ? 'التنبيهات' : 'Notifications'}
             </h2>
-            <Link to="/app/notifications" className="text-xs text-qtd-600 hover:underline font-semibold">
+            <Link to="/app/notifications" className="text-sm text-qtd-600 hover:underline font-semibold">
               {isAr ? 'عرض الكل' : 'View All'}
             </Link>
           </div>
@@ -191,10 +191,10 @@ export const AppOverviewPage: React.FC = () => {
                     <h4 className="font-bold text-sm text-fg mb-1">
                       {isAr ? notif.title_ar : notif.title_ar}
                     </h4>
-                    <p className="text-xs text-fg-muted leading-relaxed mb-2">
+                    <p className="text-base text-fg-muted leading-relaxed mb-2">
                       {isAr ? notif.body_ar : notif.body_ar}
                     </p>
-                    <time className="text-[10px] font-mono text-fg-subtle">
+                    <time className="text-xs font-mono text-fg-subtle">
                       {new Date(notif.created_at).toLocaleDateString()}
                     </time>
                   </div>
@@ -207,7 +207,7 @@ export const AppOverviewPage: React.FC = () => {
             <h3 className="font-bold text-fg text-sm mb-3">
               {isAr ? 'روابط سريعة' : 'Quick Links'}
             </h3>
-            <ul className="space-y-2 text-xs [&>li:empty]:hidden">
+            <ul className="space-y-2 text-sm [&>li:empty]:hidden">
               <li>
                 <Link to="/standards" className="text-qtd-600 hover:underline flex items-center justify-between">
                   <span>{isAr ? 'معايير إتقان الـ 14' : 'Itqan 14 Standards'}</span>

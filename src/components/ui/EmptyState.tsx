@@ -24,7 +24,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
         {icon || <Inbox className="w-6 h-6" />}
       </div>
       <h3 className="text-sm font-bold text-fg mb-1">{title}</h3>
-      <p className="text-xs text-fg-muted max-w-sm mb-4 leading-relaxed">{description}</p>
+      <p className="text-base text-fg-muted max-w-sm mb-4 leading-relaxed">{description}</p>
       {actionLabel && onAction && (
         <Button variant="primary" size="sm" onClick={onAction}>
           {actionLabel}

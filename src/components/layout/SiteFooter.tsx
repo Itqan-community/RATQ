@@ -21,13 +21,13 @@ export const SiteFooter: React.FC = () => {
               <Link to="/" className="flex flex-col items-start group select-none" title={t('site:footer.home_title')}>
                 <BrandLogo />
                 {(!isLive() || IS_BETA) && (
-                  <span className="text-[9px] font-bold text-qtd-700 dark:text-qtd-300 bg-qtd-50 dark:bg-qtd-950/80 border border-qtd-200 dark:border-qtd-800/80 px-1.5 py-0.5 rounded leading-none mt-1">
+                  <span className="text-xs font-bold text-qtd-700 dark:text-qtd-300 bg-qtd-50 dark:bg-qtd-950/80 border border-qtd-200 dark:border-qtd-800/80 px-1.5 py-0.5 rounded leading-none mt-1">
                     {t('site:footer.beta')}
                   </span>
                 )}
               </Link>
             </div>
-            <p className="text-xs text-fg-muted max-w-sm leading-relaxed mb-4">
+            <p className="text-base text-fg-muted max-w-sm leading-relaxed mb-4">
               {t('site:footer.quote')}
               <br />
               {t('site:footer.tagline')}
@@ -40,8 +40,8 @@ export const SiteFooter: React.FC = () => {
 
           {/* Col 1: Platform */}
           <div>
-            <h4 className="text-xs font-bold text-fg uppercase tracking-wider mb-3">{t('site:footer.platform')}</h4>
-            <ul className="flex flex-col gap-2 text-xs text-fg-muted [&>li:empty]:hidden">
+            <h4 className="text-sm font-bold text-fg uppercase tracking-wider mb-3">{t('site:footer.platform')}</h4>
+            <ul className="flex flex-col gap-2 text-sm text-fg-muted [&>li:empty]:hidden">
               <li><Link to="/about" className="hover:text-fg transition-colors font-semibold text-fg">{t('site:footer.about')}</Link></li>
               <li><Link to="/contributors" className="hover:text-fg transition-colors">{t('site:footer.contributors')}</Link></li>
               <li><Link to="/docs" className="hover:text-fg transition-colors">{t('site:footer.docs')}</Link></li>
@@ -54,8 +54,8 @@ export const SiteFooter: React.FC = () => {
 
           {/* Col 2: Standards & Dev (every link in it is hidden on production) */}
           {!isHiddenRoute('/standards') && <div>
-            <h4 className="text-xs font-bold text-fg uppercase tracking-wider mb-3">{t('site:footer.standard')}</h4>
-            <ul className="flex flex-col gap-2 text-xs text-fg-muted [&>li:empty]:hidden">
+            <h4 className="text-sm font-bold text-fg uppercase tracking-wider mb-3">{t('site:footer.standard')}</h4>
+            <ul className="flex flex-col gap-2 text-sm text-fg-muted [&>li:empty]:hidden">
               <li><Link to="/standards" className="hover:text-fg transition-colors">{t('site:footer.standard_guide')}</Link></li>
               <li><Link to="/standards/checklist" className="hover:text-fg transition-colors">{t('site:footer.checklist')}<DemoBadge to="/standards/checklist" /></Link></li>
               <li><Link to="/standards/revocations" className="hover:text-fg transition-colors">{t('site:footer.revocations')}<DemoBadge to="/standards/revocations" /></Link></li>
@@ -66,8 +66,8 @@ export const SiteFooter: React.FC = () => {
 
           {/* Col 3: Legal & Status */}
           <div>
-            <h4 className="text-xs font-bold text-fg uppercase tracking-wider mb-3">{t('site:footer.legal')}</h4>
-            <ul className="flex flex-col gap-2 text-xs text-fg-muted [&>li:empty]:hidden">
+            <h4 className="text-sm font-bold text-fg uppercase tracking-wider mb-3">{t('site:footer.legal')}</h4>
+            <ul className="flex flex-col gap-2 text-sm text-fg-muted [&>li:empty]:hidden">
               <li><Link to="/legal/terms" className="hover:text-fg transition-colors">{t('site:footer.terms')}</Link></li>
               <li><Link to="/legal/privacy" className="hover:text-fg transition-colors">{t('site:footer.privacy')}</Link></li>
               <li><Link to="/legal/dmca" className="hover:text-fg transition-colors">{t('site:footer.dmca')}</Link></li>
@@ -84,9 +84,9 @@ export const SiteFooter: React.FC = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-fg-subtle">
+        <div className="pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-fg-subtle">
           <p>{t('common:footer.rights_reserved')}</p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <Link to="/ux-study" className="hover:text-fg transition-colors font-medium text-qtd-700 dark:text-qtd-400">{t('site:footer.ux_study')}</Link>
             {!isHiddenRoute('/ux-study') && <span>•</span>}
             <Link to="/faq" className="hover:text-fg transition-colors">{t('site:footer.faq')}</Link>

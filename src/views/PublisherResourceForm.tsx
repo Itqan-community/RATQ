@@ -107,7 +107,7 @@ export const PublisherResourceFormPage: React.FC = () => {
         <div>
           <Input label={isAr ? 'الاسم' : 'Name'} required value={form.title_ar} onChange={set('title_ar')} />
           {!id && slugFromName(form.title_ar) && (
-            <p className="text-xs text-fg-subtle mt-1" dir="ltr">/{slugFromName(form.title_ar)}</p>
+            <p className="text-base text-fg-subtle mt-1" dir="ltr">/{slugFromName(form.title_ar)}</p>
           )}
         </div>
         <Select
@@ -130,7 +130,7 @@ export const PublisherResourceFormPage: React.FC = () => {
         <Input label={isAr ? 'رابط التوثيق' : 'Documentation URL'} type="url" value={form.documentation_url} onChange={set('documentation_url')} dir="ltr" />
         <Input label={isAr ? 'الموقع الإلكتروني' : 'Website'} type="url" value={form.website_url} onChange={set('website_url')} dir="ltr" />
         <div>
-          <label htmlFor="cover" className="block text-xs font-semibold text-fg mb-1.5">
+          <label htmlFor="cover" className="block text-sm font-semibold text-fg mb-1.5">
             {id ? (isAr ? 'استبدال صورة الغلاف' : 'Replace cover image') : (isAr ? 'صورة الغلاف' : 'Cover image')}
           </label>
           <input
@@ -144,7 +144,7 @@ export const PublisherResourceFormPage: React.FC = () => {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={coverPreview ?? currentCover} alt="" className="mt-2 h-24 rounded-lg border border-border object-cover" />
           )}
-          <p className="text-xs text-fg-subtle mt-1">PNG, JPEG, GIF, WebP</p>
+          <p className="text-base text-fg-subtle mt-1">PNG, JPEG, GIF, WebP</p>
         </div>
       </Card>
 

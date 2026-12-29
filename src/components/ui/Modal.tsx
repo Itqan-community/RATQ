@@ -76,7 +76,7 @@ export const Modal: React.FC<ModalProps> = ({
               </h2>
             )}
             {description && (
-              <p className="text-xs text-fg-subtle mt-0.5">{description}</p>
+              <p className="text-base text-fg-subtle mt-0.5">{description}</p>
             )}
           </div>
           <button

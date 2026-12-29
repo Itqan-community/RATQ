@@ -19,7 +19,7 @@ export const ServerErrorPage: React.FC = () => {
         <div className="text-4xl font-extrabold text-fg tracking-tight">
           {isAr ? 'حدث خطأ غير متوقع (500)' : 'Internal Server Error (500)'}
         </div>
-        <p className="text-fg-muted text-sm leading-relaxed">
+        <p className="text-fg-muted text-base leading-relaxed">
           {isAr
             ? 'نعتذر، واجه الخادم مشكلة غير متوقعة أثناء معالجة طلبك. تم تسجيل الخطأ في نظام المتابعة.'
             : 'An unexpected server error occurred. Our engineering team has been notified.'}
@@ -41,13 +41,13 @@ export const ServerErrorPage: React.FC = () => {
         <div className="pt-4">
           <button
             onClick={() => setShowDetails(!showDetails)}
-            className="text-xs text-fg-subtle hover:text-fg inline-flex items-center gap-1"
+            className="text-sm text-fg-subtle hover:text-fg inline-flex items-center gap-1"
           >
             <span>{isAr ? 'التفاصيل التقنية' : 'Diagnostic Details'}</span>
             <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showDetails ? 'rotate-180' : ''}`} />
           </button>
           {showDetails && (
-            <pre className="mt-3 p-3 rounded-lg bg-canvas-subtle border border-border text-[11px] font-mono text-left text-fg-subtle overflow-x-auto" dir="ltr">
+            <pre className="mt-3 p-3 rounded-lg bg-canvas-subtle border border-border text-xs font-mono text-left text-fg-subtle overflow-x-auto" dir="ltr">
               {`Error: Platform Internal Error at Handler
 Trace-ID: req_err_${Date.now()}
 Environment: Netlify Edge / Node 20`}

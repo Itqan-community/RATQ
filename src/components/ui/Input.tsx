@@ -21,7 +21,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full flex flex-col gap-1.5 text-start">
         {label && (
-          <label htmlFor={inputId} className="text-xs font-semibold text-fg">
+          <label htmlFor={inputId} className="text-sm font-semibold text-fg">
             {label}
             {props.required && <span className="text-red-500 ms-1">*</span>}
           </label>
@@ -57,12 +57,12 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           )}
         </div>
         {error && (
-          <p id={errorId} className="text-xs text-red-500 font-medium">
+          <p id={errorId} className="text-sm text-red-500 font-medium">
             {error}
           </p>
         )}
         {!error && hint && (
-          <p id={hintId} className="text-xs text-fg-subtle">
+          <p id={hintId} className="text-base text-fg-subtle">
             {hint}
           </p>
         )}
