@@ -30,7 +30,7 @@ export const ApiKeyRevealDialog: React.FC<ApiKeyRevealDialogProps> = ({
     >
       <div className="flex flex-col gap-4 text-start">
         {/* Security Warning Callout */}
-        <div className="p-3.5 rounded-xl border border-amber-300 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-2.5">
+        <div className="p-3.5 rounded-xl border border-amber-300 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 text-sm flex items-start gap-2.5">
           <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
           <div className="leading-relaxed">
             <strong className="block font-bold mb-0.5">{t('reveal.warning_title')}</strong>
@@ -39,7 +39,7 @@ export const ApiKeyRevealDialog: React.FC<ApiKeyRevealDialogProps> = ({
         </div>
 
         <div>
-          <label htmlFor="api-key-reveal" className="text-xs font-semibold text-fg-subtle mb-1 block">
+          <label htmlFor="api-key-reveal" className="text-sm font-semibold text-fg-subtle mb-1 block">
             {t('reveal.key_for', { name: keyName || t('reveal.default_name') })}
           </label>
           <div className="flex items-center gap-2 p-2.5 rounded-lg border border-border bg-subtle">

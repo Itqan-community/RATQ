@@ -72,7 +72,7 @@ export const BadgeChecklist: React.FC<BadgeChecklistProps> = ({
           <ShieldCheck className="w-5 h-5 text-qtd-700" />
           <span>قائمة التحقق الموزونة لمعيار إتقان (إصدار 1.0)</span>
         </h3>
-        <p className="text-xs text-fg-subtle mt-1">
+        <p className="text-base text-fg-subtle mt-1">
           قم بفحص ومطابقة البنود قبل منح الشارة للمورد: <strong>{resource.title_ar}</strong>
         </p>
       </div>
@@ -84,7 +84,7 @@ export const BadgeChecklist: React.FC<BadgeChecklistProps> = ({
             className="p-3.5 rounded-lg border border-border-subtle bg-subtle flex items-start justify-between gap-3"
           >
             <div className="flex flex-col gap-1">
-              <span className="text-[11px] font-bold text-fg-subtle">{c.category}</span>
+              <span className="text-sm font-bold text-fg-subtle">{c.category}</span>
               <Checkbox
                 checked={Boolean(checkedItems[c.id])}
                 onChange={() => toggleItem(c.id)}
@@ -92,7 +92,7 @@ export const BadgeChecklist: React.FC<BadgeChecklistProps> = ({
               />
             </div>
             {c.required && (
-              <span className="text-[10px] font-bold text-amber-700 bg-amber-50 dark:bg-amber-950 px-2 py-0.5 rounded shrink-0">
+              <span className="text-xs font-bold text-amber-700 bg-amber-50 dark:bg-amber-950 px-2 py-0.5 rounded shrink-0">
                 إلزامي
               </span>
             )}
@@ -109,7 +109,7 @@ export const BadgeChecklist: React.FC<BadgeChecklistProps> = ({
       />
 
       {!allRequiredPassed && (
-        <div className="p-3 rounded-lg border border-amber-200 bg-amber-50 text-amber-900 text-xs flex items-center gap-2">
+        <div className="p-3 rounded-lg border border-amber-200 bg-amber-50 text-amber-900 text-sm flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600" />
           <span>لا يمكن منح شارة معتمد قبل استيفاء كافة البنود الإلزامية بنجاح.</span>
         </div>

@@ -3,19 +3,6 @@ import { DEMO_LICENSES } from './mockData';
 import { licenseRowIdFor } from './catalogQuery';
 import type { License, Resource } from '@/types';
 
-// Resource type -> design category id (same grouping the beta snapshot in betaResources.ts used).
-const TYPE_CATEGORY: Record<string, string> = {
-  library: 'cat_dev', sdk: 'cat_dev', api: 'cat_dev', program: 'cat_dev', search: 'cat_dev',
-  dataset: 'cat_datasets', json: 'cat_datasets', linguistic: 'cat_datasets',
-  tafsir: 'cat_tafsir',
-  audio: 'cat_recitations', recitation: 'cat_recitations',
-  mushaf: 'cat_quran_sources', tajweed: 'cat_quran_sources', pdf: 'cat_quran_sources', text: 'cat_quran_sources',
-  translation: 'cat_translations',
-  font: 'cat_fonts',
-};
-
-export const categoriesFor = (type: string): string[] => (TYPE_CATEGORY[type] ? [TYPE_CATEGORY[type]] : []);
-
 export const UNSPECIFIED_LICENSE = 'Unspecified';
 
 // A short token such as MIT or CC-BY-4.0; anything longer or with spaces is free text from the sources sheet.

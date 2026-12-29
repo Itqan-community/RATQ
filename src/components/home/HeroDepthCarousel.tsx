@@ -210,7 +210,7 @@ export const HeroDepthCarousel: React.FC = () => {
                   <span className="font-mono text-xs font-extrabold shrink-0 text-emerald-200">
                     #{item.number}
                   </span>
-                  <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 dark:bg-emerald-500/25 text-white dark:text-emerald-100 border border-white/30 dark:border-emerald-400/40 backdrop-blur-xs shadow-xs">
+                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/20 dark:bg-emerald-500/25 text-white dark:text-emerald-100 border border-white/30 dark:border-emerald-400/40 backdrop-blur-xs shadow-xs">
                     {t(`journey.${item.family}.step`)}
                   </span>
                 </div>
@@ -230,23 +230,23 @@ export const HeroDepthCarousel: React.FC = () => {
                   <h3 className="text-base sm:text-lg font-extrabold text-white leading-tight drop-shadow-xs">
                     {en ? item.title_en : t(`journey.${item.family}.title`)}
                   </h3>
-                  <span className="text-[11px] text-emerald-200 font-mono block mt-0.5">
+                  <span className="text-xs text-emerald-200 font-mono block mt-0.5">
                     {item.title_en}
                   </span>
-                  <p className="text-xs text-emerald-100/90 dark:text-emerald-200/80 leading-relaxed mt-1.5 line-clamp-2">
+                  <p className="text-sm text-emerald-100/90 dark:text-emerald-200/80 leading-relaxed mt-1.5 line-clamp-2">
                     {t(`journey.${item.family}.desc`)}
                   </p>
                 </div>
 
                 {/* Bottom: Journey Phase Pill & Direct Link */}
-                <div className="pt-3 border-t border-white/20 dark:border-emerald-500/30 flex items-center justify-between text-xs relative z-10">
-                  <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-white/20 dark:bg-emerald-500/25 text-white border border-white/30 dark:border-emerald-400/30 backdrop-blur-xs">
+                <div className="pt-3 border-t border-white/20 dark:border-emerald-500/30 flex items-center justify-between text-sm relative z-10">
+                  <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-white/20 dark:bg-emerald-500/25 text-white border border-white/30 dark:border-emerald-400/30 backdrop-blur-xs">
                     {t(`journey.${item.family}.family`)}
                   </span>
 
                   <Link
                     to="/resources/wizard"
-                    className="text-xs font-bold text-white hover:text-emerald-200 flex items-center gap-1 group cursor-pointer transition-colors"
+                    className="text-sm font-bold text-white hover:text-emerald-200 flex items-center gap-1 group cursor-pointer transition-colors"
                     onClick={(e) => {
                       e.stopPropagation();
                     }}
@@ -281,7 +281,7 @@ export const HeroDepthCarousel: React.FC = () => {
                     #{item.number}
                   </span>
                   <span
-                    className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border shadow-2xs ${color.stepTagBg} ${color.stepTagText} ${color.stepTagBorder}`}
+                    className={`text-xs font-bold px-2.5 py-0.5 rounded-full border shadow-2xs ${color.stepTagBg} ${color.stepTagText} ${color.stepTagBorder}`}
                   >
                     {t(`journey.${item.family}.step`)}
                   </span>
@@ -292,28 +292,28 @@ export const HeroDepthCarousel: React.FC = () => {
                   <h3 className="text-base sm:text-lg font-bold text-fg leading-tight">
                     {en ? item.title_en : t(`journey.${item.family}.title`)}
                   </h3>
-                  <span className="text-[11px] text-fg-subtle font-mono block mt-1">
+                  <span className="text-xs text-fg-subtle font-mono block mt-1">
                     {item.title_en}
                   </span>
                 </div>
 
                 {/* Short concise description (simple, clean) */}
-                <p className="text-xs text-fg-muted leading-relaxed line-clamp-3">
+                <p className="text-sm text-fg-muted leading-relaxed line-clamp-3">
                   {t(`journey.${item.family}.desc`)}
                 </p>
               </div>
 
               {/* Bottom: Journey Phase Pill & Direct Link */}
-              <div className="pt-3.5 border-t border-border/60 flex items-center justify-between text-xs">
+              <div className="pt-3.5 border-t border-border/60 flex items-center justify-between text-sm">
                 <span
-                  className={`px-2 py-0.5 rounded-md text-[11px] font-semibold ${color.badgeBg} ${color.badgeText}`}
+                  className={`px-2 py-0.5 rounded-md text-xs font-semibold ${color.badgeBg} ${color.badgeText}`}
                 >
                   {t(`journey.${item.family}.family`)}
                 </span>
 
                 <Link
                   to="/resources/wizard"
-                  className="text-xs font-semibold text-qtd-700 dark:text-qtd-400 hover:underline flex items-center gap-1 group cursor-pointer"
+                  className="text-sm font-semibold text-qtd-700 dark:text-qtd-400 hover:underline flex items-center gap-1 group cursor-pointer"
                   onClick={(e) => {
                     e.stopPropagation();
                   }}

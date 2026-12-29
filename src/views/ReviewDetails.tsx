@@ -49,7 +49,7 @@ export const ReviewDetailsPage: React.FC = () => {
       <div>
         <Link
           to="/review"
-          className="inline-flex items-center gap-1.5 text-xs text-fg-muted hover:text-fg font-medium mb-3"
+          className="inline-flex items-center gap-1.5 text-sm text-fg-muted hover:text-fg font-medium mb-3"
         >
           <DirectionalIcon ltrIcon={ArrowLeft} rtlIcon={ArrowRight} className="w-4 h-4" />
           <span>{isAr ? 'العودة لطابور المراجعة' : 'Back to Review Queue'}</span>
@@ -63,7 +63,7 @@ export const ReviewDetailsPage: React.FC = () => {
               </h1>
               <ItqanBadge level={resource.itqan_level} />
             </div>
-            <p className="text-xs text-fg-muted font-mono">
+            <p className="text-sm text-fg-muted font-mono">
               ID: {resource.id} • Slug: {resource.slug} • Version: {resource.latest_version}
             </p>
           </div>
@@ -91,7 +91,7 @@ export const ReviewDetailsPage: React.FC = () => {
         <h2 className="text-sm font-bold text-fg uppercase tracking-wider text-fg-subtle">
           {isAr ? 'بيانات الفحص التقني والأمني' : 'Technical & Security Inventory'}
         </h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
           <div>
             <span className="text-fg-subtle block mb-1">{isAr ? 'جهة النشر:' : 'Publisher:'}</span>
             <span className="font-bold text-fg">{resource.publisher?.name_ar || 'ناشر معتمد'}</span>

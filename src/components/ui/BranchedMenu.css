@@ -4,7 +4,7 @@
   --bm-ink: var(--fg-default, #0f172a);
   --bm-accent: var(--qtd-primary-600, #059669);
   --bm-line: var(--border-default, #cbd5e1);
-  --bm-font: 13px;
+  --bm-font: 14px;
   --bm-row: 34px;
   --bm-indent: 36px;
   --bm-line-w: 1.5;

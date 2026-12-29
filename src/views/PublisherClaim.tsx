@@ -55,11 +55,11 @@ export const PublisherClaimPage: React.FC = () => {
               <h2 className="text-lg font-bold text-fg">
                 {isAr ? publisher.name_ar : publisher.name_en}
               </h2>
-              <Badge variant="primary" className="bg-emerald-600 text-white text-xs">
+              <Badge variant="primary" className="bg-emerald-600 text-white text-sm">
                 {isAr ? 'جهة موثقة رسمياً' : 'Officially Verified'}
               </Badge>
             </div>
-            <p className="text-xs text-fg-muted mt-0.5">
+            <p className="text-base text-fg-muted mt-0.5">
               {isAr
                 ? 'تم التحقق من النطاق الرسمي والسجل المؤسسي في 15 يناير 2026.'
                 : 'Accreditation verified on Jan 15, 2026 via primary domain.'}
@@ -102,7 +102,7 @@ export const PublisherClaimPage: React.FC = () => {
             <h3 className="font-bold text-fg text-base mb-1">
               {isAr ? 'إثبات الملكية عبر سجل DNS' : 'Domain DNS Verification'}
             </h3>
-            <p className="text-xs text-fg-muted">
+            <p className="text-base text-fg-muted">
               {isAr
                 ? 'أضف سجل TXT التالي إلى مزود النطاق الخاص بمؤسستك للتحقق الفوري المؤتمت:'
                 : 'Add the following TXT record to your DNS configuration:'}
@@ -110,7 +110,7 @@ export const PublisherClaimPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-fg mb-1.5">
+            <label className="block text-sm font-semibold text-fg mb-1.5">
               {isAr ? 'اسم النطاق' : 'Domain Name'}
             </label>
             <Input
@@ -121,11 +121,11 @@ export const PublisherClaimPage: React.FC = () => {
           </div>
 
           <div className="p-4 rounded-xl bg-canvas-subtle border border-border space-y-2">
-            <span className="text-xs text-fg-subtle block">
+            <span className="text-sm text-fg-subtle block">
               {isAr ? 'قيمة سجل TXT المطلوب:' : 'TXT Record Value:'}
             </span>
             <div className="flex items-center justify-between bg-canvas p-2.5 rounded-lg border border-border font-mono text-xs text-fg" dir="ltr">
-              <span>{txtRecordValue}</span>
+              <span className="min-w-0 break-all">{txtRecordValue}</span>
               <CopyButton textToCopy={txtRecordValue} />
             </div>
           </div>
@@ -157,7 +157,7 @@ export const PublisherClaimPage: React.FC = () => {
             <h3 className="font-bold text-fg text-base mb-1">
               {isAr ? 'إرفاق ترخيص الجمعية أو المركز القرآني' : 'Institutional Credentials Upload'}
             </h3>
-            <p className="text-xs text-fg-muted">
+            <p className="text-base text-fg-muted">
               {isAr
                 ? 'للجمعيات الخيرية والمراكز القرآنية: يمكنك رفع نسخة رسمية من ترخيص العمل لإجازتها يدوياً من إدارة المنصة.'
                 : 'Upload official non-profit accreditation or governmental registry documents.'}
@@ -169,7 +169,7 @@ export const PublisherClaimPage: React.FC = () => {
             <div className="text-sm font-semibold text-fg">
               {isAr ? 'اسحب ملف الترخيص هنا أو اضغط للاختيار' : 'Drag file here or click to browse'}
             </div>
-            <div className="text-xs text-fg-subtle">
+            <div className="text-sm text-fg-subtle">
               PDF, PNG, JPG (حجم أقصى 10 ميجابايت)
             </div>
           </div>

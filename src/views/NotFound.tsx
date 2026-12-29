@@ -18,7 +18,7 @@ export const NotFoundPage: React.FC = () => {
         <h1 className="text-3xl font-extrabold text-fg tracking-tight">
           {isAr ? 'الصفحة غير موجودة' : 'Page Not Found'}
         </h1>
-        <p className="text-fg-muted text-sm leading-relaxed">
+        <p className="text-fg-muted text-base leading-relaxed">
           {isAr
             ? 'عذراً، الرابط الذي تحاول الوصول إليه غير موجود أو تم نقله إلى مسار آخر.'
             : 'The resource or page you requested could not be located.'}

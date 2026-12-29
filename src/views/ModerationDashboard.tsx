@@ -60,7 +60,7 @@ export const ModerationDashboardPage: React.FC = () => {
       {/* Header */}
       <div>
         <div className="flex items-center gap-2 mb-2">
-          <Badge variant="danger" className="text-xs">
+          <Badge variant="danger" className="text-sm">
             <ShieldAlert className="w-3.5 h-3.5 me-1" />
             {isAr ? 'مركز الإشراف وحماية المحتوى' : 'Moderation & Content Safety'}
           </Badge>
@@ -116,7 +116,7 @@ export const ModerationDashboardPage: React.FC = () => {
                   </Badge>
                   <span className="font-mono text-xs text-fg-subtle">{rep.id}</span>
                   <span className="text-fg-subtle">•</span>
-                  <span className="text-xs text-fg-muted">
+                  <span className="text-sm text-fg-muted">
                     {isAr ? `تاريخ البلاغ: ${new Date(rep.created_at).toLocaleDateString()}` : `Reported: ${new Date(rep.created_at).toLocaleDateString()}`}
                   </span>
                 </div>
@@ -125,12 +125,12 @@ export const ModerationDashboardPage: React.FC = () => {
                   {rep.target_title || 'مورد قرآني'}
                 </h3>
 
-                <p className="text-sm text-fg-muted leading-relaxed bg-canvas-subtle p-3 rounded-lg border border-border">
+                <p className="text-base text-fg-muted leading-relaxed bg-canvas-subtle p-3 rounded-lg border border-border">
                   {rep.details_ar}
                 </p>
 
                 {rep.evidence_urls && rep.evidence_urls.length > 0 && (
-                  <div className="text-xs text-fg-subtle">
+                  <div className="text-sm text-fg-subtle">
                     <span className="font-semibold text-fg me-1">{isAr ? 'روابط الإثبات:' : 'Evidence:'}</span>
                     <a
                       href={rep.evidence_urls[0]}
@@ -178,7 +178,7 @@ export const ModerationDashboardPage: React.FC = () => {
         ))}
       </div>
 
-      {actionError && <p role="alert" className="text-xs text-red-600">{actionError}</p>}
+      {actionError && <p role="alert" className="text-sm text-red-600">{actionError}</p>}
 
       {/* Recent Audit Trail Preview (demo data only: there is no audit log in Payload) */}
       {!live && (
@@ -189,7 +189,7 @@ export const ModerationDashboardPage: React.FC = () => {
         </h2>
         <div className="space-y-3">
           {DEMO_AUDIT_LOGS.map((item) => (
-            <div key={item.id} className="p-3 rounded-lg bg-canvas-subtle border border-border text-xs flex items-center justify-between gap-4">
+            <div key={item.id} className="p-3 rounded-lg bg-canvas-subtle border border-border text-sm flex items-center justify-between gap-4">
               <div>
                 <span className="font-bold text-fg">{item.actor_name}</span>
                 <span className="text-fg-subtle mx-2">•</span>

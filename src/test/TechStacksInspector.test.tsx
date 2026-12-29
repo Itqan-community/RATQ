@@ -124,9 +124,9 @@ describe('Canonical Catalog Component (Categorized Sections + Sticky Spy)', () =
     expect(screen.getByText(/مكتبة الموارد القرآنية الموثقة/i)).toBeInTheDocument();
     expect(screen.getByText('مكتبة الموارد')).toBeInTheDocument();
 
-    // Floating TOC and Categories
-    expect(screen.getByText(/فهرس الأقسام/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/نصوص ومصادر مصحفية/i).length).toBeGreaterThan(0);
+    // Sidebar (category tree over the filters) and one section per category
+    expect(screen.getByRole('navigation', { name: 'فهرس الأقسام' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'المصحف' })).toBeInTheDocument();
     expect(screen.getByText(/الفلاتر المتقدمة/i)).toBeInTheDocument();
   });
 });

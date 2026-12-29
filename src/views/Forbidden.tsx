@@ -22,7 +22,7 @@ export const ForbiddenPage: React.FC = () => {
         <div className="text-4xl font-extrabold text-fg tracking-tight">
           {isAr ? 'غير مصرح بالوصول (403)' : 'Access Forbidden (403)'}
         </div>
-        <p className="text-fg-muted text-sm leading-relaxed">
+        <p className="text-fg-muted text-base leading-relaxed">
           {isAr
             ? `حسابك الحالي (${currentRole}) لا يمتلك الصلاحيات الكافية للوصول إلى هذه اللوحة أو العملية.`
             : `Your current role (${currentRole}) does not have permission to view this resource.`}
@@ -30,7 +30,7 @@ export const ForbiddenPage: React.FC = () => {
 
         {/* Demo Helper Switcher: mock mode only (switchRole is a no-op in live mode) */}
         {!isLive() && (
-        <Card className="p-4 bg-canvas-subtle border-border text-xs">
+        <Card className="p-4 bg-canvas-subtle border-border text-sm">
           <span className="font-semibold text-fg block mb-2">
             {isAr ? 'في وضع العرض التجريبي: يمكنك تبديل دورك لتجربة اللوحة:' : 'Demo Mode: Switch role to proceed:'}
           </span>

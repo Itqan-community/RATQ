@@ -22,6 +22,7 @@ export interface CatalogUrlBinding {
   riwayat: FacetOption[];
   languages: FacetOption[];
   hasApi: FacetOption[];
+  kinds: FacetOption[]; // taxonomy types
 }
 
 const toggled = (list: string[], values: string[]) =>
@@ -68,12 +69,11 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
     resetFilters,
   } = useCatalogStore();
 
-  const activeTypes = url ? url.query.types : selectedTypes;
   const rowActive = (row: (typeof CC_LICENSE_ROWS)[number]) =>
     url ? row.values.some((v) => url.query.licenses.includes(v)) : selectedLicenses.includes(row.id);
   const resetAll = () => {
     resetFilters();
-    url?.onChange({ types: [], licenses: [], publishers: [], domains: [], riwayat: [], languages: [], hasApi: [] });
+    url?.onChange({ category: '', subcategory: '', kinds: [], types: [], licenses: [], publishers: [], domains: [], riwayat: [], languages: [], hasApi: [] });
   };
 
   const accessOptions = [
@@ -89,13 +89,31 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
     { id: 'basic', label: t('filters.badge_basic') },
   ];
 
+  const group = (field: 'kinds' | 'languages' | 'riwayat' | 'domains' | 'hasApi', title: string, options: FacetOption[]) =>
+    url && options.length > 0 ? (
+      <div data-facet={field} className="flex flex-col gap-2.5">
+        <h4 className="text-sm font-bold text-fg">{title}</h4>
+        <div className="flex flex-col gap-2 max-h-48 overflow-y-auto pe-1">
+          {options.map((o) => (
+            <Checkbox
+              key={o.key}
+              label={`${field === 'hasApi' ? t(`filters.api_${o.key}`) : o.label} (${o.count})`}
+              checked={url.query[field].includes(o.key)}
+              onChange={() => url.onChange({ [field]: toggled(url.query[field], [o.key]) })}
+              labelClassName="font-normal"
+            />
+          ))}
+        </div>
+      </div>
+    ) : null;
+
   return (
     <aside className={`w-full ${className} shrink-0 text-start flex flex-col gap-6 p-4 rounded-xl border border-border bg-canvas shadow-2xs`}>
       <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
-        <h3 className="text-xs font-bold text-fg uppercase tracking-wider">{t('filters.title')}</h3>
+        <h3 className="text-sm font-bold text-fg uppercase tracking-wider">{t('filters.title')}</h3>
         <button
           onClick={resetAll}
-          className="text-[10px] text-fg-subtle hover:text-qtd-700 flex items-center gap-1 transition-colors cursor-pointer"
+          className="text-sm text-fg-subtle hover:text-qtd-700 flex items-center gap-1 transition-colors cursor-pointer"
         >
           <RotateCcw className="w-2.5 h-2.5" />
           <span>{t('filters.reset')}</span>
@@ -106,7 +124,7 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
       {!hideBadges && (
         <div className="flex flex-col gap-2.5">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-bold text-fg">{t('filters.itqan_badge')}</h4>
+            <h4 className="text-sm font-bold text-fg">{t('filters.itqan_badge')}</h4>
             <FilterHelpTooltip topic="badge" />
           </div>
           <div className="flex flex-col gap-2">
@@ -127,7 +145,7 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
       {!hideAccess && (
         <div className="flex flex-col gap-2.5">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-bold text-fg">{t('filters.access_level')}</h4>
+            <h4 className="text-sm font-bold text-fg">{t('filters.access_level')}</h4>
             <FilterHelpTooltip topic="access" />
           </div>
           <div className="flex flex-col gap-2">
@@ -144,10 +162,16 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
         </div>
       )}
 
-      {/* Resource Types */}
+      {/* Catalog facets, built from the loaded resources; each shows only when it has options */}
+      {group('kinds', t('taxonomy.type'), url?.kinds ?? [])}
+      {group('languages', t('filters.language'), url?.languages ?? [])}
+      {group('riwayat', t('filters.riwayah'), url?.riwayat ?? [])}
+
+      {/* Resource types: design previews only, the catalog filters on the taxonomy type */}
+      {!url && (
       <div className="flex flex-col gap-2.5">
         <div className="flex items-center justify-between">
-          <h4 className="text-xs font-bold text-fg">{t('filters.resource_type')}</h4>
+          <h4 className="text-sm font-bold text-fg">{t('filters.resource_type')}</h4>
           <FilterHelpTooltip topic="type" />
         </div>
         <div className="flex flex-col gap-2 max-h-48 overflow-y-auto pe-1">
@@ -155,18 +179,19 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
             <Checkbox
               key={type.code}
               label={en ? type.name_en : type.name_ar}
-              checked={activeTypes.includes(type.code)}
-              onChange={() => (url ? url.onChange({ types: toggled(url.query.types, [type.code]) }) : toggleType(type.code))}
+              checked={selectedTypes.includes(type.code)}
+              onChange={() => toggleType(type.code)}
               labelClassName="font-normal"
             />
           ))}
         </div>
       </div>
+      )}
 
       {/* Licenses */}
       <div className="flex flex-col gap-2.5">
         <div className="flex items-center justify-between">
-          <h4 className="text-xs font-bold text-fg">{t('filters.licenses')}</h4>
+          <h4 className="text-sm font-bold text-fg">{t('filters.licenses')}</h4>
           <FilterHelpTooltip topic="license" />
         </div>
         <div className="flex flex-col gap-2 max-h-64 overflow-y-auto pe-1">
@@ -178,11 +203,11 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
               <Checkbox
                 key={lic.id}
                 label={
-                  <div className="flex items-center justify-between gap-1.5 w-full">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 w-full">
                     <span className="leading-snug">{arabicName}</span>
                     <span
                       dir="ltr"
-                      className={`text-[10px] font-mono font-normal px-1.5 py-0.5 rounded-full border shrink-0 ${colorClass}`}
+                      className={`text-xs font-mono font-normal px-1.5 py-0.5 rounded-full border shrink-0 ${colorClass}`}
                     >
                       {code}
                     </span>
@@ -200,8 +225,8 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
 
       {/* Publisher (URL-backed catalog only, like live's FilterPanel) */}
       {url && (
-        <div className="flex flex-col gap-2.5">
-          <h4 className="text-xs font-bold text-fg">{t('filters.publisher')}</h4>
+        <div data-facet="publisher" className="flex flex-col gap-2.5">
+          <h4 className="text-sm font-bold text-fg">{t('filters.publisher')}</h4>
           <div className="flex flex-col gap-2 max-h-48 overflow-y-auto pe-1">
             {[{ key: NO_PUBLISHER_VALUE, name: t('filters.no_publisher') }, ...url.publishers].map((pub) => (
               <Checkbox
@@ -216,36 +241,13 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
         </div>
       )}
 
-      {/* Sources-sheet facets (URL-backed catalog only; each shows only when the loaded data has options) */}
-      {url &&
-        ([
-          ['domains', 'filters.domain', url.domains],
-          ['riwayat', 'filters.riwayah', url.riwayat],
-          ['languages', 'filters.language', url.languages],
-          ['hasApi', 'filters.has_api', url.hasApi],
-        ] as const).map(([field, title, options]) =>
-          options.length > 0 ? (
-            <div key={field} className="flex flex-col gap-2.5">
-              <h4 className="text-xs font-bold text-fg">{t(title)}</h4>
-              <div className="flex flex-col gap-2 max-h-48 overflow-y-auto pe-1">
-                {options.map((o) => (
-                  <Checkbox
-                    key={o.key}
-                    label={`${field === 'hasApi' ? t(`filters.api_${o.key}`) : o.label} (${o.count})`}
-                    checked={url.query[field].includes(o.key)}
-                    onChange={() => url.onChange({ [field]: toggled(url.query[field], [o.key]) })}
-                    labelClassName="font-normal"
-                  />
-                ))}
-              </div>
-            </div>
-          ) : null,
-        )}
+      {group('domains', t('filters.domain'), url?.domains ?? [])}
+      {group('hasApi', t('filters.has_api'), url?.hasApi ?? [])}
 
       {/* Tech Stack */}
       <div className="flex flex-col gap-2.5">
         <div className="flex items-center justify-between">
-          <h4 className="text-xs font-bold text-fg">{t('filters.tech')}</h4>
+          <h4 className="text-sm font-bold text-fg">{t('filters.tech')}</h4>
           <FilterHelpTooltip topic="tech" />
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -255,7 +257,7 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
               <button
                 key={tech}
                 onClick={() => toggleTech(tech)}
-                className={`text-[11px] font-mono px-2 py-0.5 rounded-full border transition-colors cursor-pointer font-normal ${
+                className={`text-xs font-mono px-2 py-0.5 rounded-full border transition-colors cursor-pointer font-normal ${
                   isSelected
                     ? 'bg-qtd-700 text-white border-qtd-700'
                     : 'bg-subtle text-fg-muted border-border hover:border-border-strong'

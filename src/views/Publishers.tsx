@@ -17,7 +17,7 @@ export const Publishers: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-fg">{t('publishers.p00')}</h1>
-          <p className="text-xs sm:text-sm text-fg-subtle mt-1">
+          <p className="text-base text-fg-subtle mt-1">
             {t('publishers.p01')}
           </p>
         </div>
@@ -45,18 +45,18 @@ export const Publishers: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-fg">{en ? pub.name_en || pub.name_ar : pub.name_ar}</h3>
-                    <span className="text-[11px] text-emerald-600 font-semibold flex items-center gap-1 mt-0.5">
+                    <span className="text-sm text-emerald-600 font-semibold flex items-center gap-1 mt-0.5">
                       <CheckCircle2 className="w-3.5 h-3.5" /> {t('publishers.verified_publisher')}
                     </span>
                   </div>
                 </div>
 
-                <p className="text-xs text-fg-muted leading-relaxed line-clamp-3 mb-4">
+                <p className="text-sm text-fg-muted leading-relaxed line-clamp-3 mb-4">
                   {pub.description_ar}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-border-subtle flex items-center justify-between text-xs">
+              <div className="pt-4 border-t border-border-subtle flex items-center justify-between text-sm">
                 <span className="font-semibold text-fg-subtle">
                   {t('publishers.published_count', { count: pubResources.length })}
                 </span>

@@ -172,7 +172,7 @@ export const FaqPage: React.FC = () => {
                   />
                 </button>
                 {isExpanded && (
-                  <div className="px-5 pb-5 pt-1 text-fg-muted leading-relaxed text-sm md:text-base border-t border-border/50">
+                  <div className="px-5 pb-5 pt-1 text-fg-muted leading-relaxed text-base md:text-base border-t border-border/50">
                     {isAr ? faq.answer_ar : faq.answer_en}
                   </div>
                 )}
@@ -187,7 +187,7 @@ export const FaqPage: React.FC = () => {
         <h3 className="text-xl font-bold text-fg mb-2">
           {isAr ? 'لم تجد الإجابة التي تبحث عنها؟' : 'Still have questions?'}
         </h3>
-        <p className="text-fg-muted text-sm mb-6 max-w-md mx-auto">
+        <p className="text-fg-muted text-base mb-6 max-w-md mx-auto">
           {isAr
             ? 'فريق مجتمع دليل التقنيات القرآنية ومحكموه متاحون للإجابة عن استفساراتك الفنية والعلمية.'
             : 'Our community coordinators and technical reviewers are here to assist.'}

@@ -86,7 +86,7 @@ const ResourceCardTitle: React.FC<ResourceCardTitleProps> = ({
           </span>
         </h3>
         {showEnglishTitle && titleEn && (
-          <p className="text-2xs font-mono text-fg-subtle mt-0.5 truncate">{titleEn}</p>
+          <p className="text-sm font-mono text-fg-subtle mt-0.5 truncate">{titleEn}</p>
         )}
       </Link>
 
@@ -94,7 +94,7 @@ const ResourceCardTitle: React.FC<ResourceCardTitleProps> = ({
       {isTruncated && (
         <div
           role="tooltip"
-          className="pointer-events-none opacity-0 invisible group-hover/title:opacity-100 group-hover/title:visible transition-none absolute bottom-full start-0 mb-1.5 z-30 max-w-xs sm:max-w-sm px-2.5 py-1 rounded-lg bg-slate-900/95 dark:bg-slate-800 text-white text-xs font-medium shadow-lg border border-slate-700/60 leading-normal"
+          className="pointer-events-none opacity-0 invisible group-hover/title:opacity-100 group-hover/title:visible transition-none absolute bottom-full start-0 mb-1.5 z-30 max-w-xs sm:max-w-sm px-2.5 py-1 rounded-lg bg-slate-900/95 dark:bg-slate-800 text-white text-sm font-medium shadow-lg border border-slate-700/60 leading-normal"
         >
           {t('card.title_tooltip', { title: titleAr })}
           <div className="absolute top-full start-4 -mt-px border-4 border-t-slate-900/95 dark:border-t-slate-800 border-x-transparent border-b-transparent" />
@@ -107,7 +107,7 @@ const ResourceCardTitle: React.FC<ResourceCardTitleProps> = ({
 const ImagesOnlyTag: React.FC = () => {
   const { t } = useTranslation('site');
   return (
-    <span className="inline-flex items-center gap-1 text-[11px] font-semibold rounded-full px-2 py-0.5 bg-gold-100 text-gold-900 border border-gold-300">
+    <span className="inline-flex items-center gap-1 text-xs font-semibold rounded-full px-2 py-0.5 bg-gold-100 text-gold-900 border border-gold-300">
       <ImageIcon className="w-3 h-3 shrink-0" aria-hidden="true" />
       {t('card.images_only')}
     </span>
@@ -159,7 +159,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
           </div>
 
           {/* Single-line Core Purpose */}
-          <p dir={loc.descriptionDir} className="text-xs text-fg-muted line-clamp-1 leading-relaxed">
+          <p dir={loc.descriptionDir} className="text-sm text-fg-muted line-clamp-1 leading-relaxed">
             {loc.summary}
           </p>
 
@@ -174,7 +174,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
         {/* Minimal Footer: License and Details Link */}
         <div
           className={clsx(
-            'flex items-center justify-between text-2xs text-fg-subtle pt-2 border-t border-border-subtle/70 mt-1',
+            'flex items-center justify-between text-sm text-fg-subtle pt-2 border-t border-border-subtle/70 mt-1',
             isList && 'sm:pt-0 sm:border-t-0 sm:mt-0 sm:shrink-0 sm:gap-4'
           )}
         >
@@ -182,7 +182,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
 
           <Link
             to={`/resources/${resource.slug}`}
-            className="inline-flex items-center gap-1 font-semibold text-xs text-qtd-700 hover:text-qtd-800 transition-colors shrink-0"
+            className="inline-flex items-center gap-1 font-semibold text-sm text-qtd-700 hover:text-qtd-800 transition-colors shrink-0"
           >
             <span>{t('card.details')}</span>
             <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-0 rotate-180 transition-transform group-hover:-translate-x-0.5" />
@@ -211,7 +211,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
           </div>
 
           {resource.latest_version && (
-            <span className="text-[11px] font-mono text-fg-subtle bg-muted px-2 py-0.5 rounded">
+            <span className="text-xs font-mono text-fg-subtle bg-muted px-2 py-0.5 rounded">
               {versionLabel(resource.latest_version)}
             </span>
           )}
@@ -227,7 +227,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
           isCompact={false}
         />
 
-        <p dir={loc.descriptionDir} className="text-xs text-fg-muted mt-2 line-clamp-2 leading-relaxed">
+        <p dir={loc.descriptionDir} className="text-sm text-fg-muted mt-2 line-clamp-2 leading-relaxed">
           {loc.summary}
         </p>
 
@@ -237,7 +237,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
             {resource.tech_stack.slice(0, 4).map((tech) => (
               <span
                 key={tech}
-                className="text-[10px] font-mono text-fg-subtle bg-subtle px-1.5 py-0.5 rounded border border-border-subtle"
+                className="text-xs font-mono text-fg-subtle bg-subtle px-1.5 py-0.5 rounded border border-border-subtle"
               >
                 {tech}
               </span>
@@ -256,12 +256,12 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
       {/* Footer Info & Action */}
       <div
         className={clsx(
-          'mt-4 pt-3 border-t border-border-subtle flex items-center justify-between text-2xs text-fg-subtle',
+          'mt-4 pt-3 border-t border-border-subtle flex items-center justify-between text-sm text-fg-subtle',
           isList && 'sm:mt-0 sm:pt-0 sm:border-t-0 sm:flex-col sm:items-end sm:justify-center sm:gap-2 sm:shrink-0'
         )}
       >
-        {/* Payload has no ratings/downloads: live resources hide them instead of showing zeros. */}
-        {resource.id.startsWith('payload_') ? (
+        {/* Neither Payload nor the CMS has ratings/downloads: live resources hide them instead of showing zeros. */}
+        {resource.source || resource.id.startsWith('payload_') ? (
           <div />
         ) : (
           <div className="flex items-center gap-3">
@@ -279,7 +279,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
 
         <Link
           to={`/resources/${resource.slug}`}
-          className="inline-flex items-center gap-1 font-semibold text-xs text-qtd-700 hover:text-qtd-800 transition-colors"
+          className="inline-flex items-center gap-1 font-semibold text-sm text-qtd-700 hover:text-qtd-800 transition-colors"
         >
           <span>{t('card.details')}</span>
           <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-0 rotate-180 transition-transform group-hover:-translate-x-0.5" />

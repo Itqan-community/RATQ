@@ -42,14 +42,14 @@ export const Stepper: React.FC<StepperProps> = ({ steps, currentStepIndex }) => 
                 <div className="mt-2 flex flex-col items-center">
                   <span
                     className={clsx(
-                      'text-xs font-semibold whitespace-nowrap',
+                      'text-sm font-semibold whitespace-nowrap',
                       isCurrent ? 'text-fg' : 'text-fg-subtle'
                     )}
                   >
                     {step.label}
                   </span>
                   {step.timestamp && (
-                    <span className="text-[10px] text-fg-subtle mt-0.5 whitespace-nowrap">
+                    <span className="text-sm text-fg-subtle mt-0.5 whitespace-nowrap">
                       {step.timestamp}
                     </span>
                   )}

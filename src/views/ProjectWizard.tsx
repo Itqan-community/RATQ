@@ -97,7 +97,7 @@ export const ProjectWizardPage: React.FC = () => {
     // 1. Mushaf text & authentic source
     if (state.features.includes('mushaf_text') || state.projectType === 'mobile' || state.projectType === 'web') {
       const candidates = allResources.filter(
-        (r) => r.categories.includes('cat_quran_sources') || r.resource_type === 'mushaf'
+        (r) => ['page-layouts', 'page-images', 'scripts-qiraat'].includes(r.taxonomy?.subcategory ?? '') || r.resource_type === 'mushaf'
       ).sort(sortByQuality);
       if (candidates.length > 0) {
         slots.push({
@@ -111,7 +111,7 @@ export const ProjectWizardPage: React.FC = () => {
 
     // 2. Dev Framework / SDK package matching framework
     const devCandidates = allResources.filter(
-      (r) => r.categories.includes('cat_dev') || ['library', 'sdk', 'tool', 'api'].includes(r.resource_type)
+      (r) => r.taxonomy?.type === 'library' || ['library', 'sdk', 'tool', 'api'].includes(r.resource_type)
     );
 
     let matchedDev: Resource | undefined;
@@ -148,7 +148,7 @@ export const ProjectWizardPage: React.FC = () => {
     // 3. Fonts & Typography
     if (state.features.includes('fonts')) {
       const fontCandidates = allResources.filter(
-        (r) => r.categories.includes('cat_fonts') || r.resource_type === 'font'
+        (r) => r.taxonomy?.subcategory === 'fonts-typography' || r.resource_type === 'font'
       ).sort(sortByQuality);
       if (fontCandidates.length > 0) {
         slots.push({
@@ -163,7 +163,7 @@ export const ProjectWizardPage: React.FC = () => {
     // 4. Tafsir Sciences
     if (state.features.includes('tafsir')) {
       const tafsirCandidates = allResources.filter(
-        (r) => r.categories.includes('cat_tafsir') || r.resource_type === 'tafsir'
+        (r) => r.taxonomy?.subcategory === 'tafsir' || r.resource_type === 'tafsir'
       ).sort(sortByQuality);
       if (tafsirCandidates.length > 0) {
         slots.push({
@@ -178,7 +178,7 @@ export const ProjectWizardPage: React.FC = () => {
     // 5. Audio & Recitations
     if (state.features.includes('audio') || state.projectType === 'audio_player') {
       const audioCandidates = allResources.filter(
-        (r) => r.categories.includes('cat_recitations') || ['recitation', 'audio', 'tajweed'].includes(r.resource_type)
+        (r) => r.taxonomy?.category === 'recitation' || ['recitation', 'audio', 'tajweed'].includes(r.resource_type)
       ).sort(sortByQuality);
       if (audioCandidates.length > 0) {
         slots.push({
@@ -193,7 +193,7 @@ export const ProjectWizardPage: React.FC = () => {
     // 6. Translations
     if (state.features.includes('translations')) {
       const transCandidates = allResources.filter(
-        (r) => r.categories.includes('cat_translations') || r.resource_type === 'translation'
+        (r) => r.taxonomy?.subcategory === 'translations' || r.resource_type === 'translation'
       ).sort(sortByQuality);
       if (transCandidates.length > 0) {
         slots.push({
@@ -208,7 +208,7 @@ export const ProjectWizardPage: React.FC = () => {
     // 7. AI & Datasets
     if (state.projectType === 'nlp_ai' || state.features.includes('search_engine')) {
       const aiCandidates = allResources.filter(
-        (r) => r.categories.includes('cat_datasets') || r.resource_type === 'dataset'
+        (r) => r.taxonomy?.type === 'dataset' || r.resource_type === 'dataset'
       ).sort(sortByQuality);
       if (aiCandidates.length > 0) {
         slots.push({
@@ -325,7 +325,7 @@ export const ProjectWizardPage: React.FC = () => {
     <div className="max-w-container mx-auto px-4 sm:px-6 py-10 w-full text-start">
       {/* Header */}
       <div className="mb-8 pb-6 border-b border-border">
-        <div className="flex items-center gap-2 text-xs text-fg-subtle mb-3">
+        <div className="flex items-center gap-2 text-sm text-fg-subtle mb-3">
           <Link to="/" className="hover:text-qtd-700 transition-colors">
             الرئيسية
           </Link>
@@ -342,7 +342,7 @@ export const ProjectWizardPage: React.FC = () => {
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-fg tracking-tight">
               المُوجِّه التفاعلي لبناء برمجيات القرآن الكريم
             </h1>
-            <p className="text-xs sm:text-sm text-fg-muted mt-2 max-w-2xl leading-relaxed">
+            <p className="text-base text-fg-muted mt-2 max-w-2xl leading-relaxed">
               اختر نوع مشروعك وتقنيتك المفضلة، وسيقوم المعالج بفحص وتجميع الحزم المتوافقة فعلياً من قاعدة موارد دليل التقنيات القرآنية الـ {allResources.length} الموثقة.
             </p>
           </div>
@@ -417,7 +417,7 @@ export const ProjectWizardPage: React.FC = () => {
                     ? 'اكتمل التدقيق المعماري بنجاح!'
                     : 'جاري فحص ومراجعة مصفوفة الحزم القرآنية...'}
                 </h3>
-                <p className="text-xs sm:text-sm text-fg-muted leading-relaxed min-h-[40px] flex items-center justify-center">
+                <p className="text-base text-fg-muted leading-relaxed min-h-[40px] flex items-center justify-center">
                   {verificationProgress === 100
                     ? 'تم استيفاء معايير الجودة والتراخيص وتطابق بيئة المشروع، جاري عرض وصفتك...'
                     : verificationCheckpoints[currentCheckpointIndex].detail}
@@ -453,7 +453,7 @@ export const ProjectWizardPage: React.FC = () => {
                 return (
                   <div
                     key={cp.id}
-                    className={`p-3.5 rounded-xl border transition-all text-xs flex items-center gap-3 ${
+                    className={`p-3.5 rounded-xl border transition-all text-sm flex items-center gap-3 ${
                       isPassed
                         ? 'border-emerald-500/40 bg-emerald-50/50 dark:bg-emerald-950/20 text-fg'
                         : isActive
@@ -469,22 +469,22 @@ export const ProjectWizardPage: React.FC = () => {
                       ) : isActive ? (
                         <div className="w-5 h-5 rounded-full border-2 border-qtd-600 border-t-transparent animate-spin" />
                       ) : (
-                        <div className="w-5 h-5 rounded-full border border-border-strong flex items-center justify-center text-[10px] font-mono">
+                        <div className="w-5 h-5 rounded-full border border-border-strong flex items-center justify-center text-xs font-mono">
                           {idx + 1}
                         </div>
                       )}
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <div className="font-bold truncate text-[11px] sm:text-xs text-fg">
+                      <div className="font-bold truncate text-sm text-fg">
                         {cp.title}
                       </div>
-                      <div className="text-[10px] text-fg-muted font-mono mt-0.5">
+                      <div className="text-xs text-fg-muted font-mono mt-0.5">
                         {isPassed ? 'تم التدقيق والاعتماد' : isActive ? 'جاري الفحص الآن...' : 'في الانتظار'}
                       </div>
                     </div>
 
-                    <span className={`text-[10px] font-mono px-2 py-0.5 rounded shrink-0 border ${
+                    <span className={`text-xs font-mono px-2 py-0.5 rounded shrink-0 border ${
                       isPassed
                         ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-100/70 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300'
                         : isActive
@@ -504,9 +504,9 @@ export const ProjectWizardPage: React.FC = () => {
         {currentStep === 1 && (
           <div className="space-y-6 animate-in fade-in duration-200">
             <div>
-              <span className="text-xs font-bold text-qtd-700 uppercase tracking-wider block mb-1">الخطوة الأولى</span>
+              <span className="text-sm font-bold text-qtd-700 uppercase tracking-wider block mb-1">الخطوة الأولى</span>
               <h2 className="text-lg sm:text-xl font-bold text-fg">ما هو نوع المشروع الذي تريد بناءه؟</h2>
-              <p className="text-xs text-fg-muted mt-1">حدد الغرض الأساسي لنظامك لفرز الحزم الملائمة من قاعدة الموارد الـ {allResources.length}.</p>
+              <p className="text-base text-fg-muted mt-1">حدد الغرض الأساسي لنظامك لفرز الحزم الملائمة من قاعدة الموارد الـ {allResources.length}.</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -534,7 +534,7 @@ export const ProjectWizardPage: React.FC = () => {
                       </div>
                       <div>
                         <h3 className="text-sm font-bold text-fg mb-1">{item.title}</h3>
-                        <p className="text-xs text-fg-muted leading-relaxed">{item.desc}</p>
+                        <p className="text-base text-fg-muted leading-relaxed">{item.desc}</p>
                       </div>
                     </div>
                   </div>
@@ -555,9 +555,9 @@ export const ProjectWizardPage: React.FC = () => {
         {currentStep === 2 && (
           <div className="space-y-6 animate-in fade-in duration-200">
             <div>
-              <span className="text-xs font-bold text-qtd-700 uppercase tracking-wider block mb-1">الخطوة الثانية</span>
+              <span className="text-sm font-bold text-qtd-700 uppercase tracking-wider block mb-1">الخطوة الثانية</span>
               <h2 className="text-lg sm:text-xl font-bold text-fg">ما هي لغة البرمجة أو إطار العمل المفضل؟</h2>
-              <p className="text-xs text-fg-muted mt-1">سنحدد حزم SDK والمكتبات الفعلية المتوافقة مع بيئتك التقنية.</p>
+              <p className="text-base text-fg-muted mt-1">سنحدد حزم SDK والمكتبات الفعلية المتوافقة مع بيئتك التقنية.</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -578,9 +578,9 @@ export const ProjectWizardPage: React.FC = () => {
                     }`}
                   >
                     <div>
-                      <span className="text-2xs font-bold font-mono text-qtd-700 block mb-1">{item.tag}</span>
+                      <span className="text-xs font-bold font-mono text-qtd-700 block mb-1">{item.tag}</span>
                       <h3 className="text-base font-bold text-fg mb-2">{item.title}</h3>
-                      <p className="text-xs text-fg-muted leading-relaxed">{item.desc}</p>
+                      <p className="text-base text-fg-muted leading-relaxed">{item.desc}</p>
                     </div>
                   </div>
                 );
@@ -604,9 +604,9 @@ export const ProjectWizardPage: React.FC = () => {
         {currentStep === 3 && (
           <div className="space-y-6 animate-in fade-in duration-200">
             <div>
-              <span className="text-xs font-bold text-qtd-700 uppercase tracking-wider block mb-1">الخطوة الثالثة</span>
+              <span className="text-sm font-bold text-qtd-700 uppercase tracking-wider block mb-1">الخطوة الثالثة</span>
               <h2 className="text-lg sm:text-xl font-bold text-fg">ما هي المكونات التي يحتاجها تطبيقك؟</h2>
-              <p className="text-xs text-fg-muted mt-1">اختر المكونات المطلوبة ليتم استخراج أفضل الموارد المطابقة لها من قاعدة البيانات.</p>
+              <p className="text-base text-fg-muted mt-1">اختر المكونات المطلوبة ليتم استخراج أفضل الموارد المطابقة لها من قاعدة البيانات.</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -637,7 +637,7 @@ export const ProjectWizardPage: React.FC = () => {
                     />
                     <div>
                       <h4 className="text-sm font-bold text-fg mb-1">{feat.title}</h4>
-                      <p className="text-xs text-fg-muted leading-relaxed">{feat.desc}</p>
+                      <p className="text-base text-fg-muted leading-relaxed">{feat.desc}</p>
                     </div>
                   </div>
                 );
@@ -671,14 +671,14 @@ export const ProjectWizardPage: React.FC = () => {
                     <h2 className="text-base sm:text-lg font-bold text-fg">
                       تم تجهيز وصفتك البرمجية المتوافقة بنجاح!
                     </h2>
-                    <p className="text-xs text-fg-muted mt-0.5">
+                    <p className="text-base text-fg-muted mt-0.5">
                       تم فرز المكونات بناءً على معايير الجودة والتراخيص وتطابق بيئة {state.framework.toUpperCase()}.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
-                  <div className="px-3 py-1.5 rounded-xl bg-canvas border border-border text-2xs">
+                  <div className="px-3 py-1.5 rounded-xl bg-canvas border border-border text-sm">
                     <span className="text-fg-subtle block font-sans">المكونات المختارة لمشروعك:</span>
                     <span className="font-bold text-xs text-qtd-700 dark:text-qtd-400 font-mono">
                       {recommendedSlots.length} حزم أساسية موثقة
@@ -697,12 +697,12 @@ export const ProjectWizardPage: React.FC = () => {
                     المكونات المعتمدة الموصى بها لمشروعك
                   </h3>
                 </div>
-                <span className="text-2xs font-mono text-fg-subtle px-2.5 py-1 rounded-full bg-subtle border border-border-subtle">
+                <span className="text-xs font-mono text-fg-subtle px-2.5 py-1 rounded-full bg-subtle border border-border-subtle">
                   {recommendedSlots.length} مكونات أساسية متكاملة
                 </span>
               </div>
 
-              <p className="text-xs text-fg-muted">
+              <p className="text-base text-fg-muted">
                 تم اختيار هذه الحزم بعناية لتكون متوافقة هندسياً وخالية من التعارض، ومعتمدة وفق معيار إتقان. انقر على أي مكون لعرض تفاصيله وطريقة ربطه:
               </p>
 
@@ -724,7 +724,7 @@ export const ProjectWizardPage: React.FC = () => {
                         <div>
                           {/* Slot Role Pill */}
                           <div className="flex items-center justify-between gap-2 mb-2">
-                            <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded bg-muted text-qtd-800 dark:text-qtd-300 border border-border-subtle">
+                            <span className="text-xs font-bold font-mono px-2 py-0.5 rounded bg-muted text-qtd-800 dark:text-qtd-300 border border-border-subtle">
                               {slot.slotTitle}
                             </span>
                             <ItqanBadge level={res.itqan_level} size="sm" />
@@ -736,14 +736,14 @@ export const ProjectWizardPage: React.FC = () => {
                             <span className="line-clamp-1">{res.title_ar}</span>
                           </h4>
 
-                          <p className="text-xs text-fg-muted line-clamp-2 mt-1.5 leading-relaxed">
+                          <p className="text-sm text-fg-muted line-clamp-2 mt-1.5 leading-relaxed">
                             {res.summary_ar}
                           </p>
                         </div>
 
                         {/* Footer: License */}
                         <div className="mt-3 pt-2.5 border-t border-border-subtle">
-                          <div className="text-[11px] font-mono text-fg-subtle truncate">
+                          <div className="text-xs font-mono text-fg-subtle truncate">
                             {res.license?.name_ar || res.license_id}
                           </div>
                         </div>
@@ -753,7 +753,7 @@ export const ProjectWizardPage: React.FC = () => {
                 </div>
 
                 {/* Subtle bottom exploration note linking to catalog */}
-                <div className="p-3.5 sm:p-4 rounded-xl border border-border-subtle bg-subtle/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-fg-muted mt-6">
+                <div className="p-3.5 sm:p-4 rounded-xl border border-border-subtle bg-subtle/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-fg-muted mt-6">
                   <div className="flex items-center gap-2">
                     <span className="text-qtd-600 text-sm">💡</span>
                     <span>
@@ -819,7 +819,7 @@ export const ProjectWizardPage: React.FC = () => {
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 mb-1 flex-wrap">
-                    <span className="text-[10px] font-bold font-mono text-qtd-700 uppercase tracking-wider bg-qtd-50 dark:bg-qtd-950 px-2 py-0.5 rounded border border-qtd-200 dark:border-qtd-800">
+                    <span className="text-xs font-bold font-mono text-qtd-700 uppercase tracking-wider bg-qtd-50 dark:bg-qtd-950 px-2 py-0.5 rounded border border-qtd-200 dark:border-qtd-800">
                       تفاصيل المورد المعتمد
                     </span>
                     <ItqanBadge level={drawerResource.itqan_level} size="sm" />
@@ -846,7 +846,7 @@ export const ProjectWizardPage: React.FC = () => {
               {/* English Title & Metadata Badges */}
               <div className="space-y-2.5 pb-4 border-b border-border-subtle">
                 {drawerResource.title_en && (
-                  <p className="text-xs font-mono text-fg-subtle">
+                  <p className="text-sm font-mono text-fg-subtle">
                     {drawerResource.title_en}
                   </p>
                 )}
@@ -855,7 +855,7 @@ export const ProjectWizardPage: React.FC = () => {
                   <AccessBadge level={drawerResource.access_level} />
                   <LicenseBadge licenseId={drawerResource.license_id} spdx={drawerResource.license_spdx} />
                   {drawerResource.latest_version && (
-                    <span className="text-2xs font-mono text-fg-subtle bg-muted px-2 py-0.5 rounded border border-border-subtle">
+                    <span className="text-xs font-mono text-fg-subtle bg-muted px-2 py-0.5 rounded border border-border-subtle">
                       v{drawerResource.latest_version}
                     </span>
                   )}
@@ -863,13 +863,13 @@ export const ProjectWizardPage: React.FC = () => {
 
                 {/* Publisher Info */}
                 {drawerResource.publisher && (
-                  <div className="flex items-center gap-2 text-xs text-fg-muted pt-1">
+                  <div className="flex items-center gap-2 text-sm text-fg-muted pt-1">
                     <span className="text-fg-subtle">الناشر المعتمد:</span>
                     <span className="font-semibold text-fg">
                       {drawerResource.publisher.name_ar}
                     </span>
                     {drawerResource.publisher.verification_status === 'verified' && (
-                      <span className="inline-flex items-center gap-1 text-[10px] text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
+                      <span className="inline-flex items-center gap-1 text-xs text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
                         <ShieldCheck className="w-3 h-3" />
                         <span>ناشر موثق</span>
                       </span>
@@ -880,10 +880,10 @@ export const ProjectWizardPage: React.FC = () => {
 
               {/* Summary */}
               <div>
-                <h4 className="text-xs font-bold text-fg uppercase tracking-wider mb-1.5">
+                <h4 className="text-sm font-bold text-fg uppercase tracking-wider mb-1.5">
                   نبذة عن المورد وغرض الاستخدام:
                 </h4>
-                <p className="text-xs text-fg leading-relaxed">
+                <p className="text-base text-fg leading-relaxed">
                   {drawerResource.summary_ar}
                 </p>
               </div>
@@ -891,10 +891,10 @@ export const ProjectWizardPage: React.FC = () => {
               {/* Description */}
               {drawerResource.description_ar && (
                 <div>
-                  <h4 className="text-xs font-bold text-fg uppercase tracking-wider mb-1.5">
+                  <h4 className="text-sm font-bold text-fg uppercase tracking-wider mb-1.5">
                     الوصف التفصيلي:
                   </h4>
-                  <div className="p-3.5 rounded-xl bg-subtle/50 border border-border-subtle text-xs text-fg-muted leading-relaxed whitespace-pre-line max-h-52 overflow-y-auto font-sans">
+                  <div className="p-3.5 rounded-xl bg-subtle/50 border border-border-subtle text-base text-fg-muted leading-relaxed whitespace-pre-line max-h-52 overflow-y-auto font-sans">
                     {drawerResource.description_ar}
                   </div>
                 </div>
@@ -903,7 +903,7 @@ export const ProjectWizardPage: React.FC = () => {
               {/* Tech Stack & Stats */}
               <div className="pt-4 border-t border-border-subtle space-y-3">
                 <div>
-                  <span className="text-[11px] font-medium text-fg-subtle block mb-1.5">
+                  <span className="text-sm font-medium text-fg-subtle block mb-1.5">
                     التقنيات والصيغ البرمجية المدعومة:
                   </span>
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -911,18 +911,18 @@ export const ProjectWizardPage: React.FC = () => {
                       drawerResource.tech_stack.map((tech) => (
                         <span
                           key={tech}
-                          className="text-[10px] font-mono text-fg-muted bg-subtle px-2 py-0.5 rounded border border-border-subtle"
+                          className="text-xs font-mono text-fg-muted bg-subtle px-2 py-0.5 rounded border border-border-subtle"
                         >
                           {tech}
                         </span>
                       ))
                     ) : (
-                      <span className="text-[11px] text-fg-subtle">ملفات ومصادر قياسية</span>
+                      <span className="text-sm text-fg-subtle">ملفات ومصادر قياسية</span>
                     )}
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4 text-xs text-fg-subtle pt-2">
+                <div className="flex flex-wrap items-center gap-4 text-sm text-fg-subtle pt-2">
                   <div className="flex items-center gap-1.5">
                     <RatingStars rating={drawerResource.rating_avg} size={13} />
                     <span className="font-bold text-fg">
@@ -945,13 +945,13 @@ export const ProjectWizardPage: React.FC = () => {
 
               {/* Documentation & Repo Links */}
               {(drawerResource.docs_url || drawerResource.repo_url) && (
-                <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-border-subtle text-xs">
+                <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-border-subtle text-sm">
                   {drawerResource.docs_url && (
                     <a
                       href={drawerResource.docs_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs text-qtd-700 hover:underline font-semibold"
+                      className="inline-flex items-center gap-1.5 text-sm text-qtd-700 hover:underline font-semibold"
                     >
                       <FileText className="w-3.5 h-3.5" />
                       <span>الوثائق والتوثيق البرمجي ↗</span>
@@ -962,7 +962,7 @@ export const ProjectWizardPage: React.FC = () => {
                       href={drawerResource.repo_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs text-qtd-700 hover:underline font-semibold"
+                      className="inline-flex items-center gap-1.5 text-sm text-qtd-700 hover:underline font-semibold"
                     >
                       <Code2 className="w-3.5 h-3.5" />
                       <span>المستودع المصدري ↗</span>

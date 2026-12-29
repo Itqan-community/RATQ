@@ -73,7 +73,7 @@ export const ForgotPasswordPage: React.FC = () => {
           <h1 className="text-2xl md:text-3xl font-extrabold text-fg tracking-tight">
             {isAr ? 'استعادة كلمة المرور' : 'Reset Password'}
           </h1>
-          <p className="text-fg-muted text-sm mt-1">
+          <p className="text-fg-muted text-base mt-1">
             {isAr
               ? 'أدخل بريدك الإلكتروني وسنرسل لك رابطاً لإعادة ضبط كلمة المرور'
               : 'Enter your email address and we will send a password reset link'}
@@ -89,7 +89,7 @@ export const ForgotPasswordPage: React.FC = () => {
               <h3 className="text-lg font-bold text-fg">
                 {isAr ? 'تم إرسال رابط الاستعادة' : 'Reset Link Sent'}
               </h3>
-              <p className="text-xs text-fg-muted leading-relaxed">
+              <p className="text-base text-fg-muted leading-relaxed">
                 {isAr
                   ? `إذا كان الحساب (${email}) مسجلاً لدينا، فستصلك رسالة تحتوي على تعليمات إعادة الضبط خلال دقائق.`
                   : `If an account with (${email}) exists, instructions have been sent.`}
@@ -145,7 +145,7 @@ export const ForgotPasswordPage: React.FC = () => {
               <div className="text-center pt-2">
                 <Link
                   to="/auth/sign-in"
-                  className="inline-flex items-center gap-1.5 text-xs text-fg-muted hover:text-fg font-medium"
+                  className="inline-flex items-center gap-1.5 text-sm text-fg-muted hover:text-fg font-medium"
                 >
                   <DirectionalIcon ltrIcon={ArrowLeft} rtlIcon={ArrowRight} className="w-3.5 h-3.5" />
                   <span>{isAr ? 'العودة لتسجيل الدخول' : 'Back to Sign In'}</span>

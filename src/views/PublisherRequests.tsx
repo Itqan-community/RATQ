@@ -196,7 +196,7 @@ export const PublisherRequestsPage: React.FC = () => {
         </div>
       </Card>
 
-      {revokeError && <p role="alert" className="text-xs text-red-600">{revokeError}</p>}
+      {revokeError && <p role="alert" className="text-sm text-red-600">{revokeError}</p>}
 
       {/* Requests Table */}
       {filtered.length === 0 ? (
@@ -215,7 +215,7 @@ export const PublisherRequestsPage: React.FC = () => {
         <Card className="overflow-hidden border-border shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-start text-sm">
-              <thead className="bg-canvas-subtle border-b border-border text-fg-subtle text-xs">
+              <thead className="bg-canvas-subtle border-b border-border text-fg-subtle text-sm">
                 <tr>
                   <th className="py-3.5 px-4 font-bold text-start">
                     {isAr ? 'مقدم الطلب' : 'Requester'}
@@ -292,7 +292,7 @@ export const PublisherRequestsPage: React.FC = () => {
 
                     {/* Intended Use */}
                     <td className="py-4 px-4">
-                      <Badge variant="outline" className="font-medium text-xs">
+                      <Badge variant="outline" className="font-medium text-sm">
                         {getIntendedUseLabel(req.intended_use)}
                       </Badge>
                     </td>
@@ -310,25 +310,25 @@ export const PublisherRequestsPage: React.FC = () => {
                     {/* Status */}
                     <td className="py-4 px-4">
                       {req.status === 'approved' && (
-                        <Badge variant="success" className="gap-1 text-xs">
+                        <Badge variant="success" className="gap-1 text-sm">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>{isAr ? 'تمت الموافقة' : 'Approved'}</span>
                         </Badge>
                       )}
                       {req.status === 'under_review' && (
-                        <Badge variant="warning" className="gap-1 text-xs">
+                        <Badge variant="warning" className="gap-1 text-sm">
                           <Clock className="w-3.5 h-3.5" />
                           <span>{isAr ? 'قيد المراجعة' : 'Under Review'}</span>
                         </Badge>
                       )}
                       {req.status === 'rejected' && (
-                        <Badge variant="danger" className="gap-1 text-xs">
+                        <Badge variant="danger" className="gap-1 text-sm">
                           <XCircle className="w-3.5 h-3.5" />
                           <span>{isAr ? 'مرفوض' : 'Rejected'}</span>
                         </Badge>
                       )}
                       {req.status === 'cancelled' && (
-                        <Badge variant="outline" className="gap-1 text-xs">
+                        <Badge variant="outline" className="gap-1 text-sm">
                           <Ban className="w-3.5 h-3.5" />
                           <span>{isAr ? 'ملغى' : 'Revoked'}</span>
                         </Badge>
@@ -472,7 +472,7 @@ export const PublisherRequestsPage: React.FC = () => {
               </div>
 
               {/* Quick Meta Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-border/70 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-border/70 text-sm">
                 <div>
                   <span className="text-fg-subtle block mb-0.5">
                     {isAr ? 'المورد المطلوب' : 'Target Resource'}
@@ -511,7 +511,7 @@ export const PublisherRequestsPage: React.FC = () => {
 
               {/* Scopes if any */}
               {purposeRequest.requested_scope?.scopes && purposeRequest.requested_scope.scopes.length > 0 && (
-                <div className="pt-2.5 border-t border-border/70 text-xs">
+                <div className="pt-2.5 border-t border-border/70 text-sm">
                   <span className="text-fg-subtle block mb-1.5">
                     {isAr ? 'النطاقات البرمجية المطلوبة:' : 'Requested Scopes:'}
                   </span>
@@ -519,7 +519,7 @@ export const PublisherRequestsPage: React.FC = () => {
                     {purposeRequest.requested_scope.scopes.map((scope) => (
                       <span
                         key={scope}
-                        className="px-2 py-0.5 rounded-md bg-canvas-card border border-border text-[11px] font-mono text-fg-muted"
+                        className="px-2 py-0.5 rounded-md bg-canvas-card border border-border text-xs font-mono text-fg-muted"
                       >
                         {scope}
                       </span>
@@ -531,18 +531,18 @@ export const PublisherRequestsPage: React.FC = () => {
 
             {/* Purpose Statement Box */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-fg flex items-center gap-1.5">
+              <label className="text-sm font-bold text-fg flex items-center gap-1.5">
                 <FileText className="w-4 h-4 text-qtd-600" />
                 <span>{isAr ? 'بيان الغرض من الاستخدام والمشروع التطبيقي:' : 'Statement of Intended Purpose:'}</span>
               </label>
-              <div className="p-4 rounded-xl bg-canvas-subtle border border-border text-sm text-fg leading-relaxed whitespace-pre-wrap">
+              <div className="p-4 rounded-xl bg-canvas-subtle border border-border text-base text-fg leading-relaxed whitespace-pre-wrap">
                 {purposeRequest.purpose_ar}
               </div>
             </div>
 
             {/* Decision Note if available */}
             {purposeRequest.decision_note_ar && (
-              <div className="p-3.5 rounded-xl bg-canvas-subtle/80 border border-border text-xs space-y-1">
+              <div className="p-3.5 rounded-xl bg-canvas-subtle/80 border border-border text-sm space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-fg">
                     {isAr ? 'ملاحظة القرار الصادر:' : 'Decision Note:'}
@@ -616,7 +616,7 @@ export const PublisherRequestsPage: React.FC = () => {
           </p>
 
           <div>
-            <label className="block text-xs font-semibold text-fg mb-1.5">
+            <label className="block text-sm font-semibold text-fg mb-1.5">
               {isAr ? 'ملاحظة القرار (تصل للمطور):' : 'Decision Note (sent to requester):'}
             </label>
             <Textarea
@@ -630,7 +630,7 @@ export const PublisherRequestsPage: React.FC = () => {
               }
             />
           </div>
-          {decisionError && <p role="alert" className="text-xs text-red-600">{decisionError}</p>}
+          {decisionError && <p role="alert" className="text-sm text-red-600">{decisionError}</p>}
 
           <div className="flex justify-end gap-2 pt-2">
             <Button variant="ghost" onClick={() => setActiveRequest(null)}>

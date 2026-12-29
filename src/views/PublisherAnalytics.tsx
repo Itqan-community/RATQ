@@ -75,11 +75,11 @@ export const PublisherAnalyticsPage: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="p-5">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-fg-muted font-medium">{isAr ? 'إجمالي التنزيلات' : 'Total Downloads'}</span>
+            <span className="text-sm text-fg-muted font-medium">{isAr ? 'إجمالي التنزيلات' : 'Total Downloads'}</span>
             <Download className="w-4 h-4 text-qtd-600" />
           </div>
           <div className="text-2xl font-extrabold font-mono text-fg">34,000</div>
-          <div className="text-xs text-emerald-600 font-semibold mt-1 flex items-center gap-1">
+          <div className="text-sm text-emerald-600 font-semibold mt-1 flex items-center gap-1">
             <TrendingUp className="w-3.5 h-3.5" />
             <span>+24.5% {isAr ? 'مقارنة بالشهر السابق' : 'vs last month'}</span>
           </div>
@@ -87,11 +87,11 @@ export const PublisherAnalyticsPage: React.FC = () => {
 
         <Card className="p-5">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-fg-muted font-medium">{isAr ? 'مشاهدات الموارد' : 'Page Views'}</span>
+            <span className="text-sm text-fg-muted font-medium">{isAr ? 'مشاهدات الموارد' : 'Page Views'}</span>
             <Eye className="w-4 h-4 text-blue-600" />
           </div>
           <div className="text-2xl font-extrabold font-mono text-fg">89,200</div>
-          <div className="text-xs text-emerald-600 font-semibold mt-1 flex items-center gap-1">
+          <div className="text-sm text-emerald-600 font-semibold mt-1 flex items-center gap-1">
             <TrendingUp className="w-3.5 h-3.5" />
             <span>+18.2%</span>
           </div>
@@ -99,7 +99,7 @@ export const PublisherAnalyticsPage: React.FC = () => {
 
         <Card className="p-5">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-fg-muted font-medium">{isAr ? 'استدعاءات API الحية' : 'Live API Calls'}</span>
+            <span className="text-sm text-fg-muted font-medium">{isAr ? 'استدعاءات API الحية' : 'Live API Calls'}</span>
             <Zap className="w-4 h-4 text-amber-600" />
           </div>
           <div className="text-2xl font-extrabold font-mono text-fg">412,850</div>
@@ -110,11 +110,11 @@ export const PublisherAnalyticsPage: React.FC = () => {
 
         <Card className="p-5">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-fg-muted font-medium">{isAr ? 'متوسط سرعة الاستجابة' : 'Avg Latency'}</span>
+            <span className="text-sm text-fg-muted font-medium">{isAr ? 'متوسط سرعة الاستجابة' : 'Avg Latency'}</span>
             <BarChart3 className="w-4 h-4 text-purple-600" />
           </div>
           <div className="text-2xl font-extrabold font-mono text-fg">28 ms</div>
-          <div className="text-xs text-emerald-600 font-medium mt-1">
+          <div className="text-sm text-emerald-600 font-medium mt-1">
             {isAr ? 'أداء فائق السرعة' : 'Ultra-low latency'}
           </div>
         </Card>
@@ -132,7 +132,7 @@ export const PublisherAnalyticsPage: React.FC = () => {
             <Badge variant="primary">+{isAr ? '١٦٢٪ إجمالي' : '162% overall'}</Badge>
           </div>
 
-          <div className="h-64 flex items-end justify-between gap-4 pt-8 px-2 border-b border-border">
+          <div className="h-64 flex items-end justify-between gap-4 pt-8 px-2 border-b border-border overflow-x-auto">
             {monthlyData.map((d, i) => (
               <div key={i} className="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
                 <span className="text-xs font-mono text-fg-subtle opacity-0 group-hover:opacity-100 transition-opacity">
@@ -142,7 +142,7 @@ export const PublisherAnalyticsPage: React.FC = () => {
                   style={{ height: d.height }}
                   className="w-full max-w-[48px] rounded-t-lg bg-gradient-to-t from-qtd-700 to-qtd-500 hover:from-qtd-600 hover:to-qtd-400 transition-all cursor-pointer shadow-sm"
                 />
-                <span className="text-xs font-semibold text-fg-muted mt-2">
+                <span className="text-sm font-semibold text-fg-muted mt-2">
                   {d.label}
                 </span>
               </div>
@@ -160,7 +160,7 @@ export const PublisherAnalyticsPage: React.FC = () => {
           <div className="space-y-4">
             {countries.map((c, i) => (
               <div key={i} className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex items-center justify-between text-sm">
                   <span className="font-semibold text-fg">{isAr ? c.name_ar : c.name_en}</span>
                   <span className="font-mono text-fg-muted">{c.pct}% ({c.count})</span>
                 </div>

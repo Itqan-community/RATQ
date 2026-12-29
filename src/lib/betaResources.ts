@@ -179,9 +179,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "تحبير القراءات العشر",
@@ -228,9 +226,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -277,9 +273,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -326,9 +320,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_tafsir"
-    ],
+    "taxonomy": { "type": "text", "category": "mushaf", "subcategory": "tafsir" },
     "tags": [
       "tafsir",
       "مجمع الملك فهد لطباعة المصحف الشريف",
@@ -374,9 +366,7 @@ export const BETA_RESOURCES: Resource[] = [
     "languages": [
       "ar"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "جمعية مكنون لتحفيظ القرآن بالرياض",
@@ -423,9 +413,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_quran_sources"
-    ],
+    "taxonomy": { "type": "text", "category": "mushaf", "subcategory": "scripts-qiraat" },
     "tags": [
       "mushaf",
       "مجمع الملك فهد لطباعة المصحف الشريف",
@@ -472,9 +460,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -520,9 +506,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_translations"
-    ],
+    "taxonomy": { "type": "text", "category": "mushaf", "subcategory": "translations" },
     "tags": [
       "translation",
       "موقع دار الإسلام",
@@ -567,9 +551,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "جمعية مكنون لتحفيظ القرآن بالرياض",
@@ -616,9 +598,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -665,9 +645,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -714,9 +692,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "جمعية مكنون لتحفيظ القرآن بالرياض",
@@ -763,9 +739,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -812,9 +786,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -861,9 +833,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_tafsir"
-    ],
+    "taxonomy": { "type": "text", "category": "mushaf", "subcategory": "tafsir" },
     "tags": [
       "tafsir",
       "مجمع الملك فهد لطباعة المصحف الشريف",
@@ -910,9 +880,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "جمعية مكنون لتحفيظ القرآن بالرياض",
@@ -959,9 +927,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -1008,9 +974,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -1057,9 +1021,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_tafsir"
-    ],
+    "taxonomy": { "type": "text", "category": "mushaf", "subcategory": "tafsir" },
     "tags": [
       "tafsir",
       "مجتمع دليل التقنيات القرآنية",
@@ -1106,9 +1068,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -1155,9 +1115,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -1204,9 +1162,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -1253,9 +1209,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -1302,9 +1256,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "جمعية مكنون لتحفيظ القرآن بالرياض",
@@ -1351,9 +1303,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -1400,9 +1350,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -1449,9 +1397,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_fonts"
-    ],
+    "taxonomy": { "type": "font", "category": "mushaf", "subcategory": "fonts-typography" },
     "tags": [
       "font",
       "مجمع الملك فهد لطباعة المصحف الشريف",
@@ -1496,9 +1442,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -1545,9 +1489,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_fonts"
-    ],
+    "taxonomy": { "type": "font", "category": "mushaf", "subcategory": "fonts-typography" },
     "tags": [
       "font",
       "مجمع الملك فهد لطباعة المصحف الشريف",
@@ -1592,9 +1534,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -1641,9 +1581,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_tafsir"
-    ],
+    "taxonomy": { "type": "text", "category": "mushaf", "subcategory": "tafsir" },
     "tags": [
       "tafsir",
       "مجتمع دليل التقنيات القرآنية",
@@ -1690,9 +1628,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -1739,9 +1675,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_fonts"
-    ],
+    "taxonomy": { "type": "font", "category": "mushaf", "subcategory": "fonts-typography" },
     "tags": [
       "font",
       "مجمع الملك فهد لطباعة المصحف الشريف",
@@ -1786,9 +1720,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_tafsir"
-    ],
+    "taxonomy": { "type": "text", "category": "mushaf", "subcategory": "tafsir" },
     "tags": [
       "tafsir",
       "مجتمع دليل التقنيات القرآنية",
@@ -1835,9 +1767,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -1884,9 +1814,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_tafsir"
-    ],
+    "taxonomy": { "type": "text", "category": "mushaf", "subcategory": "tafsir" },
     "tags": [
       "tafsir",
       "مجتمع دليل التقنيات القرآنية",
@@ -1933,9 +1861,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -1982,9 +1908,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "جمعية مكنون لتحفيظ القرآن بالرياض",
@@ -2031,9 +1955,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -2080,9 +2002,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_tafsir"
-    ],
+    "taxonomy": { "type": "text", "category": "mushaf", "subcategory": "tafsir" },
     "tags": [
       "tafsir",
       "مجتمع دليل التقنيات القرآنية",
@@ -2128,9 +2048,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "جمعية مكنون لتحفيظ القرآن بالرياض",
@@ -2177,9 +2095,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -2226,9 +2142,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "تحبير القراءات العشر",
@@ -2275,9 +2189,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "موقع قراءات القرآن",
@@ -2324,9 +2236,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "جمعية مكنون لتحفيظ القرآن بالرياض",
@@ -2373,9 +2283,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_quran_sources"
-    ],
+    "taxonomy": { "type": "text", "category": "mushaf", "subcategory": "scripts-qiraat" },
     "tags": [
       "mushaf",
       "مجمع الملك فهد لطباعة المصحف الشريف",
@@ -2422,9 +2330,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_fonts"
-    ],
+    "taxonomy": { "type": "font", "category": "mushaf", "subcategory": "fonts-typography" },
     "tags": [
       "font",
       "مجمع الملك فهد لطباعة المصحف الشريف",
@@ -2467,9 +2373,7 @@ export const BETA_RESOURCES: Resource[] = [
     "languages": [
       "ar"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -2516,9 +2420,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "تحبير القراءات العشر",
@@ -2565,9 +2467,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "تحبير القراءات العشر",
@@ -2614,9 +2514,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -2663,9 +2561,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -2711,9 +2607,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -2760,9 +2654,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "جمعية مكنون لتحفيظ القرآن بالرياض",
@@ -2809,9 +2701,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "تحبير القراءات العشر",
@@ -2857,9 +2747,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -2906,9 +2794,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "جمعية مكنون لتحفيظ القرآن بالرياض",
@@ -2955,9 +2841,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "جمعية مكنون لتحفيظ القرآن بالرياض",
@@ -3002,9 +2886,7 @@ export const BETA_RESOURCES: Resource[] = [
     "languages": [
       "ar"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -3051,9 +2933,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -3100,9 +2980,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -3149,9 +3027,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "تحبير القراءات العشر",
@@ -3198,9 +3074,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_quran_sources"
-    ],
+    "taxonomy": { "type": "text", "category": "mushaf", "subcategory": "scripts-qiraat" },
     "tags": [
       "mushaf",
       "مجمع الملك فهد لطباعة المصحف الشريف",
@@ -3247,9 +3121,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_quran_sources"
-    ],
+    "taxonomy": { "type": "text", "category": "mushaf", "subcategory": "scripts-qiraat" },
     "tags": [
       "mushaf",
       "مجمع الملك فهد لطباعة المصحف الشريف",
@@ -3296,9 +3168,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_quran_sources"
-    ],
+    "taxonomy": { "type": "text", "category": "mushaf", "subcategory": "scripts-qiraat" },
     "tags": [
       "mushaf",
       "مجمع الملك فهد لطباعة المصحف الشريف",
@@ -3344,9 +3214,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -3393,9 +3261,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -3442,9 +3308,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -3491,9 +3355,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_quran_sources"
-    ],
+    "taxonomy": { "type": "text", "category": "mushaf", "subcategory": "scripts-qiraat" },
     "tags": [
       "tajweed",
       "مجمع الملك فهد لطباعة المصحف الشريف",
@@ -3539,9 +3401,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -3588,9 +3448,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_quran_sources"
-    ],
+    "taxonomy": { "type": "text", "category": "mushaf", "subcategory": "scripts-qiraat" },
     "tags": [
       "mushaf",
       "مجمع الملك فهد لطباعة المصحف الشريف",
@@ -3637,9 +3495,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -3686,9 +3542,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "جمعية مكنون لتحفيظ القرآن بالرياض",
@@ -3734,9 +3588,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -3783,9 +3635,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_quran_sources"
-    ],
+    "taxonomy": { "type": "text", "category": "mushaf", "subcategory": "scripts-qiraat" },
     "tags": [
       "mushaf",
       "مجمع الملك فهد لطباعة المصحف الشريف",
@@ -3830,9 +3680,7 @@ export const BETA_RESOURCES: Resource[] = [
     "languages": [
       "ar"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -3879,9 +3727,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -3928,9 +3774,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_fonts"
-    ],
+    "taxonomy": { "type": "font", "category": "mushaf", "subcategory": "fonts-typography" },
     "tags": [
       "font",
       "مجمع الملك فهد لطباعة المصحف الشريف",
@@ -3975,9 +3819,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_fonts"
-    ],
+    "taxonomy": { "type": "font", "category": "mushaf", "subcategory": "fonts-typography" },
     "tags": [
       "font",
       "مجمع الملك فهد لطباعة المصحف الشريف",
@@ -4021,9 +3863,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -4070,9 +3910,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_fonts"
-    ],
+    "taxonomy": { "type": "font", "category": "mushaf", "subcategory": "fonts-typography" },
     "tags": [
       "font",
       "مجمع الملك فهد لطباعة المصحف الشريف",
@@ -4117,9 +3955,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "تحبير القراءات العشر",
@@ -4166,9 +4002,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "تحبير القراءات العشر",
@@ -4214,9 +4048,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -4263,9 +4095,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -4312,9 +4142,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "تحبير القراءات العشر",
@@ -4361,9 +4189,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "تحبير القراءات العشر",
@@ -4408,9 +4234,7 @@ export const BETA_RESOURCES: Resource[] = [
     "languages": [
       "ar"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "المركز السعودي للتلاوات القرآنية والأحاديث النبوية",
@@ -4457,9 +4281,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "تحبير القراءات العشر",
@@ -4506,9 +4328,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "تحبير القراءات العشر",
@@ -4555,9 +4375,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "تحبير القراءات العشر",
@@ -4604,9 +4422,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "تحبير القراءات العشر",
@@ -4653,9 +4469,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "تحبير القراءات العشر",
@@ -4702,9 +4516,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "تحبير القراءات العشر",
@@ -4751,9 +4563,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "recitation",
       "تحبير القراءات العشر",
@@ -4799,9 +4609,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_translations"
-    ],
+    "taxonomy": { "type": "text", "category": "mushaf", "subcategory": "translations" },
     "tags": [
       "translation",
       "موقع دار الإسلام",
@@ -4845,9 +4653,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_dev"
-    ],
+    "taxonomy": { "type": "library", "category": "tools-settings", "subcategory": "developer-tools" },
     "tags": [
       "library",
       "موسوعة القرآن (Quranpedia)",
@@ -4890,9 +4696,7 @@ export const BETA_RESOURCES: Resource[] = [
     "languages": [
       "ar"
     ],
-    "categories": [
-      "cat_datasets"
-    ],
+    "taxonomy": { "type": "dataset", "category": "mushaf", "subcategory": "metadata" },
     "tags": [
       "dataset",
       "موسوعة القرآن (Quranpedia)",
@@ -4936,9 +4740,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_dev"
-    ],
+    "taxonomy": { "type": "library", "category": "tools-settings", "subcategory": "developer-tools" },
     "tags": [
       "program",
       "مجتمع دليل التقنيات القرآنية",
@@ -4982,9 +4784,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_dev"
-    ],
+    "taxonomy": { "type": "library", "category": "tools-settings", "subcategory": "developer-tools" },
     "tags": [
       "program",
       "مجتمع دليل التقنيات القرآنية",
@@ -5027,9 +4827,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_dev"
-    ],
+    "taxonomy": { "type": "library", "category": "tools-settings", "subcategory": "developer-tools" },
     "tags": [
       "program",
       "مجتمع دليل التقنيات القرآنية",
@@ -5072,9 +4870,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_dev"
-    ],
+    "taxonomy": { "type": "library", "category": "tools-settings", "subcategory": "developer-tools" },
     "tags": [
       "program",
       "مجتمع دليل التقنيات القرآنية",
@@ -5117,9 +4913,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_dev"
-    ],
+    "taxonomy": { "type": "library", "category": "tools-settings", "subcategory": "developer-tools" },
     "tags": [
       "search",
       "مجتمع دليل التقنيات القرآنية",
@@ -5162,9 +4956,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_dev"
-    ],
+    "taxonomy": { "type": "library", "category": "tools-settings", "subcategory": "developer-tools" },
     "tags": [
       "search",
       "مجتمع دليل التقنيات القرآنية",
@@ -5207,9 +4999,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_dev"
-    ],
+    "taxonomy": { "type": "library", "category": "tools-settings", "subcategory": "developer-tools" },
     "tags": [
       "search",
       "مجتمع دليل التقنيات القرآنية",
@@ -5252,9 +5042,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_dev"
-    ],
+    "taxonomy": { "type": "library", "category": "tools-settings", "subcategory": "developer-tools" },
     "tags": [
       "search",
       "مجتمع دليل التقنيات القرآنية",
@@ -5297,9 +5085,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_dev"
-    ],
+    "taxonomy": { "type": "library", "category": "tools-settings", "subcategory": "developer-tools" },
     "tags": [
       "search",
       "مجتمع دليل التقنيات القرآنية",
@@ -5344,9 +5130,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_dev"
-    ],
+    "taxonomy": { "type": "library", "category": "tools-settings", "subcategory": "developer-tools" },
     "tags": [
       "library",
       "مجتمع دليل التقنيات القرآنية",
@@ -5389,9 +5173,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_dev"
-    ],
+    "taxonomy": { "type": "library", "category": "tools-settings", "subcategory": "developer-tools" },
     "tags": [
       "search",
       "مجتمع دليل التقنيات القرآنية",
@@ -5436,9 +5218,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_quran_sources"
-    ],
+    "taxonomy": { "type": "text", "category": "mushaf", "subcategory": "scripts-qiraat" },
     "tags": [
       "mushaf",
       "مجتمع دليل التقنيات القرآنية",
@@ -5484,9 +5264,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_recitations"
-    ],
+    "taxonomy": { "type": "audio", "category": "recitation", "subcategory": "audio-recordings" },
     "tags": [
       "audio",
       "مجتمع دليل التقنيات القرآنية",
@@ -5528,9 +5306,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_datasets"
-    ],
+    "taxonomy": { "type": "dataset", "category": "mushaf", "subcategory": "metadata" },
     "tags": [
       "dataset",
       "مجتمع دليل التقنيات القرآنية",
@@ -5573,9 +5349,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_dev"
-    ],
+    "taxonomy": { "type": "library", "category": "tools-settings", "subcategory": "developer-tools" },
     "tags": [
       "api",
       "مجتمع دليل التقنيات القرآنية",
@@ -5619,9 +5393,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_datasets"
-    ],
+    "taxonomy": { "type": "dataset", "category": "mushaf", "subcategory": "metadata" },
     "tags": [
       "json",
       "مجتمع دليل التقنيات القرآنية",
@@ -5664,9 +5436,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_translations"
-    ],
+    "taxonomy": { "type": "text", "category": "mushaf", "subcategory": "translations" },
     "tags": [
       "translation",
       "مجتمع دليل التقنيات القرآنية",
@@ -5710,9 +5480,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_datasets"
-    ],
+    "taxonomy": { "type": "dataset", "category": "mushaf", "subcategory": "metadata" },
     "tags": [
       "dataset",
       "مجتمع دليل التقنيات القرآنية",
@@ -5755,9 +5523,7 @@ export const BETA_RESOURCES: Resource[] = [
       "ar",
       "en"
     ],
-    "categories": [
-      "cat_datasets"
-    ],
+    "taxonomy": { "type": "dataset", "category": "mushaf", "subcategory": "metadata" },
     "tags": [
       "dataset",
       "مجتمع دليل التقنيات القرآنية",

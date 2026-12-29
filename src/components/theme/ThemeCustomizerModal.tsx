@@ -148,7 +148,7 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({
             <div>
               <h2
                 id="theme-customizer-title"
-                className="text-xs sm:text-sm font-bold text-fg leading-tight"
+                className="text-sm font-bold text-fg leading-tight"
               >
                 {isAr ? 'تخصيص الثيم والمظهر' : 'Appearance & Theme'}
               </h2>
@@ -168,14 +168,14 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({
         <div className="p-3.5 space-y-3.5 text-start">
           {/* Section 1: Mode (Segmented Pill Switch) */}
           <div>
-            <div className="text-[10px] font-bold text-fg-muted uppercase tracking-wider mb-1.5">
+            <div className="text-sm font-bold text-fg-muted uppercase tracking-wider mb-1.5">
               {isAr ? 'نمط الإضاءة' : 'Color Mode'}
             </div>
             <div className="grid grid-cols-2 p-1 rounded-xl bg-subtle border border-border/60 gap-1">
               <button
                 type="button"
                 onClick={() => setTheme('light')}
-                className={`flex items-center justify-center gap-2 py-1.5 px-3 rounded-lg transition-all text-xs font-medium ${
+                className={`flex items-center justify-center gap-2 py-1.5 px-3 rounded-lg transition-all text-sm font-medium ${
                   theme === 'light'
                     ? 'bg-canvas text-fg shadow-xs border border-border/60 font-semibold'
                     : 'text-fg-muted hover:text-fg'
@@ -188,7 +188,7 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({
               <button
                 type="button"
                 onClick={() => setTheme('dark')}
-                className={`flex items-center justify-center gap-2 py-1.5 px-3 rounded-lg transition-all text-xs font-medium ${
+                className={`flex items-center justify-center gap-2 py-1.5 px-3 rounded-lg transition-all text-sm font-medium ${
                   theme === 'dark'
                     ? 'bg-canvas text-fg shadow-xs border border-border/60 font-semibold'
                     : 'text-fg-muted hover:text-fg'
@@ -203,7 +203,7 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({
           {/* Section: Hero Section Layout (خيار الهيرو سكشن) */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <div className="flex items-center gap-1.5 text-[10px] font-bold text-fg-muted uppercase tracking-wider">
+              <div className="flex items-center gap-1.5 text-sm font-bold text-fg-muted uppercase tracking-wider">
                 <LayoutTemplate className="w-3 h-3 text-qtd-500" />
                 <span>{isAr ? 'خيار الهيرو سكشن' : 'Hero Layout'}</span>
               </div>
@@ -213,7 +213,7 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({
               <button
                 type="button"
                 onClick={() => setHeroLayout('centered')}
-                className={`flex items-center justify-center py-1.5 px-1.5 sm:px-2 rounded-lg transition-all text-[11px] sm:text-xs font-medium text-center ${
+                className={`flex items-center justify-center py-1.5 px-1.5 sm:px-2 rounded-lg transition-all text-sm font-medium text-center ${
                   heroLayout === 'centered'
                     ? 'bg-canvas text-fg shadow-xs border border-border/60 font-semibold'
                     : 'text-fg-muted hover:text-fg'
@@ -225,7 +225,7 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({
               <button
                 type="button"
                 onClick={() => setHeroLayout('split')}
-                className={`flex items-center justify-center py-1.5 px-1.5 sm:px-2 rounded-lg transition-all text-[11px] sm:text-xs font-medium text-center ${
+                className={`flex items-center justify-center py-1.5 px-1.5 sm:px-2 rounded-lg transition-all text-sm font-medium text-center ${
                   heroLayout === 'split'
                     ? 'bg-canvas text-fg shadow-xs border border-border/60 font-semibold'
                     : 'text-fg-muted hover:text-fg'
@@ -237,7 +237,7 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({
               <button
                 type="button"
                 onClick={() => setHeroLayout('third')}
-                className={`flex items-center justify-center py-1.5 px-1.5 sm:px-2 rounded-lg transition-all text-[11px] sm:text-xs font-medium text-center ${
+                className={`flex items-center justify-center py-1.5 px-1.5 sm:px-2 rounded-lg transition-all text-sm font-medium text-center ${
                   heroLayout === 'third'
                     ? 'bg-canvas text-fg shadow-xs border border-border/60 font-semibold'
                     : 'text-fg-muted hover:text-fg'
@@ -251,7 +251,7 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({
           {/* Section 2: Theme Palette (Single row of 3 quiet cards) */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <div className="flex items-center gap-1.5 text-[10px] font-bold text-fg-muted uppercase tracking-wider">
+              <div className="flex items-center gap-1.5 text-sm font-bold text-fg-muted uppercase tracking-wider">
                 <Sparkles className="w-3 h-3 text-qtd-500" />
                 <span>{isAr ? 'طابع الألوان' : 'Color Palette'}</span>
               </div>
@@ -283,7 +283,7 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({
                       />
                     </div>
 
-                    <span className="text-[11px] font-bold text-fg leading-tight truncate w-full">
+                    <span className="text-sm font-bold text-fg leading-tight truncate w-full">
                       {isAr ? p.nameAr : p.nameEn}
                     </span>
 
@@ -300,7 +300,7 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({
 
           {/* Section 3: Platform Font (Quiet 2-column segmented layout) */}
           <div>
-            <div className="flex items-center gap-1.5 text-[10px] font-bold text-fg-muted uppercase tracking-wider mb-1.5">
+            <div className="flex items-center gap-1.5 text-sm font-bold text-fg-muted uppercase tracking-wider mb-1.5">
               <Type className="w-3 h-3 text-qtd-500" />
               <span>{isAr ? 'خط المنصة' : 'Platform Font'}</span>
             </div>
@@ -320,12 +320,12 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({
                     }`}
                   >
                     <span
-                      className="font-bold text-xs text-fg leading-tight truncate w-full"
+                      className="font-bold text-sm text-fg leading-tight truncate w-full"
                       style={{ fontFamily: f.fontFamily }}
                     >
                       {f.label}
                     </span>
-                    <span className="text-[10px] text-fg-muted leading-tight mt-0.5 truncate w-full">
+                    <span className="text-sm text-fg-muted leading-tight mt-0.5 truncate w-full">
                       {f.sub}
                     </span>
 
@@ -343,11 +343,11 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({
           {/* Section 4: Border Radius (Clean interactive pills) */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <div className="flex items-center gap-1.5 text-[10px] font-bold text-fg-muted uppercase tracking-wider">
+              <div className="flex items-center gap-1.5 text-sm font-bold text-fg-muted uppercase tracking-wider">
                 <Box className="w-3 h-3 text-qtd-500" />
                 <span>{isAr ? 'استدارة الحواف' : 'Border Radius'}</span>
               </div>
-              <span className="text-[10px] font-mono font-medium text-fg-muted px-1.5 py-0.2 rounded bg-subtle border border-border/60">
+              <span className="text-xs font-mono font-medium text-fg-muted px-1.5 py-0.2 rounded bg-subtle border border-border/60">
                 {radius}
               </span>
             </div>
@@ -380,13 +380,13 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({
           <button
             type="button"
             onClick={resetDefaults}
-            className="flex items-center gap-1.5 text-[11px] font-medium text-fg-muted hover:text-fg transition-colors py-1 px-1.5 rounded-lg hover:bg-muted"
+            className="flex items-center gap-1.5 text-sm font-medium text-fg-muted hover:text-fg transition-colors py-1 px-1.5 rounded-lg hover:bg-muted"
           >
             <RotateCcw className="w-3 h-3" />
             <span>{isAr ? 'استعادة الافتراضي' : 'Reset Defaults'}</span>
           </button>
 
-          <div className="flex items-center gap-1 text-[10px] text-fg-muted font-medium">
+          <div className="flex items-center gap-1 text-sm text-fg-muted font-medium">
             <CheckCircle2 className="w-3 h-3 text-qtd-500" />
             <span>{isAr ? 'يحفظ تلقائياً' : 'Auto-saved'}</span>
           </div>

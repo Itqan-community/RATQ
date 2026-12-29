@@ -27,7 +27,7 @@ export const ApiDownGate: React.FC<{ children: React.ReactNode }> = ({ children 
             <AlertTriangle className="w-8 h-8" />
           </div>
           <h1 className="text-xl font-bold text-fg">{t('API_DOWN_TITLE')}</h1>
-          <p className="text-sm text-fg-muted leading-relaxed">{t('API_DOWN_BODY')}</p>
+          <p className="text-base text-fg-muted leading-relaxed">{t('API_DOWN_BODY')}</p>
           <Button variant="primary" onClick={() => void retry()} disabled={retrying} className="gap-2">
             <RotateCw className={`w-4 h-4 shrink-0 ${retrying ? 'animate-spin' : ''}`} />
             <span>{retrying ? t('API_RETRYING') : t('API_RETRY')}</span>
@@ -40,7 +40,7 @@ export const ApiDownGate: React.FC<{ children: React.ReactNode }> = ({ children 
   return (
     <>
       {failed.length > 0 && (
-        <div role="status" className="bg-amber-500/10 text-amber-700 dark:text-amber-400 text-xs px-4 py-2 text-center">
+        <div role="status" className="bg-amber-500/10 text-amber-700 dark:text-amber-400 text-sm px-4 py-2 text-center">
           {t('API_DEGRADED')}{' '}
           <button className="underline font-semibold" onClick={() => void retry()} disabled={retrying}>
             {retrying ? t('API_RETRYING') : t('API_RETRY')}

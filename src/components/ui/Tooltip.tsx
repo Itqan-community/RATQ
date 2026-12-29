@@ -44,7 +44,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
         role="tooltip"
         className={twMerge(
           'absolute z-50 pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-none',
-          'px-2.5 py-1 text-[11px] font-medium text-white bg-deep-900 dark:bg-deep-800 dark:text-fg rounded shadow-md whitespace-nowrap',
+          'px-2.5 py-1 text-sm font-medium text-white bg-deep-900 dark:bg-deep-800 dark:text-fg rounded shadow-md whitespace-nowrap',
           positionClasses[position]
         )}
       >

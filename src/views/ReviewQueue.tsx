@@ -55,7 +55,7 @@ export const ReviewQueuePage: React.FC = () => {
           </div>
           <div>
             <div className="text-2xl font-bold font-mono text-fg">3</div>
-            <div className="text-xs text-fg-muted font-medium">{isAr ? 'بانتظار التحكيم' : 'Pending Review'}</div>
+            <div className="text-sm text-fg-muted font-medium">{isAr ? 'بانتظار التحكيم' : 'Pending Review'}</div>
           </div>
         </Card>
 
@@ -65,7 +65,7 @@ export const ReviewQueuePage: React.FC = () => {
           </div>
           <div>
             <div className="text-2xl font-bold font-mono text-fg">1</div>
-            <div className="text-xs text-fg-muted font-medium">{isAr ? 'قيد المراجعة الفنية' : 'In Progress'}</div>
+            <div className="text-sm text-fg-muted font-medium">{isAr ? 'قيد المراجعة الفنية' : 'In Progress'}</div>
           </div>
         </Card>
 
@@ -75,13 +75,13 @@ export const ReviewQueuePage: React.FC = () => {
           </div>
           <div>
             <div className="text-2xl font-bold font-mono text-fg">24</div>
-            <div className="text-xs text-fg-muted font-medium">{isAr ? 'شارة مُنحت هذا الشهر' : 'Badges Awarded'}</div>
+            <div className="text-sm text-fg-muted font-medium">{isAr ? 'شارة مُنحت هذا الشهر' : 'Badges Awarded'}</div>
           </div>
         </Card>
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex gap-2 border-b border-border pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-border pb-3">
         {[
           { key: 'pending', label_ar: 'بانتظار التحكيم (3)', label_en: 'Pending (3)' },
           { key: 'in_progress', label_ar: 'قيد الإجراء (1)', label_en: 'In Progress (1)' },
@@ -110,11 +110,11 @@ export const ReviewQueuePage: React.FC = () => {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-xs text-fg-subtle">{item.id}</span>
                   <span className="text-fg-subtle">•</span>
-                  <span className="text-xs text-fg-muted">
+                  <span className="text-sm text-fg-muted">
                     {isAr ? `تاريخ الإرسال: ${item.submitted_date}` : `Submitted: ${item.submitted_date}`}
                   </span>
                   {item.contains_quranic_text && (
-                    <Badge variant="warning" className="text-[10px]">
+                    <Badge variant="warning" className="text-sm">
                       {isAr ? 'يتضمن نصاً قرآنياً (تدقيق إلزامي)' : 'Contains Sacred Text'}
                     </Badge>
                   )}
@@ -127,7 +127,7 @@ export const ReviewQueuePage: React.FC = () => {
                   <ItqanBadge level={item.itqan_level} />
                 </div>
 
-                <p className="text-xs text-fg-muted line-clamp-1">
+                <p className="text-sm text-fg-muted line-clamp-1">
                   {isAr ? item.summary_ar : item.summary_en}
                 </p>
 

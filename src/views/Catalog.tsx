@@ -1,10 +1,13 @@
 // src/views/Catalog.tsx
-// Canonical Resource Library - Categorized Sections with Sticky Scroll-Spy
+// Canonical Resource Library - taxonomy tree and filters beside one section per category
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { mockRepo } from '@/lib/supabase';
-import { DEMO_CATEGORIES } from '@/lib/mockData';
+import { TaxonomyTree } from '@/components/resources/TaxonomyTree';
+import { CATEGORIES, CATEGORY_ICONS, UNCLASSIFIED, categoryById, categoryOfSubcategory, subcategoryById, taxonomyName, typeById } from '@/lib/taxonomy';
+import { RESOURCE_TYPES } from '@/lib/constants';
+import { languageName } from '@/lib/format';
 import { Resource } from '@/types';
 import { ResourceCard } from '@/components/resources/ResourceCard';
 import { ResourceFilters } from '@/components/resources/ResourceFilters';
@@ -16,10 +19,13 @@ import {
   domainOptions,
   hasApiKeys,
   hasApiOptions,
+  kindKeys,
+  kindOptions,
   languageKeys,
   languageOptions,
   matchesFacet,
   matchesLicenseFilter,
+  matchesNode,
   matchesPublisherFilter,
   matchesSearch,
   parseCatalogQuery,
@@ -32,26 +38,18 @@ import {
   sortResources,
   withQuery,
   CC_LICENSE_ROWS,
+  NO_PUBLISHER_VALUE,
   SORT_OPTIONS,
   type CatalogQuery,
   type SortOption,
 } from '@/lib/catalogQuery';
 import {
-  Layers,
   Search,
   ChevronDown,
   ChevronUp,
-  BookOpen,
-  Library,
-  Code2,
-  PenTool,
-  Database,
-  Mic,
-  Languages,
   ArrowUp,
   SlidersHorizontal,
   X,
-  Bookmark,
   RotateCcw,
   ShieldCheck,
   Shield,
@@ -62,16 +60,6 @@ import {
   Building2,
   Check,
 } from 'lucide-react';
-
-const CATEGORY_ICONS: Record<string, React.ElementType> = {
-  cat_quran_sources: BookOpen,
-  cat_tafsir: Library,
-  cat_dev: Code2,
-  cat_fonts: PenTool,
-  cat_datasets: Database,
-  cat_translations: Languages,
-  cat_recitations: Mic,
-};
 
 const BADGE_FILTER_OPTIONS = [
   { id: 'gold', icon: Crown, color: 'text-amber-500' },
@@ -86,101 +74,6 @@ const ACCESS_FILTER_OPTIONS = [
   { id: 'institutional', icon: Building2 },
 ];
 
-export interface CategoryTheme {
-  topGradient: string;
-  topBorder: string;
-  glowBg: string;
-  iconBg: string;
-  iconBorder: string;
-  iconColor: string;
-  badgeBg: string;
-  cardBorderHover: string;
-}
-
-const CATEGORY_THEMES: Record<string, CategoryTheme> = {
-  cat_quran_sources: {
-    topGradient: 'from-emerald-500/10 via-emerald-500/2 to-transparent dark:from-emerald-400/12 dark:via-emerald-400/2 to-transparent',
-    topBorder: 'via-emerald-500/40 dark:via-emerald-400/40',
-    glowBg: 'bg-emerald-500',
-    iconBg: 'bg-emerald-50 dark:bg-emerald-950/70',
-    iconBorder: 'border-emerald-200/80 dark:border-emerald-800/70',
-    iconColor: 'text-emerald-700 dark:text-emerald-300',
-    badgeBg: 'bg-emerald-50/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
-    cardBorderHover: 'hover:border-emerald-300/80 dark:hover:border-emerald-800',
-  },
-  cat_tafsir: {
-    topGradient: 'from-amber-500/10 via-amber-500/2 to-transparent dark:from-amber-400/12 dark:via-amber-400/2 to-transparent',
-    topBorder: 'via-amber-500/40 dark:via-amber-400/40',
-    glowBg: 'bg-amber-500',
-    iconBg: 'bg-amber-50 dark:bg-amber-950/70',
-    iconBorder: 'border-amber-200/80 dark:border-amber-800/70',
-    iconColor: 'text-amber-700 dark:text-amber-300',
-    badgeBg: 'bg-amber-50/80 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800',
-    cardBorderHover: 'hover:border-amber-300/80 dark:hover:border-amber-800',
-  },
-  cat_dev: {
-    topGradient: 'from-qtd-500/10 via-qtd-500/2 to-transparent dark:from-qtd-400/12 dark:via-qtd-400/2 to-transparent',
-    topBorder: 'via-qtd-500/40 dark:via-qtd-400/40',
-    glowBg: 'bg-qtd-500',
-    iconBg: 'bg-qtd-50 dark:bg-qtd-950/70',
-    iconBorder: 'border-qtd-200/80 dark:border-qtd-800/70',
-    iconColor: 'text-qtd-700 dark:text-qtd-300',
-    badgeBg: 'bg-qtd-50/80 dark:bg-qtd-950/60 text-qtd-800 dark:text-qtd-300 border-qtd-200 dark:border-qtd-800',
-    cardBorderHover: 'hover:border-qtd-300/80 dark:hover:border-qtd-800',
-  },
-  cat_fonts: {
-    topGradient: 'from-purple-500/10 via-purple-500/2 to-transparent dark:from-purple-400/12 dark:via-purple-400/2 to-transparent',
-    topBorder: 'via-purple-500/40 dark:via-purple-400/40',
-    glowBg: 'bg-purple-500',
-    iconBg: 'bg-purple-50 dark:bg-purple-950/70',
-    iconBorder: 'border-purple-200/80 dark:border-purple-800/70',
-    iconColor: 'text-purple-700 dark:text-purple-300',
-    badgeBg: 'bg-purple-50/80 dark:bg-purple-950/60 text-purple-800 dark:text-purple-300 border-purple-200 dark:border-purple-800',
-    cardBorderHover: 'hover:border-purple-300/80 dark:hover:border-purple-800',
-  },
-  cat_datasets: {
-    topGradient: 'from-cyan-500/10 via-cyan-500/2 to-transparent dark:from-cyan-400/12 dark:via-cyan-400/2 to-transparent',
-    topBorder: 'via-cyan-500/40 dark:via-cyan-400/40',
-    glowBg: 'bg-cyan-500',
-    iconBg: 'bg-cyan-50 dark:bg-cyan-950/70',
-    iconBorder: 'border-cyan-200/80 dark:border-cyan-800/70',
-    iconColor: 'text-cyan-700 dark:text-cyan-300',
-    badgeBg: 'bg-cyan-50/80 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800',
-    cardBorderHover: 'hover:border-cyan-300/80 dark:hover:border-cyan-800',
-  },
-  cat_translations: {
-    topGradient: 'from-blue-500/10 via-blue-500/2 to-transparent dark:from-blue-400/10 dark:via-blue-400/2 to-transparent',
-    topBorder: 'via-blue-500/40 dark:via-blue-400/40',
-    glowBg: 'bg-blue-500',
-    iconBg: 'bg-blue-50 dark:bg-blue-950/70',
-    iconBorder: 'border-blue-200/80 dark:border-blue-800/70',
-    iconColor: 'text-blue-700 dark:text-blue-300',
-    badgeBg: 'bg-blue-50/80 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border-blue-200 dark:border-blue-800',
-    cardBorderHover: 'hover:border-blue-300/80 dark:hover:border-blue-800',
-  },
-  cat_recitations: {
-    topGradient: 'from-green-500/10 via-green-500/2 to-transparent dark:from-green-400/12 dark:via-green-400/2 to-transparent',
-    topBorder: 'via-green-500/40 dark:via-green-400/40',
-    glowBg: 'bg-green-500',
-    iconBg: 'bg-green-50 dark:bg-green-950/70',
-    iconBorder: 'border-green-200/80 dark:border-green-800/70',
-    iconColor: 'text-green-700 dark:text-green-300',
-    badgeBg: 'bg-green-50/80 dark:bg-green-950/60 text-green-800 dark:text-green-300 border-green-200 dark:border-green-800',
-    cardBorderHover: 'hover:border-green-400/80 dark:hover:border-green-800',
-  },
-};
-
-const DEFAULT_CATEGORY_THEME: CategoryTheme = {
-  topGradient: 'from-qtd-500/10 via-qtd-500/2 to-transparent dark:from-qtd-400/12 dark:via-qtd-400/2 to-transparent',
-  topBorder: 'via-qtd-500/40 dark:via-qtd-400/40',
-  glowBg: 'bg-qtd-500',
-  iconBg: 'bg-qtd-50 dark:bg-qtd-950/70',
-  iconBorder: 'border-qtd-200/80 dark:border-qtd-800/70',
-  iconColor: 'text-qtd-700 dark:text-qtd-300',
-  badgeBg: 'bg-qtd-50/80 dark:bg-qtd-950/60 text-qtd-800 dark:text-qtd-300 border-qtd-200 dark:border-qtd-800',
-  cardBorderHover: 'hover:border-qtd-300/80 dark:hover:border-qtd-800',
-};
-
 export const Catalog: React.FC = () => {
   const { t, i18n } = useTranslation('site');
   const en = i18n.language === 'en';
@@ -188,15 +81,14 @@ export const Catalog: React.FC = () => {
   const allResources = useMemo(() => mockRepo.getResources(), []);
   const query = useMemo(() => parseCatalogQuery(searchParams), [searchParams]);
   const { search: searchQuery, types: selectedTypes, licenses: selectedLicenseValues, publishers: selectedPublishers, domains, languages, hasApi, sort } = query;
+  const { category, subcategory, kinds } = query;
   // Back/Forward or a link changing ?search updates the box; typing replaces the entry so history is not flooded.
   const [searchDraft, setSearchDraft] = useState(searchQuery);
   useEffect(() => setSearchDraft(searchQuery), [searchQuery]);
   const updateQuery = (patch: Partial<CatalogQuery>, replace = false) =>
     setSearchParams(withQuery(searchParams, patch), { replace });
-  const [activeCategory, setActiveCategory] = useState<string>('cat_quran_sources');
   const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({});
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
-  const [isMobileTocOpen, setIsMobileTocOpen] = useState(false);
 
   // Dropdown states for toolbar filters
   const [isBadgeDropdownOpen, setIsBadgeDropdownOpen] = useState(false);
@@ -211,14 +103,16 @@ export const Catalog: React.FC = () => {
     selectedBadges,
     toggleBadge,
     selectedTech,
+    toggleTech,
     commercialOnly,
+    setCommercialOnly,
     resetFilters: resetStoreFilters,
     isCompact,
   } = useCatalogStore();
 
   const resetFilters = () => {
     resetStoreFilters();
-    updateQuery({ search: '', types: [], licenses: [], publishers: [], domains: [], riwayat: [], languages: [], hasApi: [], sort: 'relevance' });
+    updateQuery({ search: '', category: '', subcategory: '', kinds: [], types: [], licenses: [], publishers: [], domains: [], riwayat: [], languages: [], hasApi: [], sort: 'relevance' });
   };
   const publishers = useMemo(() => publisherOptions(allResources, en), [allResources, en]);
   const facets = useMemo(
@@ -227,12 +121,13 @@ export const Catalog: React.FC = () => {
       riwayat: riwayahOptions(allResources, en),
       languages: languageOptions(allResources, en),
       hasApi: hasApiOptions(allResources),
+      kinds: kindOptions(allResources, en),
     }),
     [allResources, en],
   );
   // The URL may hold short or whole-cell values from older links: match, count and tick boxes on the resolved names.
   const riwayat = useMemo(() => resolveRiwayat(query.riwayat, facets.riwayat.map((o) => o.key)), [query, facets]);
-  const facetCount = domains.length + riwayat.length + languages.length + hasApi.length;
+  const facetCount = kinds.length + domains.length + riwayat.length + languages.length + hasApi.length;
   // A license row counts once however many raw values it stores in the URL.
   const selectedLicenseRows = CC_LICENSE_ROWS.filter((row) => row.values.some((v) => selectedLicenseValues.includes(v))).length;
 
@@ -259,44 +154,22 @@ export const Catalog: React.FC = () => {
     };
   }, []);
 
-  // Drawer-specific filters count (Types, Licenses, Tech, Commercial)
-  const drawerFiltersCount = useMemo(() => {
-    return (
-      selectedTypes.length +
-      selectedLicenseRows +
-      selectedPublishers.length +
-      facetCount +
-      selectedTech.length +
-      (commercialOnly ? 1 : 0)
-    );
-  }, [selectedTypes, selectedLicenseRows, selectedPublishers, facetCount, selectedTech, commercialOnly]);
-
-  // Total active filters count (including toolbar dropdowns + drawer)
-  const activeFiltersCount = useMemo(() => {
-    return (
-      selectedTypes.length +
-      selectedLicenseRows +
-      selectedPublishers.length +
-      facetCount +
-      selectedAccess.length +
-      selectedBadges.length +
-      selectedTech.length +
-      (commercialOnly ? 1 : 0)
-    );
-  }, [
-    selectedTypes,
-    selectedLicenseRows,
-    selectedPublishers,
-    facetCount,
-    selectedAccess,
-    selectedBadges,
-    selectedTech,
-    commercialOnly,
-  ]);
+  // Active filters other than the tree selection
+  const activeFiltersCount =
+    selectedTypes.length +
+    selectedLicenseRows +
+    selectedPublishers.length +
+    facetCount +
+    selectedAccess.length +
+    selectedBadges.length +
+    selectedTech.length +
+    (commercialOnly ? 1 : 0);
+  const totalActive = activeFiltersCount + (category ? 1 : 0);
 
   // Comprehensive filter matching
-  const filteredResources = useMemo(() => {
-    const matched = allResources.filter((r) => {
+  // Everything except the tree selection, so the tree can count what each node would show.
+  const matched = useMemo(() => {
+    const list = allResources.filter((r) => {
       // 1. Text Search Query (Arabic-normalized, name + description in both languages)
       if (!matchesSearch(r, searchQuery)) return false;
 
@@ -315,8 +188,9 @@ export const Catalog: React.FC = () => {
         return false;
       }
 
-      // 3c. Sources-sheet facets
+      // 3c. Taxonomy type and Sources-sheet facets
       if (
+        !matchesFacet(kindKeys(r), kinds) ||
         !matchesFacet(domainKeys(r), domains) ||
         !matchesFacet(riwayahKeys(r), riwayat) ||
         !matchesFacet(languageKeys(r), languages) ||
@@ -350,7 +224,7 @@ export const Catalog: React.FC = () => {
 
       return true;
     });
-    return sortResources(matched, sort);
+    return sortResources(list, sort);
   }, [
     allResources,
     searchQuery,
@@ -358,6 +232,7 @@ export const Catalog: React.FC = () => {
     selectedTypes,
     selectedLicenseValues,
     selectedPublishers,
+    kinds,
     domains,
     riwayat,
     languages,
@@ -367,48 +242,89 @@ export const Catalog: React.FC = () => {
     selectedTech,
     commercialOnly,
   ]);
+  const filteredResources = useMemo(() => matched.filter((r) => matchesNode(r, category, subcategory)), [matched, category, subcategory]);
 
-  // Group resources by categories
-  const categorizedData = useMemo(() => {
-    return DEMO_CATEGORIES.map((cat) => {
-      const items = filteredResources.filter((r) => r.categories.includes(cat.id));
-      return {
-        category: cat,
-        items,
-        count: items.length,
-      };
-    }).filter((group) => group.count > 0);
-  }, [filteredResources]);
+  // Sections: the seven categories, or the subcategories of the chosen one. An empty node stays visible only when
+  // the catalog itself has nothing for it; nodes emptied by a search or filter are left out.
+  const narrowed = Boolean(searchQuery.trim()) || activeFiltersCount > 0;
+  const unclassifiedNode = { id: UNCLASSIFIED, name: t('taxonomy.unclassified'), icon: '', category: UNCLASSIFIED, subcategory: '' };
+  const parent = categoryById(category);
+  const nodes = parent
+    ? parent.subcategories
+        .filter((s) => !subcategory || s.id === subcategory)
+        .map((s) => ({ id: s.id, name: taxonomyName(s, en), icon: CATEGORY_ICONS[parent.id], category: parent.id, subcategory: s.id }))
+    : category === UNCLASSIFIED
+      ? [unclassifiedNode]
+      : [...CATEGORIES.map((c) => ({ id: c.id, name: taxonomyName(c, en), icon: CATEGORY_ICONS[c.id], category: c.id, subcategory: '' })), unclassifiedNode];
+  const sections = nodes
+    .map((node) => ({
+      ...node,
+      items: matched.filter((r) => matchesNode(r, node.category, node.subcategory)),
+      empty: !allResources.some((r) => matchesNode(r, node.category, node.subcategory)),
+    }))
+    .filter((s) => s.items.length > 0 || (s.id !== UNCLASSIFIED && s.empty && (!narrowed || s.id === subcategory)));
 
-  // Scroll-Spy with IntersectionObserver
+  const selectNode = (nextCategory: string, nextSubcategory: string) => {
+    updateQuery({ category: nextCategory, subcategory: nextSubcategory });
+    setIsFilterDrawerOpen(false);
+  };
+
+  // Active choices as removable chips
+  const without = (list: string[], values: string[]) => list.filter((v) => !values.includes(v));
+  const selectedSub = subcategoryById(subcategory);
+  const nodeLabel = selectedSub
+    ? `${taxonomyName(categoryOfSubcategory(subcategory)!, en)} / ${taxonomyName(selectedSub, en)}`
+    : parent
+      ? taxonomyName(parent, en)
+      : t('taxonomy.unclassified');
+  const chips: { key: string; label: string; remove: () => void }[] = [
+    ...(category ? [{ key: 'node', label: nodeLabel, remove: () => updateQuery({ category: '', subcategory: '' }) }] : []),
+    ...kinds.map((k) => ({ key: `kind-${k}`, label: taxonomyName(typeById(k)!, en), remove: () => updateQuery({ kinds: without(kinds, [k]) }) })),
+    ...selectedTypes.map((code) => {
+      const type = RESOURCE_TYPES.find((x) => x.code === code);
+      return { key: `type-${code}`, label: (en ? type?.name_en : type?.name_ar) ?? code, remove: () => updateQuery({ types: without(selectedTypes, [code]) }) };
+    }),
+    ...CC_LICENSE_ROWS.filter((row) => row.values.some((v) => selectedLicenseValues.includes(v))).map((row) => ({
+      key: `license-${row.id}`,
+      label: row.values[0],
+      remove: () => updateQuery({ licenses: without(selectedLicenseValues, row.values) }),
+    })),
+    ...selectedPublishers.map((key) => ({
+      key: `publisher-${key}`,
+      label: key === NO_PUBLISHER_VALUE ? t('filters.no_publisher') : publishers.find((x) => x.key === key)?.name ?? key,
+      remove: () => updateQuery({ publishers: without(selectedPublishers, [key]) }),
+    })),
+    ...domains.map((k) => ({ key: `domain-${k}`, label: facets.domains.find((o) => o.key === k)?.label ?? k, remove: () => updateQuery({ domains: without(domains, [k]) }) })),
+    ...riwayat.map((k) => ({ key: `riwayah-${k}`, label: facets.riwayat.find((o) => o.key === k)?.label ?? k, remove: () => updateQuery({ riwayat: without(riwayat, [k]) }) })),
+    ...languages.map((k) => ({ key: `language-${k}`, label: languageName(k, en), remove: () => updateQuery({ languages: without(languages, [k]) }) })),
+    ...hasApi.map((k) => ({ key: `api-${k}`, label: `${t('filters.has_api')}: ${t(`filters.api_${k}`)}`, remove: () => updateQuery({ hasApi: without(hasApi, [k]) }) })),
+    ...selectedAccess.map((k) => ({ key: `access-${k}`, label: t(`catalog.access_${k}`), remove: () => toggleAccess(k) })),
+    ...selectedBadges.map((k) => ({ key: `badge-${k}`, label: t(`catalog.badge_${k}`), remove: () => toggleBadge(k) })),
+    ...selectedTech.map((k) => ({ key: `tech-${k}`, label: k, remove: () => toggleTech(k) })),
+    ...(commercialOnly ? [{ key: 'commercial', label: t('filters.commercial'), remove: () => setCommercialOnly(false) }] : []),
+  ];
+
+  // Old section links (#section-cat_tafsir) and the home figures' links (#filter-languages).
+  const { hash } = useLocation();
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined' || categorizedData.length === 0) return;
-
-    const observerCallback: IntersectionObserverCallback = (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = entry.target.id.replace('section-', '');
-          setActiveCategory(id);
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(observerCallback, {
-      rootMargin: '-140px 0px -50% 0px',
-      threshold: 0,
-    });
-
-    categorizedData.forEach((group) => {
-      const el = document.getElementById(`section-${group.category.id}`);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, [categorizedData]);
+    if (hash.startsWith('#section-')) {
+      const next = new URLSearchParams(searchParams);
+      next.set('category', hash.slice('#section-'.length));
+      setSearchParams(withQuery(next, {}), { replace: true });
+    }
+    if (!hash.startsWith('#filter-')) return;
+    if (!window.matchMedia?.('(min-width: 1024px)').matches) setIsFilterDrawerOpen(true);
+    const timer = window.setTimeout(() => {
+      const groups = document.querySelectorAll<HTMLElement>(`[data-facet="${hash.slice('#filter-'.length)}"]`);
+      groups[groups.length - 1]?.scrollIntoView?.({ block: 'nearest' }); // the drawer's copy when it is open
+    }, 100);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hash]);
 
   // Lock body scroll when drawer is open
   useEffect(() => {
-    if (isFilterDrawerOpen || isMobileTocOpen) {
+    if (isFilterDrawerOpen) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
@@ -416,7 +332,7 @@ export const Catalog: React.FC = () => {
     return () => {
       document.body.style.overflow = '';
     };
-  }, [isFilterDrawerOpen, isMobileTocOpen]);
+  }, [isFilterDrawerOpen]);
 
   const toggleCategoryExpand = (catId: string) => {
     setExpandedCategories((prev) => ({
@@ -425,33 +341,18 @@ export const Catalog: React.FC = () => {
     }));
   };
 
-  const scrollToSection = (id: string) => {
-    setActiveCategory(id);
-    setIsMobileTocOpen(false);
-    const element = document.getElementById(`section-${id}`);
-    if (element) {
-      const offset = 148;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      });
-    }
-  };
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const tree = <TaxonomyTree list={matched} category={category} subcategory={subcategory} onSelect={selectNode} />;
+  const filters = <ResourceFilters className="lg:w-full" url={{ query: { ...query, riwayat }, onChange: updateQuery, publishers, ...facets }} />;
 
   return (
     <div className="max-w-container mx-auto px-4 sm:px-6 py-6 w-full text-start">
       {/* Breadcrumb & Page Header */}
       <div className="mb-6 space-y-2">
-        <div className="flex items-center gap-2 text-xs text-fg-subtle mb-3">
+        <div className="flex items-center gap-2 text-sm text-fg-subtle mb-3">
           <Link to="/" className="hover:text-qtd-700 transition-colors">
             {t('catalog.home')}
           </Link>
@@ -462,7 +363,7 @@ export const Catalog: React.FC = () => {
         <h1 className="text-2xl sm:text-3xl font-bold text-fg">
           {t('catalog.title')}
         </h1>
-        <p className="text-xs sm:text-sm text-fg-subtle mt-1">
+        <p className="text-base text-fg-subtle mt-1">
           {t(trustCopy('catalog.subtitle'))}
         </p>
 
@@ -486,7 +387,7 @@ export const Catalog: React.FC = () => {
             }}
             placeholder={t('catalog.search_placeholder')}
             aria-label={t('catalog.search_aria')}
-            className="w-full ps-9 pe-8 py-2 rounded-xl border border-border bg-subtle/50 text-xs sm:text-sm placeholder:text-fg-subtle focus:outline-none focus:border-qtd-500 focus:bg-canvas transition-all"
+            className="w-full ps-9 pe-8 py-2 rounded-xl border border-border bg-subtle/50 text-sm placeholder:text-fg-subtle focus:outline-none focus:border-qtd-500 focus:bg-canvas transition-all"
           />
           {searchDraft && (
             <button
@@ -501,50 +402,51 @@ export const Catalog: React.FC = () => {
         </div>
 
         {/* Filter Trigger Buttons & Results Counter (All on the same line) */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <div className="relative flex flex-wrap items-center gap-2 sm:gap-2.5">
           {/* Active Filter Indicator Tag (Reset All) */}
-          {activeFiltersCount > 0 && (
+          {totalActive > 0 && (
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-qtd-50 dark:bg-qtd-950/80 border border-qtd-200 dark:border-qtd-800 text-qtd-700 dark:text-qtd-300 text-xs font-semibold hover:bg-qtd-100 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-qtd-50 dark:bg-qtd-950/80 border border-qtd-200 dark:border-qtd-800 text-qtd-700 dark:text-qtd-300 text-sm font-semibold hover:bg-qtd-100 transition-colors cursor-pointer"
               title={t('catalog.clear_all_filters')}
             >
               <RotateCcw className="w-3 h-3" />
-              <span>{t('catalog.reset_count', { count: activeFiltersCount })}</span>
+              <span>{t('catalog.reset_count', { count: totalActive })}</span>
             </button>
           )}
 
-          {/* Advanced Filter Button */}
+          {/* Phones: one drawer holds the tree and the filters (the desktop sidebar) */}
           <button
             type="button"
             onClick={() => setIsFilterDrawerOpen(true)}
-            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
-              drawerFiltersCount > 0
+            className={`lg:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm font-semibold transition-all cursor-pointer ${
+              totalActive > 0
                 ? 'border-qtd-500 bg-qtd-600 text-white shadow-xs hover:bg-qtd-700'
                 : 'border-border bg-canvas hover:bg-subtle text-fg hover:border-qtd-300'
             }`}
             title={t('catalog.open_filters')}
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
-            <span>{t('catalog.advanced_filters')}</span>
-            {drawerFiltersCount > 0 && (
-              <span className="w-4 h-4 rounded-full bg-white text-qtd-700 text-[10px] font-mono flex items-center justify-center font-bold">
-                {drawerFiltersCount}
+            <span>{t('taxonomy.filters')}</span>
+            {totalActive > 0 && (
+              <span className="w-4 h-4 rounded-full bg-white text-qtd-700 text-xs font-mono flex items-center justify-center font-bold">
+                {totalActive}
               </span>
             )}
           </button>
 
           {/* 1. قائمة منسدلة: شارة إتقان */}
           {showTrustSignals() && (<>
-          <div className="relative" ref={badgeDropdownRef}>
+          {/* Below md the popovers hang from the toolbar row, a button mid-row would push them off screen */}
+          <div className="md:relative" ref={badgeDropdownRef}>
             <button
               type="button"
               onClick={() => {
                 setIsBadgeDropdownOpen((prev) => !prev);
                 setIsAccessDropdownOpen(false);
               }}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-sm font-semibold transition-all cursor-pointer ${
                 selectedBadges.length > 0
                   ? 'border-qtd-500 bg-qtd-50 dark:bg-qtd-950/70 text-qtd-800 dark:text-qtd-200 font-bold shadow-2xs'
                   : 'border-border bg-canvas hover:bg-subtle text-fg hover:border-qtd-300'
@@ -554,7 +456,7 @@ export const Catalog: React.FC = () => {
               <ShieldCheck className="w-3.5 h-3.5 text-qtd-600" />
               <span>{t('catalog.badge')}</span>
               {selectedBadges.length > 0 && (
-                <span className="w-4 h-4 rounded-full bg-qtd-700 text-white text-[10px] font-mono flex items-center justify-center font-bold">
+                <span className="w-4 h-4 rounded-full bg-qtd-700 text-white text-xs font-mono flex items-center justify-center font-bold">
                   {selectedBadges.length}
                 </span>
               )}
@@ -567,16 +469,16 @@ export const Catalog: React.FC = () => {
 
             {/* Badge Dropdown Popover */}
             {isBadgeDropdownOpen && (
-              <div className="absolute start-0 top-full mt-2 w-56 z-50 rounded-2xl border border-border bg-canvas shadow-xl p-2.5 animate-in fade-in zoom-in-95 duration-150">
+              <div className="absolute start-0 md:top-full mt-2 w-56 z-50 rounded-2xl border border-border bg-canvas shadow-xl p-2.5 animate-in fade-in zoom-in-95 duration-150">
                 <div className="flex items-center justify-between pb-2 mb-1.5 border-b border-border-subtle px-1">
-                  <span className="text-[11px] font-bold text-fg-subtle">{t('catalog.badge_dropdown')}</span>
+                  <span className="text-sm font-bold text-fg-subtle">{t('catalog.badge_dropdown')}</span>
                   {selectedBadges.length > 0 && (
                     <button
                       type="button"
                       onClick={() => {
                         selectedBadges.forEach((b) => toggleBadge(b));
                       }}
-                      className="text-[10px] text-qtd-700 dark:text-qtd-300 hover:underline cursor-pointer font-medium"
+                      className="text-sm text-qtd-700 dark:text-qtd-300 hover:underline cursor-pointer font-medium"
                     >
                       {t('catalog.clear_selection')}
                     </button>
@@ -592,7 +494,7 @@ export const Catalog: React.FC = () => {
                         key={opt.id}
                         type="button"
                         onClick={() => toggleBadge(opt.id)}
-                        className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs transition-colors cursor-pointer text-start ${
+                        className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-sm transition-colors cursor-pointer text-start ${
                           isChecked
                             ? 'bg-qtd-50 dark:bg-qtd-950/60 text-qtd-800 dark:text-qtd-200 font-semibold'
                             : 'hover:bg-subtle text-fg'
@@ -620,14 +522,14 @@ export const Catalog: React.FC = () => {
           </div>
 
           {/* 2. قائمة منسدلة: مستوى الوصول */}
-          <div className="relative" ref={accessDropdownRef}>
+          <div className="md:relative" ref={accessDropdownRef}>
             <button
               type="button"
               onClick={() => {
                 setIsAccessDropdownOpen((prev) => !prev);
                 setIsBadgeDropdownOpen(false);
               }}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-sm font-semibold transition-all cursor-pointer ${
                 selectedAccess.length > 0
                   ? 'border-qtd-500 bg-qtd-50 dark:bg-qtd-950/70 text-qtd-800 dark:text-qtd-200 font-bold shadow-2xs'
                   : 'border-border bg-canvas hover:bg-subtle text-fg hover:border-qtd-300'
@@ -637,7 +539,7 @@ export const Catalog: React.FC = () => {
               <Unlock className="w-3.5 h-3.5 text-qtd-600" />
               <span>{t('catalog.access')}</span>
               {selectedAccess.length > 0 && (
-                <span className="w-4 h-4 rounded-full bg-qtd-700 text-white text-[10px] font-mono flex items-center justify-center font-bold">
+                <span className="w-4 h-4 rounded-full bg-qtd-700 text-white text-xs font-mono flex items-center justify-center font-bold">
                   {selectedAccess.length}
                 </span>
               )}
@@ -650,16 +552,16 @@ export const Catalog: React.FC = () => {
 
             {/* Access Dropdown Popover */}
             {isAccessDropdownOpen && (
-              <div className="absolute start-0 top-full mt-2 w-64 z-50 rounded-2xl border border-border bg-canvas shadow-xl p-2.5 animate-in fade-in zoom-in-95 duration-150">
+              <div className="absolute start-0 md:top-full mt-2 w-64 z-50 rounded-2xl border border-border bg-canvas shadow-xl p-2.5 animate-in fade-in zoom-in-95 duration-150">
                 <div className="flex items-center justify-between pb-2 mb-1.5 border-b border-border-subtle px-1">
-                  <span className="text-[11px] font-bold text-fg-subtle">{t('catalog.access_dropdown')}</span>
+                  <span className="text-sm font-bold text-fg-subtle">{t('catalog.access_dropdown')}</span>
                   {selectedAccess.length > 0 && (
                     <button
                       type="button"
                       onClick={() => {
                         selectedAccess.forEach((a) => toggleAccess(a));
                       }}
-                      className="text-[10px] text-qtd-700 dark:text-qtd-300 hover:underline cursor-pointer font-medium"
+                      className="text-sm text-qtd-700 dark:text-qtd-300 hover:underline cursor-pointer font-medium"
                     >
                       {t('catalog.clear_selection')}
                     </button>
@@ -675,7 +577,7 @@ export const Catalog: React.FC = () => {
                         key={opt.id}
                         type="button"
                         onClick={() => toggleAccess(opt.id)}
-                        className={`w-full flex items-start justify-between p-2 rounded-xl text-xs transition-colors cursor-pointer text-start ${
+                        className={`w-full flex items-start justify-between p-2 rounded-xl text-sm transition-colors cursor-pointer text-start ${
                           isChecked
                             ? 'bg-qtd-50 dark:bg-qtd-950/60 text-qtd-800 dark:text-qtd-200 font-semibold'
                             : 'hover:bg-subtle text-fg'
@@ -685,7 +587,7 @@ export const Catalog: React.FC = () => {
                           <Icon className="w-3.5 h-3.5 text-qtd-600 mt-0.5 shrink-0" />
                           <div>
                             <div className="font-semibold text-fg">{t(`catalog.access_${opt.id}`)}</div>
-                            <div className="text-[10px] text-fg-subtle">{t(`catalog.access_${opt.id}_desc`)}</div>
+                            <div className="text-sm text-fg-subtle">{t(`catalog.access_${opt.id}_desc`)}</div>
                           </div>
                         </div>
                         <div
@@ -706,22 +608,12 @@ export const Catalog: React.FC = () => {
           </div>
           </>)}
 
-          {/* Quick Mobile Sections Menu Trigger */}
-          <button
-            type="button"
-            onClick={() => setIsMobileTocOpen(true)}
-            className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-border bg-canvas text-xs font-semibold hover:bg-subtle text-fg cursor-pointer"
-          >
-            <Bookmark className="w-3.5 h-3.5 text-qtd-600" />
-            <span>{t('catalog.toc')}</span>
-          </button>
-
           <div className="relative flex items-center">
             <select
               value={sort}
               onChange={(e) => updateQuery({ sort: e.target.value as SortOption })}
               aria-label={t('catalog.sort_aria')}
-              className="appearance-none ps-3 pe-8 py-2 rounded-xl border border-border bg-canvas text-xs font-semibold text-fg hover:border-qtd-300 focus:outline-none focus:border-qtd-500 cursor-pointer"
+              className="appearance-none ps-3 pe-8 py-2 rounded-xl border border-border bg-canvas text-sm font-semibold text-fg hover:border-qtd-300 focus:outline-none focus:border-qtd-500 cursor-pointer"
             >
               {SORT_OPTIONS.map((o) => (
                 <option key={o} value={o}>
@@ -741,77 +633,41 @@ export const Catalog: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Grid: Floating Sticky TOC (Right) + Categorized Sections (Left) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative">
-        {/* Right Column: Floating Sticky TOC Index (3 Cols on Desktop) */}
-        <aside className="hidden lg:block lg:col-span-3 sticky top-36 z-20 space-y-4">
-          <div className="rounded-2xl border border-border bg-canvas/90 backdrop-blur-md p-3.5 shadow-xs">
-            <div className="flex items-center justify-between pb-3 mb-2 border-b border-border-subtle">
-              <span className="text-xs font-bold text-fg flex items-center gap-2">
-                <Bookmark className="w-3.5 h-3.5 text-qtd-600" />
-                <span>{t('catalog.sections_toc')}</span>
-              </span>
-              <span className="text-[10px] font-mono text-fg-subtle">
-                {t('catalog.sections_count', { count: categorizedData.length })}
-              </span>
-            </div>
-
-            <nav className="space-y-1">
-              {categorizedData.map((group) => {
-                const Icon = CATEGORY_ICONS[group.category.id] || Layers;
-                const theme = CATEGORY_THEMES[group.category.id] || DEFAULT_CATEGORY_THEME;
-                const isActive = activeCategory === group.category.id;
-
-                return (
-                  <button
-                    key={group.category.id}
-                    type="button"
-                    onClick={() => scrollToSection(group.category.id)}
-                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all text-start cursor-pointer group ${
-                      isActive
-                        ? 'bg-qtd-700 text-white font-bold shadow-xs'
-                        : 'text-fg-muted hover:text-fg hover:bg-subtle'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <Icon
-                        className={`w-3.5 h-3.5 shrink-0 transition-colors ${
-                          isActive ? 'text-white' : theme.iconColor
-                        }`}
-                      />
-                      <span className="truncate">{en ? group.category.name_en : group.category.name_ar}</span>
-                    </div>
-
-                    <span
-                      className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full shrink-0 transition-colors ${
-                        isActive
-                          ? 'bg-white/20 text-white'
-                          : 'bg-subtle text-fg-subtle group-hover:bg-muted'
-                      }`}
-                    >
-                      {group.count}
-                    </span>
-                  </button>
-                );
-              })}
-            </nav>
-
-            <div className="mt-4 pt-3 border-t border-border-subtle">
+      {chips.length > 0 && (
+        <ul className="-mt-4 mb-6 flex flex-wrap gap-2">
+          {chips.map((chip) => (
+            <li key={chip.key} className="max-w-full">
               <button
                 type="button"
-                onClick={scrollToTop}
-                className="w-full py-1.5 text-center text-[11px] font-semibold text-fg-subtle hover:text-qtd-700 transition-colors flex items-center justify-center gap-1 cursor-pointer"
+                onClick={chip.remove}
+                aria-label={t('taxonomy.remove_filter', { name: chip.label })}
+                className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-qtd-200 dark:border-qtd-800 bg-qtd-50 dark:bg-qtd-950/60 px-3 py-1.5 text-sm text-qtd-800 dark:text-qtd-200 cursor-pointer text-start"
               >
-                <ArrowUp className="w-3 h-3" />
-                <span>{t('catalog.back_to_top')}</span>
+                <span className="min-w-0 break-words">{chip.label}</span>
+                <X className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </button>
-            </div>
-          </div>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative">
+        {/* Desktop sidebar: the category tree, then the filters */}
+        <aside className="hidden lg:block lg:col-span-3 sticky top-36 z-20 max-h-[calc(100vh-10rem)] overflow-y-auto space-y-4">
+          {tree}
+          {filters}
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="w-full py-1.5 text-sm font-semibold text-fg-subtle hover:text-qtd-700 flex items-center justify-center gap-1 cursor-pointer"
+          >
+            <ArrowUp className="w-3 h-3" />
+            <span>{t('catalog.back_to_top')}</span>
+          </button>
         </aside>
 
-        {/* Left Column: Categorized Sections with Rich Hero Styling (9 Cols on Desktop) */}
         <div className="lg:col-span-9 space-y-10 min-w-0">
-          {categorizedData.length === 0 ? (
+          {sections.length === 0 ? (
             <div className="text-center py-20 bg-canvas rounded-3xl border border-dashed border-border p-8 space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-subtle flex items-center justify-center mx-auto text-fg-subtle">
                 <Search className="w-6 h-6" />
@@ -819,93 +675,63 @@ export const Catalog: React.FC = () => {
               <h3 className="text-base font-bold text-fg">
                 {searchQuery.trim() ? t('catalog.no_results_for', { query: searchQuery.trim() }) : t('catalog.no_results')}
               </h3>
-              <p className="text-xs text-fg-muted max-w-md mx-auto leading-relaxed">
+              <p className="text-base text-fg-muted max-w-md mx-auto leading-relaxed">
                 {t('catalog.no_results_hint')}
               </p>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-qtd-700 text-white text-xs font-bold hover:bg-qtd-800 transition-colors cursor-pointer mt-2"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-qtd-700 text-white text-sm font-bold hover:bg-qtd-800 transition-colors cursor-pointer mt-2"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>{t('catalog.reset_all')}</span>
               </button>
             </div>
           ) : (
-            categorizedData.map((group) => {
-              const Icon = CATEGORY_ICONS[group.category.id] || Layers;
-              const theme = CATEGORY_THEMES[group.category.id] || DEFAULT_CATEGORY_THEME;
-              const isCollapsed = expandedCategories[group.category.id] === true;
+            sections.map((section) => {
+              const isCollapsed = expandedCategories[section.id] === true;
 
               return (
                 <section
-                  key={group.category.id}
-                  id={`section-${group.category.id}`}
-                  className="rounded-3xl border border-border bg-canvas shadow-xs overflow-hidden transition-all duration-200 hover:shadow-sm"
+                  key={section.id}
+                  id={`section-${section.id}`}
+                  className="rounded-3xl border border-border bg-canvas shadow-xs overflow-hidden"
                 >
-                  {/* Category Header Hero Banner with Dynamic Gradient and Glow */}
-                  <div
-                    className={`relative p-5 sm:p-6 border-b border-border/80 bg-gradient-to-b ${theme.topGradient} transition-colors`}
-                  >
-                    {/* Glowing highlight indicator */}
-                    <div
-                      className={`absolute top-0 start-0 end-0 h-[2px] bg-gradient-to-r from-transparent ${theme.topBorder} to-transparent`}
-                    />
-
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                      {/* Left: Icon, Category Name, Tagline & Description */}
-                      <div className="flex items-start gap-3.5 min-w-0">
-                        <div
-                          className={`w-11 h-11 rounded-2xl border ${theme.iconBorder} ${theme.iconBg} flex items-center justify-center shrink-0 shadow-2xs mt-0.5`}
-                        >
-                          <Icon className={`w-5 h-5 ${theme.iconColor}`} />
-                        </div>
-
-                        <div className="space-y-1 min-w-0">
-                          <div className="flex items-center gap-2.5 flex-wrap">
-                            <h2 className="text-base sm:text-lg font-extrabold text-fg tracking-tight">
-                              {en ? group.category.name_en : group.category.name_ar}
-                            </h2>
-                            {!en && (
-                              <span className="text-xs font-mono text-fg-subtle">
-                                ({group.category.name_en})
-                              </span>
-                            )}
-                            <span
-                              className={`text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full border ${theme.badgeBg}`}
-                            >
-                              {t('catalog.resources_count', { count: group.count })}
-                            </span>
-                          </div>
-
-                          <p className="text-xs text-fg-muted leading-relaxed line-clamp-2">
-                            {en ? t(`catalog.cat_desc.${group.category.id}`, { defaultValue: group.category.description_ar }) : group.category.description_ar}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Right: Toggle Collapse Button */}
-                      <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                        <button
-                          type="button"
-                          onClick={() => toggleCategoryExpand(group.category.id)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border/80 bg-canvas/80 hover:bg-subtle text-xs font-semibold text-fg transition-colors cursor-pointer shadow-2xs"
-                          title={isCollapsed ? t('catalog.expand_title') : t('catalog.collapse_title')}
-                        >
-                          <span>{isCollapsed ? t('catalog.expand') : t('catalog.collapse')}</span>
-                          {isCollapsed ? (
-                            <ChevronDown className="w-3.5 h-3.5 text-fg-subtle" />
-                          ) : (
-                            <ChevronUp className="w-3.5 h-3.5 text-fg-subtle" />
-                          )}
-                        </button>
-                      </div>
+                  <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-6 border-b border-border/80 bg-gradient-to-b from-qtd-500/10 to-transparent">
+                    <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+                      {section.icon && <span aria-hidden="true" className="text-2xl">{section.icon}</span>}
+                      <h2 className="text-base sm:text-lg font-extrabold text-fg tracking-tight">{section.name}</h2>
+                      <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full border border-border-subtle bg-subtle text-fg-muted">
+                        {t('catalog.resources_count', { count: section.items.length })}
+                      </span>
                     </div>
+                    {!section.empty && (
+                      <button
+                        type="button"
+                        onClick={() => toggleCategoryExpand(section.id)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border/80 bg-canvas/80 hover:bg-subtle text-sm font-semibold text-fg transition-colors cursor-pointer"
+                        title={isCollapsed ? t('catalog.expand_title') : t('catalog.collapse_title')}
+                      >
+                        <span>{isCollapsed ? t('catalog.expand') : t('catalog.collapse')}</span>
+                        {isCollapsed ? (
+                          <ChevronDown className="w-3.5 h-3.5 text-fg-subtle" />
+                        ) : (
+                          <ChevronUp className="w-3.5 h-3.5 text-fg-subtle" />
+                        )}
+                      </button>
+                    )}
                   </div>
 
-                  {/* Category Resources Grid (Collapsible) */}
-                  {!isCollapsed && (
-                    <div className="p-5 sm:p-6 bg-canvas">
+                  {section.empty ? (
+                    <div className="p-6 text-center space-y-2">
+                      <h3 className="text-base font-bold text-fg">{t('taxonomy.empty_title')}</h3>
+                      <p className="text-base text-fg-muted max-w-md mx-auto">{t('taxonomy.empty_line')}</p>
+                      <Link to="/contact" className="inline-block rounded-xl border border-qtd-500 px-4 py-2 text-sm font-bold text-qtd-700 dark:text-qtd-300 hover:bg-subtle">
+                        {t('taxonomy.suggest')}
+                      </Link>
+                    </div>
+                  ) : !isCollapsed && (
+                    <div className="p-4 sm:p-6 bg-canvas">
                       <div
                         className={`grid gap-4 sm:gap-5 ${
                           isCompact
@@ -913,10 +739,9 @@ export const Catalog: React.FC = () => {
                             : 'grid-cols-1 md:grid-cols-2'
                         }`}
                       >
-                        {group.items.map((resource: Resource) => (
-                          <div key={resource.id} className="transition-all duration-200">
+                        {section.items.map((resource: Resource) => (
+                          <div key={resource.id} className="min-w-0 transition-all duration-200">
                             <ResourceCard
-                              key={resource.id}
                               resource={resource}
                               viewMode="grid"
                               isCompact={isCompact}
@@ -944,11 +769,11 @@ export const Catalog: React.FC = () => {
             aria-hidden="true"
           />
 
-          <div className="relative w-full max-w-md bg-canvas border-s border-border shadow-2xl h-full flex flex-col z-10 animate-in slide-in-from-right duration-200 text-start">
+          <div role="dialog" aria-modal="true" aria-label={t('taxonomy.filters')} className="relative w-full max-w-md bg-canvas border-s border-border shadow-2xl h-full flex flex-col z-10 animate-in slide-in-from-right duration-200 text-start">
             <div className="p-5 border-b border-border flex items-center justify-between bg-subtle/30">
               <div className="flex items-center gap-2">
                 <SlidersHorizontal className="w-4 h-4 text-qtd-600" />
-                <h3 className="text-sm font-bold text-fg">{t('catalog.drawer_title')}</h3>
+                <h3 className="text-sm font-bold text-fg">{t('taxonomy.filters')}</h3>
               </div>
               <button
                 type="button"
@@ -959,15 +784,16 @@ export const Catalog: React.FC = () => {
               </button>
             </div>
 
-            <div className="p-5 overflow-y-auto flex-1">
-              <ResourceFilters className="lg:w-full" url={{ query: { ...query, riwayat }, onChange: updateQuery, publishers, ...facets }} />
+            <div className="p-4 overflow-y-auto flex-1 space-y-4">
+              {tree}
+              {filters}
             </div>
 
             <div className="p-4 border-t border-border bg-subtle/30 flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={resetFilters}
-                className="px-4 py-2 text-xs font-semibold text-fg-subtle hover:text-fg hover:underline cursor-pointer"
+                className="px-4 py-2 text-sm font-semibold text-fg-subtle hover:text-fg hover:underline cursor-pointer"
               >
                 {t('catalog.reset')}
               </button>
@@ -975,7 +801,7 @@ export const Catalog: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsFilterDrawerOpen(false)}
-                className="px-5 py-2 rounded-xl bg-qtd-700 hover:bg-qtd-800 text-white text-xs font-bold transition-colors cursor-pointer shadow-xs"
+                className="px-5 py-2 rounded-xl bg-qtd-700 hover:bg-qtd-800 text-white text-sm font-bold transition-colors cursor-pointer shadow-xs"
               >
                 {t('catalog.apply_filters', { count: filteredResources.length })}
               </button>
@@ -984,60 +810,6 @@ export const Catalog: React.FC = () => {
         </div>
       )}
 
-      {/* Mobile Floating TOC Bottom Sheet */}
-      {isMobileTocOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex flex-col justify-end">
-          <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs animate-fade-in"
-            onClick={() => setIsMobileTocOpen(false)}
-            aria-hidden="true"
-          />
-          <div className="fixed inset-x-0 bottom-0 bg-canvas rounded-t-3xl border-t border-border p-5 max-h-[75vh] flex flex-col shadow-2xl animate-in slide-in-from-bottom duration-200">
-            <div className="flex items-center justify-between pb-3 border-b border-border">
-              <div className="flex items-center gap-2">
-                <Bookmark className="w-4 h-4 text-qtd-600" />
-                <h3 className="text-sm font-bold text-fg">{t('catalog.quick_toc')}</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsMobileTocOpen(false)}
-                className="p-1 rounded-lg text-fg-subtle hover:text-fg"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="py-3 space-y-1 overflow-y-auto flex-1">
-              {categorizedData.map((group) => {
-                const Icon = CATEGORY_ICONS[group.category.id] || Layers;
-                const theme = CATEGORY_THEMES[group.category.id] || DEFAULT_CATEGORY_THEME;
-                const isActive = activeCategory === group.category.id;
-
-                return (
-                  <button
-                    key={group.category.id}
-                    type="button"
-                    onClick={() => scrollToSection(group.category.id)}
-                    className={`w-full flex items-center justify-between p-3 rounded-xl text-xs font-medium cursor-pointer ${
-                      isActive
-                        ? 'bg-qtd-700 text-white font-bold'
-                        : 'bg-subtle/50 text-fg hover:bg-subtle'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <Icon className={`w-4 h-4 ${isActive ? 'text-white' : theme.iconColor}`} />
-                      <span>{en ? group.category.name_en : group.category.name_ar}</span>
-                    </div>
-                    <span className={`text-2xs font-mono px-2 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-muted text-fg-subtle'}`}>
-                      {t('catalog.resources_count', { count: group.count })}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

@@ -3,12 +3,16 @@ name: Frontend tests
 on:
   push:
     branches: [main, beta]
-    paths-ignore:
-      - 'payload-backend/**'
+    paths:
+      - '**'
+      - '!payload-backend/**'
+      - 'payload-backend/src/lib/taxonomy.json' # imported by src/lib/taxonomy.ts
   pull_request:
     branches: [main, beta]
-    paths-ignore:
-      - 'payload-backend/**'
+    paths:
+      - '**'
+      - '!payload-backend/**'
+      - 'payload-backend/src/lib/taxonomy.json' # imported by src/lib/taxonomy.ts
 
 jobs:
   test:

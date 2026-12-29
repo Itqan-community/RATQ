@@ -174,13 +174,13 @@ export const RoadmapPage: React.FC = () => {
                 <h3 className="text-xl font-bold text-fg mb-2">
                   {isAr ? item.title_ar : item.title_en}
                 </h3>
-                <p className="text-fg-muted text-sm leading-relaxed mb-6">
+                <p className="text-fg-muted text-base leading-relaxed mb-6">
                   {isAr ? item.desc_ar : item.desc_en}
                 </p>
               </div>
 
               <div className="pt-4 border-t border-border flex items-center justify-between">
-                <span className="text-xs text-fg-subtle capitalize">
+                <span className="text-sm text-fg-subtle capitalize">
                   {isAr ? `الفئة: ${item.category}` : `Category: ${item.category}`}
                 </span>
                 <Button
@@ -191,7 +191,7 @@ export const RoadmapPage: React.FC = () => {
                 >
                   <ThumbsUp className={`w-3.5 h-3.5 ${hasVoted ? 'fill-current' : ''}`} />
                   <span>{currentVotes}</span>
-                  <span className="text-xs">{isAr ? 'تأييد' : 'Votes'}</span>
+                  <span className="text-sm">{isAr ? 'تأييد' : 'Votes'}</span>
                 </Button>
               </div>
             </Card>

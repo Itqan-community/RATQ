@@ -121,14 +121,14 @@ const ROADMAP_STAGES: StageDefinition[] = [
     title: 'متون ومصادر المصحف الشريف والتراخيص المعتمدة',
     badge: 'المتون والنصوص',
     icon: BookOpen,
-    filter: (r) => r.categories.includes('cat_quran_sources') || r.resource_type === 'mushaf',
+    filter: (r) => ['page-layouts', 'page-images', 'scripts-qiraat'].includes(r.taxonomy?.subcategory ?? '') || r.resource_type === 'mushaf',
   },
   {
     number: 2,
     title: 'الخطوط الحاسوبية واليونيكود والتيبوغرافيا المصحفية',
     badge: 'الخطوط والضبط',
     icon: Type,
-    filter: (r) => r.categories.includes('cat_fonts') || r.resource_type === 'font',
+    filter: (r) => r.taxonomy?.subcategory === 'fonts-typography' || r.resource_type === 'font',
   },
   {
     number: 3,
@@ -136,9 +136,9 @@ const ROADMAP_STAGES: StageDefinition[] = [
     badge: 'التفاسير والترجمات',
     icon: Library,
     filter: (r) =>
-      r.categories.includes('cat_tafsir') ||
+      r.taxonomy?.subcategory === 'tafsir' ||
       r.resource_type === 'tafsir' ||
-      r.categories.includes('cat_translations') ||
+      r.taxonomy?.subcategory === 'translations' ||
       r.resource_type === 'translation',
   },
   {
@@ -147,7 +147,7 @@ const ROADMAP_STAGES: StageDefinition[] = [
     badge: 'الحزم والمكتبات',
     icon: Code2,
     filter: (r) =>
-      r.categories.includes('cat_dev') ||
+      r.taxonomy?.type === 'library' ||
       ['library', 'sdk', 'tool', 'api'].includes(r.resource_type),
   },
   {
@@ -156,7 +156,7 @@ const ROADMAP_STAGES: StageDefinition[] = [
     badge: 'الصوتيات والقراءات',
     icon: Headphones,
     filter: (r) =>
-      r.categories.includes('cat_recitations') ||
+      r.taxonomy?.category === 'recitation' ||
       ['recitation', 'audio', 'tajweed'].includes(r.resource_type),
   },
   {
@@ -164,7 +164,7 @@ const ROADMAP_STAGES: StageDefinition[] = [
     title: 'مجموعات البيانات والذكاء الاصطناعي ومعايير إتقان',
     badge: 'البيانات والذكاء الاصطناعي',
     icon: Cpu,
-    filter: (r) => r.categories.includes('cat_datasets') || r.resource_type === 'dataset',
+    filter: (r) => r.taxonomy?.type === 'dataset' || r.resource_type === 'dataset',
   },
 ];
 
@@ -344,7 +344,7 @@ const RoadmapStageSection: React.FC<RoadmapStageProps> = ({
                   onClick={() => onSelectResource(res)}
                   onMouseEnter={() => setHoveredCardId(res.id)}
                   onMouseLeave={() => setHoveredCardId(null)}
-                  className={`px-3.5 py-2.5 min-h-[46px] rounded-xl border transition-all cursor-pointer select-none text-start text-xs font-bold leading-snug flex items-center justify-between gap-2 shadow-2xs group relative ${
+                  className={`px-3.5 py-2.5 min-h-[46px] rounded-xl border transition-all cursor-pointer select-none text-start text-sm font-bold leading-snug flex items-center justify-between gap-2 shadow-2xs group relative ${
                     matched
                       ? 'border-qtd-600 bg-qtd-50 dark:bg-qtd-950 text-qtd-900 dark:text-qtd-100 ring-2 ring-qtd-500/40'
                       : dimmed
@@ -365,7 +365,7 @@ const RoadmapStageSection: React.FC<RoadmapStageProps> = ({
                       className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 flex flex-col items-center z-50 pointer-events-none whitespace-nowrap opacity-0 group-hover:opacity-100 transition-none"
                       role="tooltip"
                     >
-                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-950/95 dark:bg-emerald-900/95 text-white text-[11px] font-semibold shadow-md border border-emerald-700/60 backdrop-blur-xs">
+                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-950/95 dark:bg-emerald-900/95 text-white text-sm font-semibold shadow-md border border-emerald-700/60 backdrop-blur-xs">
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                         <span>ناشر ومورد معتمد</span>
                       </div>
@@ -419,7 +419,7 @@ const RoadmapStageSection: React.FC<RoadmapStageProps> = ({
             {/* Stage Number & Badge */}
             <div className="flex items-center justify-center gap-1.5 mb-2">
               <span className="w-2 h-2 rounded-full bg-qtd-600 animate-pulse" />
-              <span className="text-[11px] font-bold font-mono text-qtd-700 dark:text-qtd-300 uppercase tracking-wider">
+              <span className="text-xs font-bold font-mono text-qtd-700 dark:text-qtd-300 uppercase tracking-wider">
                 المرحلة {stage.number}
               </span>
             </div>
@@ -436,7 +436,7 @@ const RoadmapStageSection: React.FC<RoadmapStageProps> = ({
 
             {/* Count pill */}
             <div className="mt-2.5">
-              <span className="inline-block text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-canvas/90 dark:bg-canvas/90 text-fg-muted border border-border-subtle shadow-2xs backdrop-blur-xs">
+              <span className="inline-block text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-canvas/90 dark:bg-canvas/90 text-fg-muted border border-border-subtle shadow-2xs backdrop-blur-xs">
                 {resources.length} مورد موثق
               </span>
             </div>
@@ -462,7 +462,7 @@ const RoadmapStageSection: React.FC<RoadmapStageProps> = ({
                   onClick={() => onSelectResource(res)}
                   onMouseEnter={() => setHoveredCardId(res.id)}
                   onMouseLeave={() => setHoveredCardId(null)}
-                  className={`px-3.5 py-2.5 min-h-[46px] rounded-xl border transition-all cursor-pointer select-none text-start text-xs font-bold leading-snug flex items-center justify-between gap-2 shadow-2xs group relative ${
+                  className={`px-3.5 py-2.5 min-h-[46px] rounded-xl border transition-all cursor-pointer select-none text-start text-sm font-bold leading-snug flex items-center justify-between gap-2 shadow-2xs group relative ${
                     matched
                       ? 'border-qtd-600 bg-qtd-50 dark:bg-qtd-950 text-qtd-900 dark:text-qtd-100 ring-2 ring-qtd-500/40'
                       : dimmed
@@ -483,7 +483,7 @@ const RoadmapStageSection: React.FC<RoadmapStageProps> = ({
                       className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 flex flex-col items-center z-50 pointer-events-none whitespace-nowrap opacity-0 group-hover:opacity-100 transition-none"
                       role="tooltip"
                     >
-                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-950/95 dark:bg-emerald-900/95 text-white text-[11px] font-semibold shadow-md border border-emerald-700/60 backdrop-blur-xs">
+                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-950/95 dark:bg-emerald-900/95 text-white text-sm font-semibold shadow-md border border-emerald-700/60 backdrop-blur-xs">
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                         <span>ناشر ومورد معتمد</span>
                       </div>
@@ -661,7 +661,7 @@ export const QuranicRoadmapPage: React.FC = () => {
     <div className="max-w-container mx-auto px-4 sm:px-6 py-10 w-full text-start">
       {/* Breadcrumb & Header */}
       <div className="mb-8 pb-6 border-b border-border">
-        <div className="flex items-center gap-2 text-xs text-fg-subtle mb-3">
+        <div className="flex items-center gap-2 text-sm text-fg-subtle mb-3">
           <Link to="/" className="hover:text-qtd-700 transition-colors">
             الرئيسية
           </Link>
@@ -678,14 +678,14 @@ export const QuranicRoadmapPage: React.FC = () => {
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-fg tracking-tight">
               خريطة طريق المطور القرآني التفاعلية
             </h1>
-            <p className="text-xs sm:text-sm text-fg-muted mt-2 max-w-3xl leading-relaxed">
+            <p className="text-base text-fg-muted mt-2 max-w-3xl leading-relaxed">
               مسار معماري متكامل يربط كافة الموارد الـ {allResources.length} المعتمدة عبر 6 مراحل متدرجة. عنوان كل مرحلة يظهر في الوسط وحوله بطاقات الموارد المترابطة بخطوط منحنية. انقر على أي مورد لفتح تفاصيله الكاملة.
             </p>
           </div>
 
           <div className="flex flex-wrap items-stretch gap-3 shrink-0">
-            <div className="px-4 py-2.5 rounded-xl border border-border bg-subtle/50 text-xs text-fg flex flex-col justify-center">
-              <span className="text-fg-subtle block text-2xs leading-tight">إجمالي الموارد المشمولة:</span>
+            <div className="px-4 py-2.5 rounded-xl border border-border bg-subtle/50 text-sm text-fg flex flex-col justify-center">
+              <span className="text-fg-subtle block text-sm leading-tight">إجمالي الموارد المشمولة:</span>
               <span className="font-bold text-sm text-qtd-700 dark:text-qtd-400 font-mono leading-snug">
                 {allResources.length} مورداً موثقاً
               </span>
@@ -703,8 +703,8 @@ export const QuranicRoadmapPage: React.FC = () => {
                 <Sparkles className="w-4 h-4 text-amber-300 animate-pulse" />
               </div>
               <div className="flex flex-col justify-center">
-                <span className="block text-[10.5px] sm:text-2xs text-amber-200/90 font-medium leading-tight">توجيه ذكي لمشروعك (60 ثانية):</span>
-                <span className="block text-xs sm:text-[13px] font-bold text-white leading-snug">المعالج الذكي لتحديد مسارك</span>
+                <span className="block text-sm text-amber-200/90 font-medium leading-tight">توجيه ذكي لمشروعك (60 ثانية):</span>
+                <span className="block text-sm sm:text-[13px] font-bold text-white leading-snug">المعالج الذكي لتحديد مسارك</span>
               </div>
             </button>
           </div>
@@ -713,7 +713,7 @@ export const QuranicRoadmapPage: React.FC = () => {
 
       {/* Applied Track Indicator if tailored via Wizard */}
       {selectedTrackId !== 'all' && (
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 p-3.5 px-4 rounded-2xl border border-qtd-200 dark:border-qtd-800/60 bg-qtd-50/60 dark:bg-qtd-950/40 text-xs">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 p-3.5 px-4 rounded-2xl border border-qtd-200 dark:border-qtd-800/60 bg-qtd-50/60 dark:bg-qtd-950/40 text-sm">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-qtd-600 text-white flex items-center justify-center shrink-0">
               {React.createElement(currentTrack.icon, { className: 'w-4 h-4' })}
@@ -723,11 +723,11 @@ export const QuranicRoadmapPage: React.FC = () => {
                 <span className="font-bold text-fg">
                   المسار المعتمد عبر المعالج: <span className="text-qtd-700 dark:text-qtd-300 font-extrabold">{currentTrack.name_ar}</span>
                 </span>
-                <span className="text-2xs font-mono text-fg-subtle bg-canvas px-2 py-0.5 rounded border border-border-subtle">
+                <span className="text-xs font-mono text-fg-subtle bg-canvas px-2 py-0.5 rounded border border-border-subtle">
                   {activeStages.length} مراحل مفلترة
                 </span>
               </div>
-              <p className="text-[11px] text-fg-muted mt-0.5">
+              <p className="text-base text-fg-muted mt-0.5">
                 {currentTrack.tagline_ar}
               </p>
             </div>
@@ -740,7 +740,7 @@ export const QuranicRoadmapPage: React.FC = () => {
                 setShowQuizModal(true);
                 setQuizStep(1);
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-qtd-300 dark:border-qtd-800 bg-canvas hover:bg-subtle text-xs font-semibold text-qtd-700 dark:text-qtd-300 transition-colors shadow-2xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-qtd-300 dark:border-qtd-800 bg-canvas hover:bg-subtle text-sm font-semibold text-qtd-700 dark:text-qtd-300 transition-colors shadow-2xs cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5 text-qtd-600" />
               <span>إعادة التشخيص بالمعالج</span>
@@ -749,7 +749,7 @@ export const QuranicRoadmapPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setSelectedTrackId('all')}
-              className="text-xs text-fg-subtle hover:text-fg cursor-pointer"
+              className="text-sm text-fg-subtle hover:text-fg cursor-pointer"
             >
               عرض كافة المراحل (إعادة ضبط)
             </button>
@@ -770,17 +770,17 @@ export const QuranicRoadmapPage: React.FC = () => {
                 ? `ابحث داخل ${currentTrack.name_ar} بالاسم أو التقنية...`
                 : 'ابحث عن مورد في الخريطة بالاسم أو التقنية...'
             }
-            className="w-full ps-10 pe-16 py-2.5 text-xs rounded-xl border border-border bg-canvas text-fg placeholder:text-fg-subtle focus:outline-none focus:border-qtd-500 shadow-2xs"
+            className="w-full ps-10 pe-16 py-2.5 text-sm rounded-xl border border-border bg-canvas text-fg placeholder:text-fg-subtle focus:outline-none focus:border-qtd-500 shadow-2xs"
           />
           {searchQuery && (
             <div className="absolute end-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
-              <span className="text-2xs font-mono font-bold text-qtd-700 dark:text-qtd-400">
+              <span className="text-xs font-mono font-bold text-qtd-700 dark:text-qtd-400">
                 {searchMatchingCount} تطابق
               </span>
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="text-2xs text-fg-subtle hover:text-fg cursor-pointer"
+                className="text-sm text-fg-subtle hover:text-fg cursor-pointer"
               >
                 مسح
               </button>
@@ -802,9 +802,9 @@ export const QuranicRoadmapPage: React.FC = () => {
           >
             <div className="flex items-center gap-1.5">
               <HelpCircle className="w-4 h-4 text-qtd-600 group-hover:scale-110 transition-transform shrink-0" />
-              <span className="text-xs font-bold leading-tight whitespace-nowrap">دليل المسار</span>
+              <span className="text-sm font-bold leading-tight whitespace-nowrap">دليل المسار</span>
             </div>
-            <span className="text-[10px] mt-0.5 sm:mt-1 font-medium text-fg-subtle leading-none whitespace-nowrap">
+            <span className="text-xs mt-0.5 sm:mt-1 font-medium text-fg-subtle leading-none whitespace-nowrap">
               فلسفة البناء
             </span>
           </button>
@@ -836,10 +836,10 @@ export const QuranicRoadmapPage: React.FC = () => {
                         isActive ? 'bg-white' : 'bg-qtd-600'
                       }`}
                     />
-                    <span className="text-xs font-bold leading-tight">المرحلة {st.number}</span>
+                    <span className="text-sm font-bold leading-tight">المرحلة {st.number}</span>
                   </div>
                   <span
-                    className={`text-[10px] mt-1 font-medium transition-colors leading-none ${
+                    className={`text-xs mt-1 font-medium transition-colors leading-none ${
                       isActive ? 'text-qtd-100' : 'text-fg-muted'
                     }`}
                   >
@@ -915,7 +915,7 @@ export const QuranicRoadmapPage: React.FC = () => {
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 mb-1 flex-wrap">
-                    <span className="text-[10px] font-bold font-mono text-qtd-700 uppercase tracking-wider bg-qtd-50 dark:bg-qtd-950 px-2 py-0.5 rounded border border-qtd-200 dark:border-qtd-800">
+                    <span className="text-xs font-bold font-mono text-qtd-700 uppercase tracking-wider bg-qtd-50 dark:bg-qtd-950 px-2 py-0.5 rounded border border-qtd-200 dark:border-qtd-800">
                       تفاصيل المورد المعتمد
                     </span>
                     <ItqanBadge level={drawerResource.itqan_level} size="sm" />
@@ -942,7 +942,7 @@ export const QuranicRoadmapPage: React.FC = () => {
               {/* English Title & Metadata Badges */}
               <div className="space-y-2.5 pb-4 border-b border-border-subtle">
                 {drawerResource.title_en && (
-                  <p className="text-xs font-mono text-fg-subtle">
+                  <p className="text-sm font-mono text-fg-subtle">
                     {drawerResource.title_en}
                   </p>
                 )}
@@ -951,7 +951,7 @@ export const QuranicRoadmapPage: React.FC = () => {
                   <AccessBadge level={drawerResource.access_level} />
                   <LicenseBadge licenseId={drawerResource.license_id} spdx={drawerResource.license_spdx} />
                   {drawerResource.latest_version && (
-                    <span className="text-2xs font-mono text-fg-subtle bg-muted px-2 py-0.5 rounded border border-border-subtle">
+                    <span className="text-xs font-mono text-fg-subtle bg-muted px-2 py-0.5 rounded border border-border-subtle">
                       v{drawerResource.latest_version}
                     </span>
                   )}
@@ -959,13 +959,13 @@ export const QuranicRoadmapPage: React.FC = () => {
 
                 {/* Publisher Info */}
                 {drawerResource.publisher && (
-                  <div className="flex items-center gap-2 text-xs text-fg-muted pt-1">
+                  <div className="flex items-center gap-2 text-sm text-fg-muted pt-1">
                     <span className="text-fg-subtle">الناشر المعتمد:</span>
                     <span className="font-semibold text-fg">
                       {drawerResource.publisher.name_ar}
                     </span>
                     {drawerResource.publisher.verification_status === 'verified' && (
-                      <span className="inline-flex items-center gap-1 text-[10px] text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
+                      <span className="inline-flex items-center gap-1 text-xs text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
                         <ShieldCheck className="w-3 h-3" />
                         <span>ناشر موثق</span>
                       </span>
@@ -976,10 +976,10 @@ export const QuranicRoadmapPage: React.FC = () => {
 
               {/* Summary */}
               <div>
-                <h4 className="text-xs font-bold text-fg uppercase tracking-wider mb-1.5">
+                <h4 className="text-sm font-bold text-fg uppercase tracking-wider mb-1.5">
                   نبذة عن المورد وغرض الاستخدام:
                 </h4>
-                <p className="text-xs text-fg leading-relaxed">
+                <p className="text-base text-fg leading-relaxed">
                   {drawerResource.summary_ar}
                 </p>
               </div>
@@ -987,10 +987,10 @@ export const QuranicRoadmapPage: React.FC = () => {
               {/* Description */}
               {drawerResource.description_ar && (
                 <div>
-                  <h4 className="text-xs font-bold text-fg uppercase tracking-wider mb-1.5">
+                  <h4 className="text-sm font-bold text-fg uppercase tracking-wider mb-1.5">
                     الوصف التفصيلي:
                   </h4>
-                  <div className="p-3.5 rounded-xl bg-subtle/50 border border-border-subtle text-xs text-fg-muted leading-relaxed whitespace-pre-line max-h-52 overflow-y-auto font-sans">
+                  <div className="p-3.5 rounded-xl bg-subtle/50 border border-border-subtle text-base text-fg-muted leading-relaxed whitespace-pre-line max-h-52 overflow-y-auto font-sans">
                     {drawerResource.description_ar}
                   </div>
                 </div>
@@ -999,7 +999,7 @@ export const QuranicRoadmapPage: React.FC = () => {
               {/* Tech Stack & Stats */}
               <div className="pt-4 border-t border-border-subtle space-y-3">
                 <div>
-                  <span className="text-[11px] font-medium text-fg-subtle block mb-1.5">
+                  <span className="text-sm font-medium text-fg-subtle block mb-1.5">
                     التقنيات والصيغ البرمجية المدعومة:
                   </span>
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -1007,18 +1007,18 @@ export const QuranicRoadmapPage: React.FC = () => {
                       drawerResource.tech_stack.map((tech) => (
                         <span
                           key={tech}
-                          className="text-[10px] font-mono text-fg-muted bg-subtle px-2 py-0.5 rounded border border-border-subtle"
+                          className="text-xs font-mono text-fg-muted bg-subtle px-2 py-0.5 rounded border border-border-subtle"
                         >
                           {tech}
                         </span>
                       ))
                     ) : (
-                      <span className="text-[11px] text-fg-subtle">ملفات ومصادر قياسية</span>
+                      <span className="text-sm text-fg-subtle">ملفات ومصادر قياسية</span>
                     )}
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4 text-xs text-fg-subtle pt-2">
+                <div className="flex flex-wrap items-center gap-4 text-sm text-fg-subtle pt-2">
                   <div className="flex items-center gap-1.5">
                     <RatingStars rating={drawerResource.rating_avg} size={13} />
                     <span className="font-bold text-fg">
@@ -1041,13 +1041,13 @@ export const QuranicRoadmapPage: React.FC = () => {
 
               {/* Documentation & Repo Links */}
               {(drawerResource.docs_url || drawerResource.repo_url) && (
-                <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-border-subtle text-xs">
+                <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-border-subtle text-sm">
                   {drawerResource.docs_url && (
                     <a
                       href={drawerResource.docs_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs text-qtd-700 hover:underline font-semibold"
+                      className="inline-flex items-center gap-1.5 text-sm text-qtd-700 hover:underline font-semibold"
                     >
                       <FileText className="w-3.5 h-3.5" />
                       <span>الوثائق والتوثيق البرمجي ↗</span>
@@ -1058,7 +1058,7 @@ export const QuranicRoadmapPage: React.FC = () => {
                       href={drawerResource.repo_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs text-qtd-700 hover:underline font-semibold"
+                      className="inline-flex items-center gap-1.5 text-sm text-qtd-700 hover:underline font-semibold"
                     >
                       <Code2 className="w-3.5 h-3.5" />
                       <span>المستودع المصدري ↗</span>
@@ -1114,7 +1114,7 @@ export const QuranicRoadmapPage: React.FC = () => {
                 </div>
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[10px] font-bold font-mono text-qtd-700 uppercase tracking-wider bg-qtd-50 dark:bg-qtd-950 px-2 py-0.5 rounded border border-qtd-200 dark:border-qtd-800">
+                    <span className="text-xs font-bold font-mono text-qtd-700 uppercase tracking-wider bg-qtd-50 dark:bg-qtd-950 px-2 py-0.5 rounded border border-qtd-200 dark:border-qtd-800">
                       دليل المنهجية المعمارية
                     </span>
                   </div>
@@ -1135,17 +1135,17 @@ export const QuranicRoadmapPage: React.FC = () => {
             </div>
 
             {/* Scrollable Content */}
-            <div className="p-5 sm:p-6 overflow-y-auto space-y-6 text-xs sm:text-sm text-fg leading-relaxed">
+            <div className="p-5 sm:p-6 overflow-y-auto space-y-6 text-base text-fg leading-relaxed">
               {/* Introduction Callout */}
               <div className="p-3.5 sm:p-4 rounded-xl border border-border/70 bg-subtle/40 text-fg-muted">
-                <p className="text-[11px] sm:text-xs leading-relaxed">
+                <p className="text-base leading-relaxed">
                   تعتمد هندسة البرمجيات القرآنية على مبدأ <span className="font-semibold text-fg">«التدرج المعماري للأولويات والاعتمادية (Architectural Dependency Hierarchy)»</span>؛ فكل طبقة برمجية تستند بالضرورة إلى سلامة واستقرار الطبقة التأسيسية التي تسبقها في المسار.
                 </p>
               </div>
 
               {/* The 6 Stages Detailed Breakdown */}
               <div>
-                <h3 className="text-xs font-bold text-fg-subtle uppercase tracking-wider mb-3">
+                <h3 className="text-sm font-bold text-fg-subtle uppercase tracking-wider mb-3">
                   سلسلة المراحل الست ومنطق البناء البرمجي:
                 </h3>
                 <div className="space-y-3">
@@ -1156,10 +1156,10 @@ export const QuranicRoadmapPage: React.FC = () => {
                     </div>
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className="font-bold text-fg text-xs sm:text-sm">متون ومصادر المصحف والتراخيص (قاعدة الهرم)</h4>
-                        <span className="text-[10px] px-2 py-0.2 rounded-full bg-canvas text-fg-muted border border-border">حجر الأساس</span>
+                        <h4 className="font-bold text-fg text-sm">متون ومصادر المصحف والتراخيص (قاعدة الهرم)</h4>
+                        <span className="text-xs px-2 py-0.2 rounded-full bg-canvas text-fg-muted border border-border">حجر الأساس</span>
                       </div>
-                      <p className="text-xs text-fg-muted leading-normal">
+                      <p className="text-base text-fg-muted leading-normal">
                         <strong>لماذا أولاً؟</strong> سلامة كلمة وحرف المصحف خط أحمر. البدء بالنصوص المعتمدة والخاضعة لمصادقات مجمع الملك فهد أو تنزيل يمنع أي تحريف في علامات الضبط أو سقط في النص، مع وضوح التراخيص القانونية للاستخدام.
                       </p>
                     </div>
@@ -1172,10 +1172,10 @@ export const QuranicRoadmapPage: React.FC = () => {
                     </div>
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className="font-bold text-fg text-xs sm:text-sm">الخطوط الحاسوبية وضبط الرسم العثماني (طبقة العرض)</h4>
-                        <span className="text-[10px] px-2 py-0.2 rounded-full bg-canvas text-fg-muted border border-border">العرض البصري</span>
+                        <h4 className="font-bold text-fg text-sm">الخطوط الحاسوبية وضبط الرسم العثماني (طبقة العرض)</h4>
+                        <span className="text-xs px-2 py-0.2 rounded-full bg-canvas text-fg-muted border border-border">العرض البصري</span>
                       </div>
-                      <p className="text-xs text-fg-muted leading-normal">
+                      <p className="text-base text-fg-muted leading-normal">
                         <strong>لماذا ثانياً؟</strong> القرآن لا يُعرض بخطوط النظام القياسية؛ فهو يتطلب خطوط OpenType مصحفية مخصصة وتقنيات تيبوغرافيا دقيقة لتموضع علامات الوقف، والسجدات، وأرقام الآيات، والرسم العثماني المعتمد.
                       </p>
                     </div>
@@ -1188,10 +1188,10 @@ export const QuranicRoadmapPage: React.FC = () => {
                     </div>
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className="font-bold text-fg text-xs sm:text-sm">علوم القرآن والتفاسير والترجمات (طبقة المعنى)</h4>
-                        <span className="text-[10px] px-2 py-0.2 rounded-full bg-canvas text-fg-muted border border-border">السياق والدلالة</span>
+                        <h4 className="font-bold text-fg text-sm">علوم القرآن والتفاسير والترجمات (طبقة المعنى)</h4>
+                        <span className="text-xs px-2 py-0.2 rounded-full bg-canvas text-fg-muted border border-border">السياق والدلالة</span>
                       </div>
-                      <p className="text-xs text-fg-muted leading-normal">
+                      <p className="text-base text-fg-muted leading-normal">
                         <strong>لماذا ثالثاً؟</strong> بعد استقرار النص وعرضه، يحتاج التطبيق إلى ربطه بقواعد بيانات معتمدة للتفاسير (كابن كثير والسعدي) والترجمات العالمية وفق معرفات قياسية موحدة للآيات والسور.
                       </p>
                     </div>
@@ -1204,10 +1204,10 @@ export const QuranicRoadmapPage: React.FC = () => {
                     </div>
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className="font-bold text-fg text-xs sm:text-sm">الحزم البرمجية ومحركات البحث والتطبيع (المنطق البرمجي)</h4>
-                        <span className="text-[10px] px-2 py-0.2 rounded-full bg-canvas text-fg-muted border border-border">المحرك التشغيلي</span>
+                        <h4 className="font-bold text-fg text-sm">الحزم البرمجية ومحركات البحث والتطبيع (المنطق البرمجي)</h4>
+                        <span className="text-xs px-2 py-0.2 rounded-full bg-canvas text-fg-muted border border-border">المحرك التشغيلي</span>
                       </div>
-                      <p className="text-xs text-fg-muted leading-normal">
+                      <p className="text-base text-fg-muted leading-normal">
                         <strong>لماذا رابعاً؟</strong> توفير مكتبات جاهزة لمختلف المنصات (Flutter, React, Swift, Kotlin, Python) لإجراء عمليات تطبيع النص (إزالة التشكيل، توحيد الهمزات)، والبحث السريع، والاتصال بالـ APIs.
                       </p>
                     </div>
@@ -1220,10 +1220,10 @@ export const QuranicRoadmapPage: React.FC = () => {
                     </div>
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className="font-bold text-fg text-xs sm:text-sm">التلاوات الصوتية والمصاحف المرتلة ومزامنة الآيات</h4>
-                        <span className="text-[10px] px-2 py-0.2 rounded-full bg-canvas text-fg-muted border border-border">الطبقة السمعية</span>
+                        <h4 className="font-bold text-fg text-sm">التلاوات الصوتية والمصاحف المرتلة ومزامنة الآيات</h4>
+                        <span className="text-xs px-2 py-0.2 rounded-full bg-canvas text-fg-muted border border-border">الطبقة السمعية</span>
                       </div>
-                      <p className="text-xs text-fg-muted leading-normal">
+                      <p className="text-base text-fg-muted leading-normal">
                         <strong>لماذا خامساً؟</strong> تزويد التطبيق بملفات الصوت لمشاهير القراء والمصاحف المرتلة، وربطها بملفات التوقيت اللحظي (Timestamps) لتظليل الآيات والكلمات أثناء الاستماع.
                       </p>
                     </div>
@@ -1236,10 +1236,10 @@ export const QuranicRoadmapPage: React.FC = () => {
                     </div>
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className="font-bold text-fg text-xs sm:text-sm">مجموعات البيانات والذكاء الاصطناعي ومعيار إتقان</h4>
-                        <span className="text-[10px] px-2 py-0.2 rounded-full bg-canvas text-fg-muted border border-border">الطبقة المتقدمة والاعتماد</span>
+                        <h4 className="font-bold text-fg text-sm">مجموعات البيانات والذكاء الاصطناعي ومعيار إتقان</h4>
+                        <span className="text-xs px-2 py-0.2 rounded-full bg-canvas text-fg-muted border border-border">الطبقة المتقدمة والاعتماد</span>
                       </div>
-                      <p className="text-xs text-fg-muted leading-normal">
+                      <p className="text-base text-fg-muted leading-normal">
                         <strong>لماذا سادساً؟</strong> ذروة التطبيق: البحث الدلالي بالمعنى، وتطبيقات المعالجة اللغوية الطبيعية (NLP)، والتحقق الصارم عبر «معيار إتقان» لضمان خلو التطبيق من الهلوسة البرمجية أو المخالفات.
                       </p>
                     </div>
@@ -1249,25 +1249,25 @@ export const QuranicRoadmapPage: React.FC = () => {
 
               {/* How it helps the developer */}
               <div className="pt-2 border-t border-border">
-                <h3 className="text-xs font-bold text-fg-subtle uppercase tracking-wider mb-3">
+                <h3 className="text-sm font-bold text-fg-subtle uppercase tracking-wider mb-3">
                   كيف تساعدك هذه الخريطة عملياً في إنجاز مشروعك؟
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="p-3 rounded-xl border border-border bg-canvas shadow-2xs">
                     <span className="text-qtd-600 font-bold block mb-1">1. منع الهدر البرمجي</span>
-                    <p className="text-xs text-fg-muted">
+                    <p className="text-base text-fg-muted">
                       بدلاً من قضاء أسابيع في تنظيف نصوص أو بناء محركات تجريد الحروف، توفر الخريطة مكتبات مجربة وموثقة جاهزة للتثبيت الفوري.
                     </p>
                   </div>
                   <div className="p-3 rounded-xl border border-border bg-canvas shadow-2xs">
                     <span className="text-qtd-600 font-bold block mb-1">2. وضوح خطة البناء</span>
-                    <p className="text-xs text-fg-muted">
+                    <p className="text-base text-fg-muted">
                       تعطيك وفريقك تسلسلاً معمارياً دقيقاً، وتمنع البدء بطبقات متقدمة قبل استيفاء المتطلبات الأساسية للنص والخطوط.
                     </p>
                   </div>
                   <div className="p-3 rounded-xl border border-border bg-canvas shadow-2xs">
                     <span className="text-qtd-600 font-bold block mb-1">3. مطابقة معيار إتقان</span>
-                    <p className="text-xs text-fg-muted">
+                    <p className="text-base text-fg-muted">
                       كافة الموارد المعروضة مفحوصة ومرتبطة بمستويات إتقان وتراخيص واضحة، لحماية مشروعك من المخالفات الفقهية أو القانونية.
                     </p>
                   </div>
@@ -1280,7 +1280,7 @@ export const QuranicRoadmapPage: React.FC = () => {
               <Link
                 to="/resources/wizard"
                 onClick={() => setShowMethodologyModal(false)}
-                className="text-xs font-bold text-qtd-700 hover:text-qtd-800 dark:text-qtd-400 dark:hover:text-qtd-300 transition-colors flex items-center gap-1.5"
+                className="text-sm font-bold text-qtd-700 hover:text-qtd-800 dark:text-qtd-400 dark:hover:text-qtd-300 transition-colors flex items-center gap-1.5"
               >
                 <span>تريد تجميع حزمة تقنية جاهزة لمشروعك تلقائياً؟</span>
                 <span className="underline underline-offset-4">جرب المُوجِّه التفاعلي ←</span>
@@ -1326,7 +1326,7 @@ export const QuranicRoadmapPage: React.FC = () => {
                   <h3 id="quiz-modal-title" className="text-sm font-bold text-fg">
                     معالج توليد المسار القرآني المخصص
                   </h3>
-                  <p className="text-[11px] text-fg-muted font-mono">
+                  <p className="text-sm text-fg-muted font-mono">
                     {quizStep <= 3 ? `الخطوة ${quizStep} من 3 • 60 ثانية` : 'نتيجة المسار المقترح'}
                   </p>
                 </div>
@@ -1346,7 +1346,7 @@ export const QuranicRoadmapPage: React.FC = () => {
               {/* Step 1: Project Type */}
               {quizStep === 1 && (
                 <div className="space-y-3">
-                  <h4 className="text-xs sm:text-sm font-bold text-fg leading-relaxed">
+                  <h4 className="text-sm font-bold text-fg leading-relaxed">
                     1. ما هو نوع المشروع القرآني الذي تسعى لبنائه وتطويره؟
                   </h4>
                   <div className="space-y-2">
@@ -1409,10 +1409,10 @@ export const QuranicRoadmapPage: React.FC = () => {
                             <Icon className="w-4 h-4" />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="text-xs font-bold text-fg group-hover:text-qtd-700 transition-colors">
+                            <div className="text-sm font-bold text-fg group-hover:text-qtd-700 transition-colors">
                               {opt.title}
                             </div>
-                            <div className="text-[10px] text-fg-muted mt-0.5">{opt.desc}</div>
+                            <div className="text-sm text-fg-muted mt-0.5">{opt.desc}</div>
                           </div>
                           <Check
                             className={`w-4 h-4 text-qtd-600 transition-opacity ${
@@ -1429,7 +1429,7 @@ export const QuranicRoadmapPage: React.FC = () => {
               {/* Step 2: Tech Stack */}
               {quizStep === 2 && (
                 <div className="space-y-3">
-                  <h4 className="text-xs sm:text-sm font-bold text-fg leading-relaxed">
+                  <h4 className="text-sm font-bold text-fg leading-relaxed">
                     2. ما هي بيئة العمل أو إطار البرمجة الأساسي المفضل لديك؟
                   </h4>
                   <div className="space-y-2">
@@ -1477,10 +1477,10 @@ export const QuranicRoadmapPage: React.FC = () => {
                           }`}
                         >
                           <div className="min-w-0">
-                            <div className="text-xs font-bold text-fg group-hover:text-qtd-700 transition-colors">
+                            <div className="text-sm font-bold text-fg group-hover:text-qtd-700 transition-colors">
                               {opt.title}
                             </div>
-                            <div className="text-[10px] text-fg-muted mt-0.5">{opt.desc}</div>
+                            <div className="text-sm text-fg-muted mt-0.5">{opt.desc}</div>
                           </div>
                           <Check
                             className={`w-4 h-4 text-qtd-600 shrink-0 transition-opacity ${
@@ -1497,7 +1497,7 @@ export const QuranicRoadmapPage: React.FC = () => {
               {/* Step 3: Priority */}
               {quizStep === 3 && (
                 <div className="space-y-3">
-                  <h4 className="text-xs sm:text-sm font-bold text-fg leading-relaxed">
+                  <h4 className="text-sm font-bold text-fg leading-relaxed">
                     3. ما هي أولويتك ومستواك في التعامل مع التقنيات القرآنية؟
                   </h4>
                   <div className="space-y-2">
@@ -1536,10 +1536,10 @@ export const QuranicRoadmapPage: React.FC = () => {
                           }`}
                         >
                           <div className="min-w-0">
-                            <div className="text-xs font-bold text-fg group-hover:text-qtd-700 transition-colors">
+                            <div className="text-sm font-bold text-fg group-hover:text-qtd-700 transition-colors">
                               {opt.title}
                             </div>
-                            <div className="text-[10px] text-fg-muted mt-0.5">{opt.desc}</div>
+                            <div className="text-sm text-fg-muted mt-0.5">{opt.desc}</div>
                           </div>
                           <Check
                             className={`w-4 h-4 text-qtd-600 shrink-0 transition-opacity ${
@@ -1558,7 +1558,7 @@ export const QuranicRoadmapPage: React.FC = () => {
                 <div className="space-y-4">
                   <div className="p-5 rounded-2xl border-2 border-qtd-500 bg-qtd-50/70 dark:bg-qtd-950/60 space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-qtd-700 dark:text-qtd-300 flex items-center gap-1.5">
+                      <span className="text-sm font-bold text-qtd-700 dark:text-qtd-300 flex items-center gap-1.5">
                         <Sparkles className="w-4 h-4 text-qtd-600" />
                         <span>المسار الهندسي الموصى به لمشروعك:</span>
                       </span>
@@ -1575,22 +1575,22 @@ export const QuranicRoadmapPage: React.FC = () => {
                         <h3 className="text-sm font-extrabold text-fg">
                           {quizRecommendedTrack.name_ar}
                         </h3>
-                        <p className="text-xs text-qtd-700 dark:text-qtd-400 font-semibold mt-0.5">
+                        <p className="text-sm text-qtd-700 dark:text-qtd-400 font-semibold mt-0.5">
                           {quizRecommendedTrack.tagline_ar}
                         </p>
-                        <p className="text-xs text-fg-muted mt-1 leading-relaxed">
+                        <p className="text-base text-fg-muted mt-1 leading-relaxed">
                           {quizRecommendedTrack.description_ar}
                         </p>
                       </div>
                     </div>
 
-                    <div className="pt-2 border-t border-qtd-200 dark:border-qtd-800 flex flex-wrap items-center justify-between gap-2 text-xs text-fg-subtle">
+                    <div className="pt-2 border-t border-qtd-200 dark:border-qtd-800 flex flex-wrap items-center justify-between gap-2 text-sm text-fg-subtle">
                       <span>عدد مراحل المسار: <strong className="text-fg">{quizRecommendedTrack.stageNumbers.length} مراحل</strong></span>
                       <span>الشارة: <strong className="text-emerald-600">{quizRecommendedTrack.targetBadge}</strong></span>
                     </div>
                   </div>
 
-                  <p className="text-xs text-fg-muted leading-relaxed">
+                  <p className="text-base text-fg-muted leading-relaxed">
                     بالنقر على الزر أدناه، سيتم تفعيل هذا المسار مباشرة في صفحة خارطة الطريق، وترشيح المكتبات والمراحل المناسبة لتنفيذه فوراً.
                   </p>
                 </div>
@@ -1603,7 +1603,7 @@ export const QuranicRoadmapPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setQuizStep(quizStep - 1)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border bg-canvas text-xs font-semibold text-fg hover:bg-subtle transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border bg-canvas text-sm font-semibold text-fg hover:bg-subtle transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>الخطوة السابقة</span>
@@ -1612,7 +1612,7 @@ export const QuranicRoadmapPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleResetQuiz}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border bg-canvas text-xs font-semibold text-fg hover:bg-subtle transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border bg-canvas text-sm font-semibold text-fg hover:bg-subtle transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5 text-fg-subtle" />
                   <span>إعادة الإجابات</span>
@@ -1635,7 +1635,7 @@ export const QuranicRoadmapPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowQuizModal(false)}
-                  className="px-3 py-1.5 text-xs text-fg-subtle hover:text-fg cursor-pointer"
+                  className="px-3 py-1.5 text-sm text-fg-subtle hover:text-fg cursor-pointer"
                 >
                   إلغاء
                 </button>

@@ -252,7 +252,7 @@ export const UxStudy: React.FC = () => {
 
             <Link to="/" title="الرئيسية" className="shrink-0 flex flex-col items-center group select-none">
               <BrandMark className="h-7 w-7 transition-transform duration-200 group-hover:scale-105" />
-              <span className="text-[8px] font-bold text-qtd-700 dark:text-qtd-300 bg-qtd-50 dark:bg-qtd-950/80 border border-qtd-200 dark:border-qtd-800/80 px-1.5 py-0.5 rounded leading-none mt-0.5 whitespace-nowrap">
+              <span className="text-xs font-bold text-qtd-700 dark:text-qtd-300 bg-qtd-50 dark:bg-qtd-950/80 border border-qtd-200 dark:border-qtd-800/80 px-1.5 py-0.5 rounded leading-none mt-0.5 whitespace-nowrap">
                 نسخة تجريبية
               </span>
             </Link>
@@ -262,11 +262,11 @@ export const UxStudy: React.FC = () => {
                 <h1 className="text-sm font-bold text-fg tracking-tight">
                   دراسة تجربة المستخدم (UX Study)
                 </h1>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-subtle text-fg-subtle border border-border">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-subtle text-fg-subtle border border-border">
                   وثيقة بحثية مستقلة
                 </span>
               </div>
-              <p className="text-[11px] text-fg-subtle mt-0.5">
+              <p className="text-base text-fg-subtle mt-0.5">
                 مشروع البنية التحتية المعتمدة للبرمجيات القرآنية • دليل التقنيات القرآنية
               </p>
             </div>
@@ -277,7 +277,7 @@ export const UxStudy: React.FC = () => {
             <div className="flex items-center gap-1.5 p-1 rounded-xl bg-canvas border border-border">
               <button
                 onClick={() => setActiveTab('ux')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
                   activeTab === 'ux'
                     ? 'bg-qtd-700 text-white shadow-xs'
                     : 'text-fg-muted hover:text-fg hover:bg-subtle'
@@ -285,11 +285,11 @@ export const UxStudy: React.FC = () => {
               >
                 <Compass className="w-3.5 h-3.5" />
                 <span>دراسة تجربة المستخدم (UX)</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-white/20 text-white font-mono">18</span>
+                <span className="text-xs px-1.5 py-0.2 rounded-full bg-white/20 text-white font-mono">18</span>
               </button>
               <button
                 onClick={() => setActiveTab('prd')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
                   activeTab === 'prd'
                     ? 'bg-qtd-700 text-white shadow-xs'
                     : 'text-fg-muted hover:text-fg hover:bg-subtle'
@@ -300,7 +300,7 @@ export const UxStudy: React.FC = () => {
               </button>
               <button
                 onClick={() => setActiveTab('stories')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
                   activeTab === 'stories'
                     ? 'bg-qtd-700 text-white shadow-xs'
                     : 'text-fg-muted hover:text-fg hover:bg-subtle'
@@ -324,10 +324,10 @@ export const UxStudy: React.FC = () => {
                 {/* Sidebar Header & Search */}
                 <div className="mb-3.5 pb-3 border-b border-border/80">
                   <div className="flex items-center justify-between mb-2.5">
-                    <span className="text-xs font-bold text-fg uppercase tracking-wider">
+                    <span className="text-sm font-bold text-fg uppercase tracking-wider">
                       فهرس الدراسة (18 عنصراً)
                     </span>
-                    <span className="text-[11px] font-mono text-fg-subtle">
+                    <span className="text-xs font-mono text-fg-subtle">
                       {activeIndex + 1} / {SECTIONS.length}
                     </span>
                   </div>
@@ -340,7 +340,7 @@ export const UxStudy: React.FC = () => {
                       placeholder="ابحث في أقسام الدراسة..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full text-xs ps-8 pe-3 py-1.5 rounded-lg border border-border bg-subtle/50 text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-1 focus:ring-qtd-500"
+                      className="w-full text-sm ps-8 pe-3 py-1.5 rounded-lg border border-border bg-subtle/50 text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-1 focus:ring-qtd-500"
                     />
                   </div>
                 </div>
@@ -363,7 +363,7 @@ export const UxStudy: React.FC = () => {
 
                     return (
                       <div key={phase.id} className="space-y-1">
-                        <div className="px-2 py-1 text-[10px] font-bold text-fg-subtle uppercase tracking-wider">
+                        <div className="px-2 py-1 text-sm font-bold text-fg-subtle uppercase tracking-wider">
                           المرحلة {phase.id}: {phase.title}
                         </div>
                         {phaseSections.map((section) => {
@@ -372,7 +372,7 @@ export const UxStudy: React.FC = () => {
                             <button
                               key={section.id}
                               onClick={() => setActiveSectionId(section.id)}
-                              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all text-start group ${
+                              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm transition-all text-start group ${
                                 isCurrent
                                   ? 'bg-qtd-50 dark:bg-qtd-950/70 text-qtd-800 dark:text-qtd-300 font-bold border border-qtd-200 dark:border-qtd-800'
                                   : 'text-fg-muted hover:text-fg hover:bg-subtle'
@@ -380,7 +380,7 @@ export const UxStudy: React.FC = () => {
                             >
                               <div className="flex items-center gap-2 min-w-0">
                                 <span
-                                  className={`text-[11px] font-mono shrink-0 ${
+                                  className={`text-xs font-mono shrink-0 ${
                                     isCurrent ? 'text-qtd-600 dark:text-qtd-400 font-bold' : 'text-fg-subtle'
                                   }`}
                                 >
@@ -414,7 +414,7 @@ export const UxStudy: React.FC = () => {
                   <h1 className="text-2xl sm:text-3xl font-bold text-fg tracking-tight leading-tight">
                     {activeSection.title}
                   </h1>
-                  <p className="mt-2 text-sm text-fg-muted leading-relaxed">
+                  <p className="mt-2 text-base text-fg-muted leading-relaxed">
                     {activeSection.summary}
                   </p>
                 </div>
@@ -429,11 +429,11 @@ export const UxStudy: React.FC = () => {
                   {activeIndex > 0 ? (
                     <button
                       onClick={handlePrevSection}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-canvas hover:bg-subtle text-xs font-semibold text-fg transition-colors group"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-canvas hover:bg-subtle text-sm font-semibold text-fg transition-colors group"
                     >
                       <ArrowRight className="w-4 h-4 rtl:rotate-0 rotate-180 text-fg-subtle group-hover:text-fg" />
                       <div className="flex flex-col text-start">
-                        <span className="text-[10px] text-fg-subtle">القسم السابق</span>
+                        <span className="text-sm text-fg-subtle">القسم السابق</span>
                         <span className="truncate max-w-[150px] sm:max-w-xs">{SECTIONS[activeIndex - 1].title}</span>
                       </div>
                     </button>
@@ -442,10 +442,10 @@ export const UxStudy: React.FC = () => {
                   {activeIndex < SECTIONS.length - 1 ? (
                     <button
                       onClick={handleNextSection}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-qtd-200 dark:border-qtd-800 bg-qtd-50 dark:bg-qtd-950/60 hover:bg-qtd-100 dark:hover:bg-qtd-900 text-xs font-semibold text-qtd-800 dark:text-qtd-200 transition-colors group"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-qtd-200 dark:border-qtd-800 bg-qtd-50 dark:bg-qtd-950/60 hover:bg-qtd-100 dark:hover:bg-qtd-900 text-sm font-semibold text-qtd-800 dark:text-qtd-200 transition-colors group"
                     >
                       <div className="flex flex-col text-start">
-                        <span className="text-[10px] text-qtd-600 dark:text-qtd-400">القسم التالي</span>
+                        <span className="text-sm text-qtd-600 dark:text-qtd-400">القسم التالي</span>
                         <span className="truncate max-w-[150px] sm:max-w-xs">{SECTIONS[activeIndex + 1].title}</span>
                       </div>
                       <ArrowLeft className="w-4 h-4 rtl:rotate-0 rotate-180 text-qtd-600 dark:text-qtd-400" />
@@ -482,40 +482,40 @@ function renderSectionContent(sectionId: string) {
               <Sparkles className="w-4 h-4 text-qtd-600" />
               <span>جوهر الدراسة والفرصة الاستراتيجية</span>
             </h3>
-            <p className="text-xs text-fg-muted leading-relaxed">
+            <p className="text-base text-fg-muted leading-relaxed">
               تعاني بيئة تطوير البرمجيات الإسلامية من غياب بنية تحتية حوكمية موحدة وموثوقة، حيث يعتمد المطورون على مستودعات متفرقة أو نصوص قرآنية مجهولة الإسناد والتخريج، مع مخاطر وقوع أخطاء في علامات الضبط والتشكيل أو التوليد غير المنضبط بواسطة الذكاء الاصطناعي. منصة «دليل التقنيات القرآنية» تُشكل أول كتالوج معياري موحد ومُدار لمكتبات وحزم وتطبيقات القرآن الكريم وخطوطه وبياناته خاضع لمعايير «إتقان» الصارمة.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-xl border border-border bg-canvas">
-              <span className="text-[11px] font-bold text-qtd-700 dark:text-qtd-400 font-mono">01. المشكلة</span>
-              <h4 className="text-xs font-bold text-fg mt-1 mb-2">تشتت الموارد ومخاطر التحريف</h4>
-              <p className="text-xs text-fg-muted leading-relaxed">
+              <span className="text-xs font-bold text-qtd-700 dark:text-qtd-400 font-mono">01. المشكلة</span>
+              <h4 className="text-sm font-bold text-fg mt-1 mb-2">تشتت الموارد ومخاطر التحريف</h4>
+              <p className="text-base text-fg-muted leading-relaxed">
                 صعوبة العثور على أصول موثوقة، تفاوت صيغ الترميز العثماني، واستخدام نماذج توليدية قد تخترق قدسية النص القرآني.
               </p>
             </div>
 
             <div className="p-4 rounded-xl border border-border bg-canvas">
-              <span className="text-[11px] font-bold text-qtd-700 dark:text-qtd-400 font-mono">02. الحل المقترح</span>
-              <h4 className="text-xs font-bold text-fg mt-1 mb-2">بنية تحتية حية ومحوكمة</h4>
-              <p className="text-xs text-fg-muted leading-relaxed">
+              <span className="text-xs font-bold text-qtd-700 dark:text-qtd-400 font-mono">02. الحل المقترح</span>
+              <h4 className="text-sm font-bold text-fg mt-1 mb-2">بنية تحتية حية ومحوكمة</h4>
+              <p className="text-base text-fg-muted leading-relaxed">
                 كتالوج مركزي لـ 11 نوعاً من الأصول، مسارات وصول منظمة بمفاتيح API، بيئة Sandbox للتجربة، وشارات إتقان ذات المستويات الأربعة.
               </p>
             </div>
 
             <div className="p-4 rounded-xl border border-border bg-canvas">
-              <span className="text-[11px] font-bold text-qtd-700 dark:text-qtd-400 font-mono">03. الأثر المتوقع</span>
-              <h4 className="text-xs font-bold text-fg mt-1 mb-2">تسريع الإطلاق بنسبة 60%</h4>
-              <p className="text-xs text-fg-muted leading-relaxed">
+              <span className="text-xs font-bold text-qtd-700 dark:text-qtd-400 font-mono">03. الأثر المتوقع</span>
+              <h4 className="text-sm font-bold text-fg mt-1 mb-2">تسريع الإطلاق بنسبة 60%</h4>
+              <p className="text-base text-fg-muted leading-relaxed">
                 تقليص زمن تكامل المطورين من أسابيع إلى دقائق، وصفر أخطاء في نصوص المصاحف المعتمدة المنشورة.
               </p>
             </div>
           </div>
 
           <div className="border border-border rounded-xl p-5 bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-3">أبرز توصيات تجربة المستخدم (UX Recommendations)</h4>
-            <ul className="space-y-2 text-xs text-fg-muted">
+            <h4 className="text-sm font-bold text-fg mb-3">أبرز توصيات تجربة المستخدم (UX Recommendations)</h4>
+            <ul className="space-y-2 text-base text-fg-muted">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-qtd-600 shrink-0 mt-0.5" />
                 <span><strong>تبسيط التوثيق وتوفير نماذج كود جاهزة:</strong> توفير أمثلة كود بـ 5 لغات برمجية (Dart/Flutter, JS/TS, Python, Swift, cURL) بنسخ مباشر.</span>
@@ -542,44 +542,44 @@ function renderSectionContent(sectionId: string) {
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-4 rounded-xl border border-border bg-subtle/30">
-              <h4 className="text-xs font-bold text-fg mb-2">الرؤية الاستراتيجية</h4>
-              <p className="text-xs text-fg-muted leading-relaxed">
+              <h4 className="text-sm font-bold text-fg mb-2">الرؤية الاستراتيجية</h4>
+              <p className="text-base text-fg-muted leading-relaxed">
                 أن يكون «دليل التقنيات القرآنية» البنية التحتية البرمجية والمعيار المرجعي الموثوق عالمياً لكل مطور وباحث ومؤسسة تسعى لبناء حلول رقمية تخدم كتاب الله تعالى بكفاءة وأمان ومصداقية تامة.
               </p>
             </div>
             <div className="p-4 rounded-xl border border-border bg-subtle/30">
-              <h4 className="text-xs font-bold text-fg mb-2">المشكلات التي يحلها دليل التقنيات القرآنية</h4>
-              <p className="text-xs text-fg-muted leading-relaxed">
+              <h4 className="text-sm font-bold text-fg mb-2">المشكلات التي يحلها دليل التقنيات القرآنية</h4>
+              <p className="text-base text-fg-muted leading-relaxed">
                 غياب جهة موثقة تمنح اعتمادات للمكتبات، تشتت صيغ البيانات (JSON, SQLite, Parquet, XML)، صعوبة التواصل مع دور النشر لحفظ الحقوق، وتوقف واجهات الـ API غير الرسمية فجأة.
               </p>
             </div>
           </div>
 
           <div className="border border-border rounded-xl p-5 bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-3">مؤشرات النجاح الاستراتيجية (Core KPIs)</h4>
+            <h4 className="text-sm font-bold text-fg mb-3">مؤشرات النجاح الاستراتيجية (Core KPIs)</h4>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-lg bg-subtle border border-border">
                 <span className="text-xl font-bold font-mono text-qtd-700 dark:text-qtd-400">{'< 3 min'}</span>
-                <span className="block text-[11px] text-fg-subtle mt-1 font-medium">زمن أول استدعاء API</span>
+                <span className="block text-sm text-fg-subtle mt-1 font-medium">زمن أول استدعاء API</span>
               </div>
               <div className="p-3 rounded-lg bg-subtle border border-border">
                 <span className="text-xl font-bold font-mono text-qtd-700 dark:text-qtd-400">100%</span>
-                <span className="block text-[11px] text-fg-subtle mt-1 font-medium">صحة إسناد النصوص المعتمدة</span>
+                <span className="block text-sm text-fg-subtle mt-1 font-medium">صحة إسناد النصوص المعتمدة</span>
               </div>
               <div className="p-3 rounded-lg bg-subtle border border-border">
                 <span className="text-xl font-bold font-mono text-qtd-700 dark:text-qtd-400">92%+</span>
-                <span className="block text-[11px] text-fg-subtle mt-1 font-medium">معدل رضا المطورين CSAT</span>
+                <span className="block text-sm text-fg-subtle mt-1 font-medium">معدل رضا المطورين CSAT</span>
               </div>
               <div className="p-3 rounded-lg bg-subtle border border-border">
                 <span className="text-xl font-bold font-mono text-qtd-700 dark:text-qtd-400">99.95%</span>
-                <span className="block text-[11px] text-fg-subtle mt-1 font-medium">جاهزية وتوافر الـ API</span>
+                <span className="block text-sm text-fg-subtle mt-1 font-medium">جاهزية وتوافر الـ API</span>
               </div>
             </div>
           </div>
 
           <div className="p-4 rounded-xl border border-border bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-2">نطاق الدراسة وحدودها (Scope & Boundaries)</h4>
-            <p className="text-xs text-fg-muted leading-relaxed">
+            <h4 className="text-sm font-bold text-fg mb-2">نطاق الدراسة وحدودها (Scope & Boundaries)</h4>
+            <p className="text-base text-fg-muted leading-relaxed">
               تغطي هذه الدراسة تجربة الاستخدام لكافة بوابات «دليل التقنيات القرآنية»: بوابة المستكشف العامة، كتالوج الموارد وتفاصيل الأصول، بوابة المطورين وإدارة المفاتيح، بوابة الناشرين لإدارة الموارد، ودليل معيار إتقان. ولا تشمل الدراسة بناء تطبيقات المصاحف النهائية للمستهلك، بل تركز على تجربة «المطور والمؤسسة» (B2D & B2B).
             </p>
           </div>
@@ -597,15 +597,15 @@ function renderSectionContent(sectionId: string) {
               </div>
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h4 className="text-xs font-bold text-fg">تنويه منهجي: دراسة افتراضية ونموذج محاكاة لتقريب الصورة</h4>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold border border-amber-500/20">
+                  <h4 className="text-sm font-bold text-fg">تنويه منهجي: دراسة افتراضية ونموذج محاكاة لتقريب الصورة</h4>
+                  <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold border border-amber-500/20">
                     Hypothetical / Simulated Case Study
                   </span>
                 </div>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <p className="text-base text-fg-muted leading-relaxed">
                   هذه الدراسة هي <strong>دراسة افتراضية قائمة على النمذجة والمحاكاة وليست دراسة ميدانية واقعية</strong>؛ أُعدّت بغرض <strong>تقريب الصورة العملية</strong> وتوضيح الرؤية أمام أصحاب المصلحة والمطورين، وبيان كيفية هندسة تجربة المستخدم (UX) وتجربة المطور (DX) لمنصة «دليل التقنيات القرآنية» كبنية تحتية رقمية قبل الدخول في مرحلة الاستثمار البرمجي والتنفيذ الفعلي.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-[11px]">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-sm">
                   <div className="p-2.5 rounded-lg bg-canvas border border-border/80">
                     <span className="font-bold text-fg block mb-1">🎯 الهدف: تقريب الرؤية</span>
                     <span className="text-fg-muted">تجسيد رحلة المستخدم وسيناريوهات الاعتماد والحوكمة لبناء فهم مشترك بين أصحاب القرار والمطورين.</span>
@@ -624,29 +624,29 @@ function renderSectionContent(sectionId: string) {
           </div>
 
           <div className="border border-border rounded-xl p-5 bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-3">الأساليب البحثية ونمذجة السيناريوهات (Simulation Methods)</h4>
+            <h4 className="text-sm font-bold text-fg mb-3">الأساليب البحثية ونمذجة السيناريوهات (Simulation Methods)</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="p-3 rounded-lg bg-subtle/50 border border-border">
-                <h5 className="text-xs font-bold text-fg mb-1">1. المقابلات النوعية المعمقة (Qualitative Simulation)</h5>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <h5 className="text-sm font-bold text-fg mb-1">1. المقابلات النوعية المعمقة (Qualitative Simulation)</h5>
+                <p className="text-base text-fg-muted leading-relaxed">
                   نمذجة 16 مقابلة استرشادية افتراضية مع مهندسي برمجيات، مسؤولي تقنية في دور نشر مصاحف، وباحثين في علوم البيانات ولغويات القرآن لتقريب متطلباتهم وتحدياتهم الواقعية.
                 </p>
               </div>
               <div className="p-3 rounded-lg bg-subtle/50 border border-border">
-                <h5 className="text-xs font-bold text-fg mb-1">2. الاستبيانات الكمية (Quantitative Simulation)</h5>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <h5 className="text-sm font-bold text-fg mb-1">2. الاستبيانات الكمية (Quantitative Simulation)</h5>
+                <p className="text-base text-fg-muted leading-relaxed">
                   محاكاة استبيان بحثي افتراضي لعينة من 86 مطوراً في مجتمعات البرمجة العربية والإسلامية لقياس التحديات والاحتياجات البرمجية المتوقعة.
                 </p>
               </div>
               <div className="p-3 rounded-lg bg-subtle/50 border border-border">
-                <h5 className="text-xs font-bold text-fg mb-1">3. التحليل المعياري للمنافسين (Benchmarking)</h5>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <h5 className="text-sm font-bold text-fg mb-1">3. التحليل المعياري للمنافسين (Benchmarking)</h5>
+                <p className="text-base text-fg-muted leading-relaxed">
                   تحليل أفضل الممارسات في مراكز المطورين ومنصات التوزيع العالمية مثل Stripe, GitHub Marketplace, Postman, و Quran.com API.
                 </p>
               </div>
               <div className="p-3 rounded-lg bg-subtle/50 border border-border">
-                <h5 className="text-xs font-bold text-fg mb-1">4. التدقيق الإرشادي للواجهات (Heuristic Evaluation)</h5>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <h5 className="text-sm font-bold text-fg mb-1">4. التدقيق الإرشادي للواجهات (Heuristic Evaluation)</h5>
+                <p className="text-base text-fg-muted leading-relaxed">
                   تقييم واجهات النماذج الأولية عبر معايير جاكوب نيلسن العشرة لقابلية الاستخدام والتوافق الكامل مع الثقافة والأنظمة ثنائية الاتجاه (RTL).
                 </p>
               </div>
@@ -654,8 +654,8 @@ function renderSectionContent(sectionId: string) {
           </div>
 
           <div className="border border-border rounded-xl p-5 bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-2">توزيع العينة الافتراضية الاسترشادية (Hypothetical Sample Breakdown)</h4>
-            <div className="space-y-2 text-xs">
+            <h4 className="text-sm font-bold text-fg mb-2">توزيع العينة الافتراضية الاسترشادية (Hypothetical Sample Breakdown)</h4>
+            <div className="space-y-2 text-sm">
               <div className="flex justify-between items-center py-1.5 border-b border-border/60">
                 <span className="text-fg-muted">مطورو تطبيقات جوال ومواقع مستقلون (تمثيل افتراضي)</span>
                 <span className="font-mono font-bold text-fg">42% (36 مشاركاً)</span>
@@ -681,9 +681,9 @@ function renderSectionContent(sectionId: string) {
       return (
         <div className="space-y-6">
           <div className="border border-border rounded-xl p-5 bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-3">مصفوفة أصحاب المصلحة (Stakeholder Map)</h4>
+            <h4 className="text-sm font-bold text-fg mb-3">مصفوفة أصحاب المصلحة (Stakeholder Map)</h4>
             <div className="overflow-x-auto">
-              <table className="w-full text-xs text-start">
+              <table className="w-full text-sm text-start">
                 <thead>
                   <tr className="border-b border-border text-fg-subtle">
                     <th className="py-2 px-3 text-start">الطرف المعني</th>
@@ -730,30 +730,30 @@ function renderSectionContent(sectionId: string) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-xl border border-border bg-subtle/30">
               <span className="text-2xl font-bold font-mono text-qtd-700 dark:text-qtd-400 block mb-1">78%</span>
-              <h5 className="text-xs font-bold text-fg mb-1">معاناة مع رسم الخط العثماني</h5>
-              <p className="text-xs text-fg-muted">
+              <h5 className="text-sm font-bold text-fg mb-1">معاناة مع رسم الخط العثماني</h5>
+              <p className="text-base text-fg-muted">
                 أبلغوا عن مشاكل في تراكب علامات التشكيل وسقوط المحاذاة على شاشات الجوال.
               </p>
             </div>
             <div className="p-4 rounded-xl border border-border bg-subtle/30">
               <span className="text-2xl font-bold font-mono text-qtd-700 dark:text-qtd-400 block mb-1">71%</span>
-              <h5 className="text-xs font-bold text-fg mb-1">توقف مفاجئ لـ APIs غير رسمية</h5>
-              <p className="text-xs text-fg-muted">
+              <h5 className="text-sm font-bold text-fg mb-1">توقف مفاجئ لـ APIs غير رسمية</h5>
+              <p className="text-base text-fg-muted">
                 عانوا من تعطل تطبيقاتهم بسبب تغيير نقاط النهاية دون إشعار مسبق أو SLAs.
               </p>
             </div>
             <div className="p-4 rounded-xl border border-border bg-subtle/30">
               <span className="text-2xl font-bold font-mono text-qtd-700 dark:text-qtd-400 block mb-1">84%</span>
-              <h5 className="text-xs font-bold text-fg mb-1">مطالبة بشهادة إسناد موثقة</h5>
-              <p className="text-xs text-fg-muted">
+              <h5 className="text-sm font-bold text-fg mb-1">مطالبة بشهادة إسناد موثقة</h5>
+              <p className="text-base text-fg-muted">
                 يعتبرون وجود جهة شرعية معتمدة حاسماً قبل اعتماد أي حزمة برمجية قرآنية.
               </p>
             </div>
           </div>
 
           <div className="border border-border rounded-xl p-5 bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-3">أبرز المشكلات ونقاط الألم المستخلصة (Pain Points)</h4>
-            <div className="space-y-3 text-xs text-fg-muted">
+            <h4 className="text-sm font-bold text-fg mb-3">أبرز المشكلات ونقاط الألم المستخلصة (Pain Points)</h4>
+            <div className="space-y-3 text-sm text-fg-muted">
               <div className="p-3 rounded-lg border border-border bg-subtle/20 flex items-start gap-2.5">
                 <AlertCircle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
                 <div>
@@ -790,27 +790,27 @@ function renderSectionContent(sectionId: string) {
                 <div className="flex items-center justify-between mb-3">
                   <div>
                     <h4 className="text-sm font-bold text-fg">عمر العوضي (29 عاماً)</h4>
-                    <span className="text-[11px] text-qtd-700 dark:text-qtd-300 font-mono">Senior Flutter Developer</span>
+                    <span className="text-xs text-qtd-700 dark:text-qtd-300 font-mono">Senior Flutter Developer</span>
                   </div>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-subtle text-fg-muted border border-border">
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-subtle text-fg-muted border border-border">
                     مطور جوال مستقل
                   </span>
                 </div>
-                <p className="text-xs text-fg-muted italic mb-3 bg-subtle/40 p-2.5 rounded-lg border-s-2 border-qtd-600">
+                <p className="text-base text-fg-muted italic mb-3 bg-subtle/40 p-2.5 rounded-lg border-s-2 border-qtd-600">
                   «أريد حزمة Dart موثوقة لمزامنة التلاوة مع الآيات بنقرة واحدة، ولا أريد قضاء أسبوعين في تصحيح أخطاء التوقيت اليدوي.»
                 </p>
-                <div className="space-y-2 text-xs">
+                <div className="space-y-2 text-sm">
                   <div>
-                    <strong className="text-fg text-[11px] block">الأهداف:</strong>
+                    <strong className="text-fg text-sm block">الأهداف:</strong>
                     <span className="text-fg-muted">تطوير تطبيق مصحف سريع وخفيف، دمج تفاسير معتمدة، والتأكد من خلو النص من أي تحريف.</span>
                   </div>
                   <div>
-                    <strong className="text-fg text-[11px] block">نقاط الألم:</strong>
+                    <strong className="text-fg text-sm block">نقاط الألم:</strong>
                     <span className="text-fg-muted">تشتت مستودعات GitHub، انعدام التوثيق باللغة العربية، وتعطل روابط التحميل القديمة.</span>
                   </div>
                 </div>
               </div>
-              <div className="mt-4 pt-3 border-t border-border/80 flex items-center justify-between text-[11px] text-fg-subtle font-mono">
+              <div className="mt-4 pt-3 border-t border-border/80 flex items-center justify-between text-xs text-fg-subtle font-mono">
                 <span>التقنيات: Flutter, Dart, REST API</span>
                 <span>الاستخدام: أسبوعي</span>
               </div>
@@ -822,27 +822,27 @@ function renderSectionContent(sectionId: string) {
                 <div className="flex items-center justify-between mb-3">
                   <div>
                     <h4 className="text-sm font-bold text-fg">د. عبد الرحمن الشهري (46 عاماً)</h4>
-                    <span className="text-[11px] text-qtd-700 dark:text-qtd-300 font-mono">مدير مركز تحكيم ومحقق قرآني</span>
+                    <span className="text-xs text-qtd-700 dark:text-qtd-300 font-mono">مدير مركز تحكيم ومحقق قرآني</span>
                   </div>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-subtle text-fg-muted border border-border">
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-subtle text-fg-muted border border-border">
                     ناشر ومحقق معتمد
                   </span>
                 </div>
-                <p className="text-xs text-fg-muted italic mb-3 bg-subtle/40 p-2.5 rounded-lg border-s-2 border-qtd-600">
+                <p className="text-base text-fg-muted italic mb-3 bg-subtle/40 p-2.5 rounded-lg border-s-2 border-qtd-600">
                   «بيانات المصحف أمانة شرعية عظيمة، نحتاج لتوثيق كل إصدار برقم معتمد ومتابعة دقيقة لأي خطأ محتمل في ثوانٍ معدودة.»
                 </p>
-                <div className="space-y-2 text-xs">
+                <div className="space-y-2 text-sm">
                   <div>
-                    <strong className="text-fg text-[11px] block">الأهداف:</strong>
+                    <strong className="text-fg text-sm block">الأهداف:</strong>
                     <span className="text-fg-muted">نشر نصوص المصحف بالرسم العثماني المحقق، حماية المصنفات الوقفية، وتتبع الجهات المستفيدة.</span>
                   </div>
                   <div>
-                    <strong className="text-fg text-[11px] block">نقاط الألم:</strong>
+                    <strong className="text-fg text-sm block">نقاط الألم:</strong>
                     <span className="text-fg-muted">استخدام البيانات في مشاريع دون إذن أو تشويه علامات الضبط، وصعوبة إدارة التراخيص.</span>
                   </div>
                 </div>
               </div>
-              <div className="mt-4 pt-3 border-t border-border/80 flex items-center justify-between text-[11px] text-fg-subtle font-mono">
+              <div className="mt-4 pt-3 border-t border-border/80 flex items-center justify-between text-xs text-fg-subtle font-mono">
                 <span>الاهتمام: التوثيق الشرعي، التراخيص</span>
                 <span>الاستخدام: دوري</span>
               </div>
@@ -854,27 +854,27 @@ function renderSectionContent(sectionId: string) {
                 <div className="flex items-center justify-between mb-3">
                   <div>
                     <h4 className="text-sm font-bold text-fg">سارة الشمري (26 عاماً)</h4>
-                    <span className="text-[11px] text-qtd-700 dark:text-qtd-300 font-mono">AI & NLP Data Scientist</span>
+                    <span className="text-xs text-qtd-700 dark:text-qtd-300 font-mono">AI & NLP Data Scientist</span>
                   </div>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-subtle text-fg-muted border border-border">
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-subtle text-fg-muted border border-border">
                     باحثة بيانات
                   </span>
                 </div>
-                <p className="text-xs text-fg-muted italic mb-3 bg-subtle/40 p-2.5 rounded-lg border-s-2 border-qtd-600">
+                <p className="text-base text-fg-muted italic mb-3 bg-subtle/40 p-2.5 rounded-lg border-s-2 border-qtd-600">
                   «أحتاج لمجموعات بيانات قرآنية مهيكلة بصيغ Parquet/JSONL نظيفة لبحوث الاسترجاع الدلالي، مع الالتزام التام بعدم توليد النص بالذكاء الاصطناعي.»
                 </p>
-                <div className="space-y-2 text-xs">
+                <div className="space-y-2 text-sm">
                   <div>
-                    <strong className="text-fg text-[11px] block">الأهداف:</strong>
+                    <strong className="text-fg text-sm block">الأهداف:</strong>
                     <span className="text-fg-muted">تدريب نماذج بحث دلالي وتصنيف موضوعي معتمد للآيات وتفاسيرها دون أي هلوسة توليدية.</span>
                   </div>
                   <div>
-                    <strong className="text-fg text-[11px] block">نقاط الألم:</strong>
+                    <strong className="text-fg text-sm block">نقاط الألم:</strong>
                     <span className="text-fg-muted">عدم نظافة البيانات وتفاوت التشكيل بين الآيات، وغياب تراخيص البحث الأكاديمي الصريحة.</span>
                   </div>
                 </div>
               </div>
-              <div className="mt-4 pt-3 border-t border-border/80 flex items-center justify-between text-[11px] text-fg-subtle font-mono">
+              <div className="mt-4 pt-3 border-t border-border/80 flex items-center justify-between text-xs text-fg-subtle font-mono">
                 <span>التقنيات: Python, Pandas, HuggingFace</span>
                 <span>الاستخدام: مكثف</span>
               </div>
@@ -886,27 +886,27 @@ function renderSectionContent(sectionId: string) {
                 <div className="flex items-center justify-between mb-3">
                   <div>
                     <h4 className="text-sm font-bold text-fg">طارق المنصور (34 عاماً)</h4>
-                    <span className="text-[11px] text-qtd-700 dark:text-qtd-300 font-mono">Typography & Web Engineer</span>
+                    <span className="text-xs text-qtd-700 dark:text-qtd-300 font-mono">Typography & Web Engineer</span>
                   </div>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-subtle text-fg-muted border border-border">
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-subtle text-fg-muted border border-border">
                     مهندس خطوط وواجهات
                   </span>
                 </div>
-                <p className="text-xs text-fg-muted italic mb-3 bg-subtle/40 p-2.5 rounded-lg border-s-2 border-qtd-600">
+                <p className="text-base text-fg-muted italic mb-3 bg-subtle/40 p-2.5 rounded-lg border-s-2 border-qtd-600">
                   «خطوط المصحف الحاسوبية ثقيلة جداً وتسبب وميضاً في المتصفحات، أحتاج خطوط WOFF2 محسنة متوافقة 100% مع معايير يونيكود.»
                 </p>
-                <div className="space-y-2 text-xs">
+                <div className="space-y-2 text-sm">
                   <div>
-                    <strong className="text-fg text-[11px] block">الأهداف:</strong>
+                    <strong className="text-fg text-sm block">الأهداف:</strong>
                     <span className="text-fg-muted">عرض المصحف بجمالية عثمانية دون التأثير على أداء وسرعة تحميل صفحات الويب.</span>
                   </div>
                   <div>
-                    <strong className="text-fg text-[11px] block">نقاط الألم:</strong>
+                    <strong className="text-fg text-sm block">نقاط الألم:</strong>
                     <span className="text-fg-muted">مشاكل الأرقام القرآنية، علامات الوقف المكسورة، وتفاوت دعم المتصفحات على أجهزة iOS و Android.</span>
                   </div>
                 </div>
               </div>
-              <div className="mt-4 pt-3 border-t border-border/80 flex items-center justify-between text-[11px] text-fg-subtle font-mono">
+              <div className="mt-4 pt-3 border-t border-border/80 flex items-center justify-between text-xs text-fg-subtle font-mono">
                 <span>التقنيات: Web Fonts, CSS, OpenType</span>
                 <span>الاستخدام: دوري</span>
               </div>
@@ -919,7 +919,7 @@ function renderSectionContent(sectionId: string) {
       return (
         <div className="space-y-6">
           <div className="border border-border rounded-xl p-5 bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-4">خريطة رحلة المطور عبر 7 محطات (End-to-End User Journey)</h4>
+            <h4 className="text-sm font-bold text-fg mb-4">خريطة رحلة المطور عبر 7 محطات (End-to-End User Journey)</h4>
             <div className="space-y-4">
               {[
                 {
@@ -965,17 +965,17 @@ function renderSectionContent(sectionId: string) {
                   solution: 'تدوير مفاتيح مرن بفترة سماح 24 ساعة للمفتاح القديم دون توقف.',
                 },
               ].map((item, idx) => (
-                <div key={idx} className="p-3.5 rounded-lg border border-border bg-subtle/20 flex flex-col sm:flex-row sm:items-start justify-between gap-3 text-xs">
+                <div key={idx} className="p-3.5 rounded-lg border border-border bg-subtle/20 flex flex-col sm:flex-row sm:items-start justify-between gap-3 text-sm">
                   <div className="sm:w-1/3">
-                    <strong className="text-fg font-bold block text-xs">{item.step}</strong>
+                    <strong className="text-fg font-bold block text-sm">{item.step}</strong>
                     <span className="text-fg-muted mt-1 block">{item.action}</span>
                   </div>
                   <div className="sm:w-1/3 bg-amber-50 dark:bg-amber-950/40 p-2.5 rounded-md border border-amber-200/60 dark:border-amber-800/60">
-                    <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400 block mb-0.5">نقطة الاحتكاك (Friction)</span>
+                    <span className="text-sm font-bold text-amber-700 dark:text-amber-400 block mb-0.5">نقطة الاحتكاك (Friction)</span>
                     <span className="text-amber-800 dark:text-amber-300">{item.friction}</span>
                   </div>
                   <div className="sm:w-1/3 bg-emerald-50 dark:bg-emerald-950/40 p-2.5 rounded-md border border-emerald-200/60 dark:border-emerald-800/60">
-                    <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 block mb-0.5">حل دليل التقنيات القرآنية المصمم</span>
+                    <span className="text-sm font-bold text-emerald-700 dark:text-emerald-400 block mb-0.5">حل دليل التقنيات القرآنية المصمم</span>
                     <span className="text-emerald-800 dark:text-emerald-300">{item.solution}</span>
                   </div>
                 </div>
@@ -989,9 +989,9 @@ function renderSectionContent(sectionId: string) {
       return (
         <div className="space-y-6">
           <div className="border border-border rounded-xl p-5 bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-3">مصفوفة المقارنة المرجعية (Competitive Benchmarking)</h4>
+            <h4 className="text-sm font-bold text-fg mb-3">مصفوفة المقارنة المرجعية (Competitive Benchmarking)</h4>
             <div className="overflow-x-auto">
-              <table className="w-full text-xs text-start">
+              <table className="w-full text-sm text-start">
                 <thead>
                   <tr className="border-b border-border text-fg-subtle">
                     <th className="py-2.5 px-3 text-start">المعيار / المنصة</th>
@@ -1043,8 +1043,8 @@ function renderSectionContent(sectionId: string) {
           </div>
 
           <div className="p-4 rounded-xl border border-border bg-subtle/30">
-            <h4 className="text-xs font-bold text-fg mb-1.5">الفجوة والفرصة السوقية لـ «دليل التقنيات القرآنية»</h4>
-            <p className="text-xs text-fg-muted leading-relaxed">
+            <h4 className="text-sm font-bold text-fg mb-1.5">الفجوة والفرصة السوقية لـ «دليل التقنيات القرآنية»</h4>
+            <p className="text-base text-fg-muted leading-relaxed">
               ينفرد دليل التقنيات القرآنية بسد الفجوة بين عالم الحوكمة الشرعية والعلمية الرصينة وعالم تجربة المطور البرمجية الحديثة (Developer Experience). لا توجد منصة عالمية تجمع التحقق الشرعي، وتوفير الخطوط العثمانية، وحزم SDK، وبيئات التجربة في واجهة عربية واحدة تحمي قدسية النص القرآني وتمكّن المطورين.
             </p>
           </div>
@@ -1055,11 +1055,11 @@ function renderSectionContent(sectionId: string) {
       return (
         <div className="space-y-6">
           <div className="border border-border rounded-xl p-5 bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-3">ترتيب الأولويات بنموذج MoSCoW</h4>
+            <h4 className="text-sm font-bold text-fg mb-3">ترتيب الأولويات بنموذج MoSCoW</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="p-4 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20">
-                <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 font-mono">Must Have (إلزامي للإطلاق)</span>
-                <ul className="mt-2 space-y-1.5 text-xs text-fg-muted list-disc list-inside">
+                <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 font-mono">Must Have (إلزامي للإطلاق)</span>
+                <ul className="mt-2 space-y-1.5 text-base text-fg-muted list-disc list-inside">
                   <li>كتالوج الموارد الـ 11 مع محرك بحث وفلترة متعددة الأبعاد.</li>
                   <li>شارات معيار إتقان الأربع مع تفاصيل طبقات الفحص.</li>
                   <li>نظام إصدار مفاتيح API وتشفيرها التام بواسطة SHA-256.</li>
@@ -1069,8 +1069,8 @@ function renderSectionContent(sectionId: string) {
               </div>
 
               <div className="p-4 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50/40 dark:bg-blue-950/20">
-                <span className="text-[11px] font-bold text-blue-700 dark:text-blue-400 font-mono">Should Have (هام جداً)</span>
-                <ul className="mt-2 space-y-1.5 text-xs text-fg-muted list-disc list-inside">
+                <span className="text-xs font-bold text-blue-700 dark:text-blue-400 font-mono">Should Have (هام جداً)</span>
+                <ul className="mt-2 space-y-1.5 text-base text-fg-muted list-disc list-inside">
                   <li>بيئة تجربة تفاعلية (Interactive Sandbox / Playground).</li>
                   <li>تدوير مفاتيح الـ API بفترة سماح 24 ساعة للمفتاح القديم.</li>
                   <li>لوحة مراقبة حية لاستهلاك الحصص ونسب الأخطاء وزمن التأخير.</li>
@@ -1079,8 +1079,8 @@ function renderSectionContent(sectionId: string) {
               </div>
 
               <div className="p-4 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/20">
-                <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 font-mono">Could Have (مرغوب في مراحل لاحقة)</span>
-                <ul className="mt-2 space-y-1.5 text-xs text-fg-muted list-disc list-inside">
+                <span className="text-xs font-bold text-amber-700 dark:text-amber-400 font-mono">Could Have (مرغوب في مراحل لاحقة)</span>
+                <ul className="mt-2 space-y-1.5 text-base text-fg-muted list-disc list-inside">
                   <li>فاحص آلي مدمج في GitHub Actions للتحقق من الموارد قبل النشر.</li>
                   <li>إشعارات عبر Webhooks للناشرين عند حدوث طلبات جديدة.</li>
                   <li>واجهة GraphQL موازية لنقاط نهاية REST.</li>
@@ -1088,8 +1088,8 @@ function renderSectionContent(sectionId: string) {
               </div>
 
               <div className="p-4 rounded-xl border border-border bg-subtle/40">
-                <span className="text-[11px] font-bold text-fg-subtle font-mono">Won't Have (مستبعد نظامياً)</span>
-                <ul className="mt-2 space-y-1.5 text-xs text-fg-muted list-disc list-inside">
+                <span className="text-xs font-bold text-fg-subtle font-mono">Won't Have (مستبعد نظامياً)</span>
+                <ul className="mt-2 space-y-1.5 text-base text-fg-muted list-disc list-inside">
                   <li>توليد نصوص قرآنية بواسطة نماذج الذكاء الاصطناعي التوليدي (محظور تماماً).</li>
                   <li>بيع الموارد القرآنية أو تحويل المنصة لمتجر تجاري مغلق.</li>
                   <li>قبول موارد غير محددة التراخيص أو مجهولة المصدر.</li>
@@ -1104,10 +1104,10 @@ function renderSectionContent(sectionId: string) {
       return (
         <div className="space-y-6">
           <div className="border border-border rounded-xl p-5 bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-3">هيكلية تصنيف الأصول الـ 11 عبر العائلات الخمس</h4>
+            <h4 className="text-sm font-bold text-fg mb-3">هيكلية تصنيف الأصول الـ 11 عبر العائلات الخمس</h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               <div className="p-3 rounded-lg border border-border bg-subtle/30">
-                <strong className="text-xs font-bold text-emerald-600 dark:text-emerald-400 block mb-1">1. النصوص والعلوم</strong>
+                <strong className="text-sm font-bold text-emerald-600 dark:text-emerald-400 block mb-1">1. النصوص والعلوم</strong>
                 <ul className="text-xs text-fg-muted space-y-0.5 font-mono">
                   <li>• مصحف رقمي (Mushaf)</li>
                   <li>• تفسير وبيان (Tafsir)</li>
@@ -1117,7 +1117,7 @@ function renderSectionContent(sectionId: string) {
               </div>
 
               <div className="p-3 rounded-lg border border-border bg-subtle/30">
-                <strong className="text-xs font-bold text-amber-600 dark:text-amber-400 block mb-1">2. الصوتيات والوسائط</strong>
+                <strong className="text-sm font-bold text-amber-600 dark:text-amber-400 block mb-1">2. الصوتيات والوسائط</strong>
                 <ul className="text-xs text-fg-muted space-y-0.5 font-mono">
                   <li>• تلاوة وقراءات (Recitation)</li>
                   <li>• توقيتات التزامن (Timestamps)</li>
@@ -1125,7 +1125,7 @@ function renderSectionContent(sectionId: string) {
               </div>
 
               <div className="p-3 rounded-lg border border-border bg-subtle/30">
-                <strong className="text-xs font-bold text-cyan-600 dark:text-cyan-400 block mb-1">3. الخطوط والطباعة</strong>
+                <strong className="text-sm font-bold text-cyan-600 dark:text-cyan-400 block mb-1">3. الخطوط والطباعة</strong>
                 <ul className="text-xs text-fg-muted space-y-0.5 font-mono">
                   <li>• خط طباعي عثماني (Font)</li>
                   <li>• حزم محارف يونيكود (Glyphs)</li>
@@ -1133,7 +1133,7 @@ function renderSectionContent(sectionId: string) {
               </div>
 
               <div className="p-3 rounded-lg border border-border bg-subtle/30">
-                <strong className="text-xs font-bold text-blue-600 dark:text-blue-400 block mb-1">4. البرمجيات والواجهات</strong>
+                <strong className="text-sm font-bold text-blue-600 dark:text-blue-400 block mb-1">4. البرمجيات والواجهات</strong>
                 <ul className="text-xs text-fg-muted space-y-0.5 font-mono">
                   <li>• واجهة API سحابية (API)</li>
                   <li>• حزمة برمجية (SDK)</li>
@@ -1143,7 +1143,7 @@ function renderSectionContent(sectionId: string) {
               </div>
 
               <div className="p-3 rounded-lg border border-border bg-subtle/30">
-                <strong className="text-xs font-bold text-purple-600 dark:text-purple-400 block mb-1">5. البيانات المنظمة</strong>
+                <strong className="text-sm font-bold text-purple-600 dark:text-purple-400 block mb-1">5. البيانات المنظمة</strong>
                 <ul className="text-xs text-fg-muted space-y-0.5 font-mono">
                   <li>• مجموعة بيانات (Dataset)</li>
                   <li>• فهارس السور والآيات (Indices)</li>
@@ -1153,8 +1153,8 @@ function renderSectionContent(sectionId: string) {
           </div>
 
           <div className="p-4 rounded-xl border border-border bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-2">نظام البحث والتنقل الذكي (Search & Faceting)</h4>
-            <p className="text-xs text-fg-muted leading-relaxed">
+            <h4 className="text-sm font-bold text-fg mb-2">نظام البحث والتنقل الذكي (Search & Faceting)</h4>
+            <p className="text-base text-fg-muted leading-relaxed">
               يعتمد البحث على تطبيع الحروف العربية آلياً (معالجة الهمزات، الياء والألف المقصورة، وحذف التشكيل الاختياري)، مع دعم لوحة الأوامر المنبثقة (Command Palette عبر اختصار Ctrl+K) للوصول الفوري لأي مورد أو ناشر أو دليل.
             </p>
           </div>
@@ -1165,36 +1165,36 @@ function renderSectionContent(sectionId: string) {
       return (
         <div className="space-y-6">
           <div className="border border-border rounded-xl p-5 bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-3">مستويات معيار «إتقان» الأربعة (Itqan Standard Tiers)</h4>
+            <h4 className="text-sm font-bold text-fg mb-3">مستويات معيار «إتقان» الأربعة (Itqan Standard Tiers)</h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <div className="p-3 rounded-lg border border-border bg-subtle/20 text-start">
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-fg-subtle font-bold">المستوى 1</span>
-                <h5 className="text-xs font-bold text-fg mt-2 mb-1">إتقان أساسي (Basic)</h5>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-fg-subtle font-bold">المستوى 1</span>
+                <h5 className="text-sm font-bold text-fg mt-2 mb-1">إتقان أساسي (Basic)</h5>
+                <p className="text-base text-fg-muted leading-relaxed">
                   فحص آلي لسلامة ملف README، وضوح رخصة المصدر، واكتمال بيانات الناشر.
                 </p>
               </div>
 
               <div className="p-3 rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50/20 dark:bg-blue-950/20 text-start">
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 font-bold">المستوى 2</span>
-                <h5 className="text-xs font-bold text-fg mt-2 mb-1">إتقان موثّق (Verified)</h5>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 font-bold">المستوى 2</span>
+                <h5 className="text-sm font-bold text-fg mt-2 mb-1">إتقان موثّق (Verified)</h5>
+                <p className="text-base text-fg-muted leading-relaxed">
                   فحص برمجي لهيكلية الـ Schema، وتوافق يونيكود، وتغطية الاختبارات، وخلو الكود من التوليد العشوائي.
                 </p>
               </div>
 
               <div className="p-3 rounded-lg border border-emerald-200 dark:border-emerald-800 bg-emerald-50/20 dark:bg-emerald-950/20 text-start">
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 font-bold">المستوى 3</span>
-                <h5 className="text-xs font-bold text-fg mt-2 mb-1">إتقان معتمد (Certified)</h5>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 font-bold">المستوى 3</span>
+                <h5 className="text-sm font-bold text-fg mt-2 mb-1">إتقان معتمد (Certified)</h5>
+                <p className="text-base text-fg-muted leading-relaxed">
                   مراجعة بشرية ثنائية من محكم قرآني ومراجع تقني معتمد للتأكد من مطابقة الرسم والتشكيل.
                 </p>
               </div>
 
               <div className="p-3 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50/20 dark:bg-amber-950/20 text-start">
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300 font-bold">المستوى 4</span>
-                <h5 className="text-xs font-bold text-fg mt-2 mb-1">إتقان ذهبي (Gold Standard)</h5>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300 font-bold">المستوى 4</span>
+                <h5 className="text-sm font-bold text-fg mt-2 mb-1">إتقان ذهبي (Gold Standard)</h5>
+                <p className="text-base text-fg-muted leading-relaxed">
                   اعتماد رسمي من هيئة إشرافية عليا، مع تغطية اختبارات بنسبة تتجاوز 95%، واستقرار تشغيلي طويل.
                 </p>
               </div>
@@ -1202,8 +1202,8 @@ function renderSectionContent(sectionId: string) {
           </div>
 
           <div className="p-4 rounded-xl border border-border bg-subtle/30">
-            <h4 className="text-xs font-bold text-fg mb-1.5">سجل الشفافية والسحب (Revocations Transparency)</h4>
-            <p className="text-xs text-fg-muted leading-relaxed">
+            <h4 className="text-sm font-bold text-fg mb-1.5">سجل الشفافية والسحب (Revocations Transparency)</h4>
+            <p className="text-base text-fg-muted leading-relaxed">
               إذا اكتُشف أي خطأ في نص أو مورد منشور، يتم تعليق المورد فوراً وإرسال تنبيه آلي لكافة المطورين المرتبطين به عبر البريد وWebhooks. وتلتزم المنصة بسجل سحب علني يوثق سبب التعليق والنسخة المصححة لضمان أقصى درجات المصداقية.
             </p>
           </div>
@@ -1215,31 +1215,31 @@ function renderSectionContent(sectionId: string) {
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-xl border border-border bg-canvas">
-              <span className="text-[11px] font-bold text-qtd-700 dark:text-qtd-400 font-mono">المسار 1</span>
-              <h5 className="text-xs font-bold text-fg mt-1 mb-2">وصول مفتوح (Open Access)</h5>
-              <p className="text-xs text-fg-muted">
+              <span className="text-xs font-bold text-qtd-700 dark:text-qtd-400 font-mono">المسار 1</span>
+              <h5 className="text-sm font-bold text-fg mt-1 mb-2">وصول مفتوح (Open Access)</h5>
+              <p className="text-base text-fg-muted">
                 متاح مباشرة بدون مفتاح أو تسجيل للمكتبات والخطوط والموارد المجانية المفتوحة.
               </p>
             </div>
             <div className="p-4 rounded-xl border border-border bg-canvas">
-              <span className="text-[11px] font-bold text-qtd-700 dark:text-qtd-400 font-mono">المسار 2</span>
-              <h5 className="text-xs font-bold text-fg mt-1 mb-2">مفتاح شخصي (Key Required)</h5>
-              <p className="text-xs text-fg-muted">
+              <span className="text-xs font-bold text-qtd-700 dark:text-qtd-400 font-mono">المسار 2</span>
+              <h5 className="text-sm font-bold text-fg mt-1 mb-2">مفتاح شخصي (Key Required)</h5>
+              <p className="text-base text-fg-muted">
                 إصدار فوري بنقرة واحدة من بوابة المطور لتنظيم الحصص ومتابعة الاستهلاك ومعدل الطلب.
               </p>
             </div>
             <div className="p-4 rounded-xl border border-border bg-canvas">
-              <span className="text-[11px] font-bold text-qtd-700 dark:text-qtd-400 font-mono">المسار 3</span>
-              <h5 className="text-xs font-bold text-fg mt-1 mb-2">بالموافقة (Approval Required)</h5>
-              <p className="text-xs text-fg-muted">
+              <span className="text-xs font-bold text-qtd-700 dark:text-qtd-400 font-mono">المسار 3</span>
+              <h5 className="text-sm font-bold text-fg mt-1 mb-2">بالموافقة (Approval Required)</h5>
+              <p className="text-base text-fg-muted">
                 للموارد المؤسسية الحساسة، بطلب إلكتروني بسيط يوضح الغرض والـ SLA المحدد للمراجعة.
               </p>
             </div>
           </div>
 
           <div className="border border-border rounded-xl p-5 bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-3">دورة حياة المفتاح الآمن (API Key Lifecycle)</h4>
-            <div className="space-y-2 text-xs text-fg-muted">
+            <h4 className="text-sm font-bold text-fg mb-3">دورة حياة المفتاح الآمن (API Key Lifecycle)</h4>
+            <div className="space-y-2 text-sm text-fg-muted">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-qtd-600 shrink-0" />
                 <span><strong>التشفير غير القابل للعكس:</strong> تخزين تجزئة المفتاح عبر SHA-256 مع Salt، وإظهار المفتاح كاملاً مرة واحدة فقط عند الإنشاء.</span>
@@ -1261,29 +1261,29 @@ function renderSectionContent(sectionId: string) {
       return (
         <div className="space-y-6">
           <div className="border border-border rounded-xl p-5 bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-3">ركائز تجربة المطور (Developer Experience Pillars)</h4>
+            <h4 className="text-sm font-bold text-fg mb-3">ركائز تجربة المطور (Developer Experience Pillars)</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="p-3 rounded-lg border border-border bg-subtle/30">
-                <strong className="text-xs font-bold text-fg block mb-1">1. البدء السريع (Quick Start)</strong>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <strong className="text-sm font-bold text-fg block mb-1">1. البدء السريع (Quick Start)</strong>
+                <p className="text-base text-fg-muted leading-relaxed">
                   نماذج كود جاهزة قابلة للنسخ والتشغيل الفوري بخمس لغات: TypeScript/JavaScript, Python, Flutter/Dart, Swift, و cURL.
                 </p>
               </div>
               <div className="p-3 rounded-lg border border-border bg-subtle/30">
-                <strong className="text-xs font-bold text-fg block mb-1">2. بيئة التجربة التفاعلية (API Sandbox)</strong>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <strong className="text-sm font-bold text-fg block mb-1">2. بيئة التجربة التفاعلية (API Sandbox)</strong>
+                <p className="text-base text-fg-muted leading-relaxed">
                   إمكانية استدعاء نقاط النهاية مباشرة من المتصفح وتعديل المعاملات (السورة، الآية، القراءة) ورؤية الـ JSON الحقيقي دون كتابة سطر كود.
                 </p>
               </div>
               <div className="p-3 rounded-lg border border-border bg-subtle/30">
-                <strong className="text-xs font-bold text-fg block mb-1">3. الأخطاء المعيارية (RFC 7807)</strong>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <strong className="text-sm font-bold text-fg block mb-1">3. الأخطاء المعيارية (RFC 7807)</strong>
+                <p className="text-base text-fg-muted leading-relaxed">
                   رسائل خطأ قياسية واضحة تتضمن: كود الخطأ، السبب باللغة العربية والإنجليزية، وتلميحاً مباشراً لكيفية تصحيح الطلب.
                 </p>
               </div>
               <div className="p-3 rounded-lg border border-border bg-subtle/30">
-                <strong className="text-xs font-bold text-fg block mb-1">4. توثيق OpenAPI / Swagger موحد</strong>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <strong className="text-sm font-bold text-fg block mb-1">4. توثيق OpenAPI / Swagger موحد</strong>
+                <p className="text-base text-fg-muted leading-relaxed">
                   مواصفات قياسية قابلة للاستيراد في Postman أو توليد عملاء برمجيات (SDK Clients) آلياً لأي لغة جديدة.
                 </p>
               </div>
@@ -1296,8 +1296,8 @@ function renderSectionContent(sectionId: string) {
       return (
         <div className="space-y-6">
           <div className="border border-border rounded-xl p-5 bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-3">التصميم العربي وإتاحة الوصول (RTL & A11y Standards)</h4>
-            <div className="space-y-3 text-xs text-fg-muted">
+            <h4 className="text-sm font-bold text-fg mb-3">التصميم العربي وإتاحة الوصول (RTL & A11y Standards)</h4>
+            <div className="space-y-3 text-sm text-fg-muted">
               <div className="p-3 rounded-lg border border-border bg-subtle/30">
                 <strong className="text-fg block mb-1">التوافق البصري العربي (RTL-First Typography):</strong>
                 استخدام خط الثمانية (Thmanyah Sans) للنصوص التقنية، وخط Suisse للأرقام والرموز البرمجية، مع ضبط المسافات الأفقية وهوامش القراءة لتناسب طبيعة الخط العربي.
@@ -1319,23 +1319,23 @@ function renderSectionContent(sectionId: string) {
       return (
         <div className="space-y-6">
           <div className="border border-border rounded-xl p-5 bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-3">المحتوى والنبرة التحريرية (Tone of Voice)</h4>
+            <h4 className="text-sm font-bold text-fg mb-3">المحتوى والنبرة التحريرية (Tone of Voice)</h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="p-3 rounded-lg border border-border bg-subtle/30">
-                <strong className="text-xs font-bold text-fg block mb-1">الرصانة والوقار</strong>
-                <p className="text-xs text-fg-muted">
+                <strong className="text-sm font-bold text-fg block mb-1">الرصانة والوقار</strong>
+                <p className="text-base text-fg-muted">
                   لغة هادئة ومحترمة تعكس قدسية القرآن الكريم وتتجنب العبارات التسويقية المبتذلة أو المبالغة غير العلمية.
                 </p>
               </div>
               <div className="p-3 rounded-lg border border-border bg-subtle/30">
-                <strong className="text-xs font-bold text-fg block mb-1">الدقة البرمجية</strong>
-                <p className="text-xs text-fg-muted">
+                <strong className="text-sm font-bold text-fg block mb-1">الدقة البرمجية</strong>
+                <p className="text-base text-fg-muted">
                   مصطلحات برمجية دقيقة تجمع بين التعبير العربي الأصيل والرموز البرمجية العالمية المتعارف عليها لدى المطورين.
                 </p>
               </div>
               <div className="p-3 rounded-lg border border-border bg-subtle/30">
-                <strong className="text-xs font-bold text-fg block mb-1">الإرشاد والتمكين</strong>
-                <p className="text-xs text-fg-muted">
+                <strong className="text-sm font-bold text-fg block mb-1">الإرشاد والتمكين</strong>
+                <p className="text-base text-fg-muted">
                   رسائل أخطاء وإشعارات موجهة تساعد المطور على حل المشكلة فوراً بدلاً من الاكتفاء بإلقاء الخطأ التقني.
                 </p>
               </div>
@@ -1343,7 +1343,7 @@ function renderSectionContent(sectionId: string) {
           </div>
 
           <div className="p-4 rounded-xl border border-border bg-subtle/20">
-            <h4 className="text-xs font-bold text-fg mb-2">المعجم المصطلحي المعتمد</h4>
+            <h4 className="text-sm font-bold text-fg mb-2">المعجم المصطلحي المعتمد</h4>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
               <div className="p-2 rounded bg-canvas border border-border">رواية • Recitation</div>
               <div className="p-2 rounded bg-canvas border border-border">رسم عثماني • Uthmanic</div>
@@ -1358,29 +1358,29 @@ function renderSectionContent(sectionId: string) {
       return (
         <div className="space-y-6">
           <div className="border border-border rounded-xl p-5 bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-3">المبادئ التصميمية للواجهات (Design Principles)</h4>
+            <h4 className="text-sm font-bold text-fg mb-3">المبادئ التصميمية للواجهات (Design Principles)</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="p-3.5 rounded-lg border border-border bg-subtle/20">
-                <strong className="text-xs font-bold text-fg block mb-1">1. الهدوء البصري والتركيز</strong>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <strong className="text-sm font-bold text-fg block mb-1">1. الهدوء البصري والتركيز</strong>
+                <p className="text-base text-fg-muted leading-relaxed">
                   الابتعاد عن البهرجة اللونية المفرطة؛ الاعتماد على درجات الرمادي والزمردي الهادئ لإبراز المحتوى والبيانات.
                 </p>
               </div>
               <div className="p-3.5 rounded-lg border border-border bg-subtle/20">
-                <strong className="text-xs font-bold text-fg block mb-1">2. الشفافية المعرفية في كل بطاقة</strong>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <strong className="text-sm font-bold text-fg block mb-1">2. الشفافية المعرفية في كل بطاقة</strong>
+                <p className="text-base text-fg-muted leading-relaxed">
                   كل مورد يعرض فوراً: نوع الأصل، رخصة الاستخدام، شارة إتقان، وعدد الموارد التابعة له دون الحاجة لفتح صفحات فرعية.
                 </p>
               </div>
               <div className="p-3.5 rounded-lg border border-border bg-subtle/20">
-                <strong className="text-xs font-bold text-fg block mb-1">3. بنية التبويب العائم والتنقل الهادئ</strong>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <strong className="text-sm font-bold text-fg block mb-1">3. بنية التبويب العائم والتنقل الهادئ</strong>
+                <p className="text-base text-fg-muted leading-relaxed">
                   تجنب الصفحات الطويلة المرهقة للمستخدم؛ استخدام القوائم الجانبية العائمة والتبويبات المحددة لعرض المحتوى مركزاً.
                 </p>
               </div>
               <div className="p-3.5 rounded-lg border border-border bg-subtle/20">
-                <strong className="text-xs font-bold text-fg block mb-1">4. الاستجابة التامة والأداء الخفيف</strong>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <strong className="text-sm font-bold text-fg block mb-1">4. الاستجابة التامة والأداء الخفيف</strong>
+                <p className="text-base text-fg-muted leading-relaxed">
                   تحميل فوري وتجاوب سلس عبر كافة الشاشات والأجهزة مع الحفاظ على مقروئية الخطوط العربية بدقة عالية.
                 </p>
               </div>
@@ -1395,24 +1395,24 @@ function renderSectionContent(sectionId: string) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
             <div className="p-4 rounded-xl border border-border bg-canvas">
               <span className="text-3xl font-bold font-mono text-emerald-600 block mb-1">94.2%</span>
-              <span className="text-xs font-bold text-fg block">معدل إنجاز المهام بنجاح</span>
-              <span className="text-[11px] text-fg-subtle">عبر 16 مشاركاً في 4 سيناريوهات</span>
+              <span className="text-sm font-bold text-fg block">معدل إنجاز المهام بنجاح</span>
+              <span className="text-sm text-fg-subtle">عبر 16 مشاركاً في 4 سيناريوهات</span>
             </div>
             <div className="p-4 rounded-xl border border-border bg-canvas">
               <span className="text-3xl font-bold font-mono text-emerald-600 block mb-1">42s</span>
-              <span className="text-xs font-bold text-fg block">متوسط زمن العثور على المورد</span>
-              <span className="text-[11px] text-fg-subtle">مقارنة بـ 6 دقائق في البحث التقليدي</span>
+              <span className="text-sm font-bold text-fg block">متوسط زمن العثور على المورد</span>
+              <span className="text-sm text-fg-subtle">مقارنة بـ 6 دقائق في البحث التقليدي</span>
             </div>
             <div className="p-4 rounded-xl border border-border bg-canvas">
               <span className="text-3xl font-bold font-mono text-emerald-600 block mb-1">88.5</span>
-              <span className="text-xs font-bold text-fg block">مقياس سهولة الاستخدام SUS</span>
-              <span className="text-[11px] text-fg-subtle">تصنيف ممتاز (Grade A+)</span>
+              <span className="text-sm font-bold text-fg block">مقياس سهولة الاستخدام SUS</span>
+              <span className="text-sm text-fg-subtle">تصنيف ممتاز (Grade A+)</span>
             </div>
           </div>
 
           <div className="border border-border rounded-xl p-5 bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-3">نتائج السيناريوهات الأربعة والملاحظات المنفذة</h4>
-            <div className="space-y-3 text-xs">
+            <h4 className="text-sm font-bold text-fg mb-3">نتائج السيناريوهات الأربعة والملاحظات المنفذة</h4>
+            <div className="space-y-3 text-sm">
               <div className="p-3 rounded-lg border border-border bg-subtle/20">
                 <div className="flex items-center justify-between mb-1">
                   <strong className="text-fg">السيناريو 1: البحث عن حزمة رواية ورش وتجربتها في Sandbox</strong>
@@ -1450,34 +1450,34 @@ function renderSectionContent(sectionId: string) {
       return (
         <div className="space-y-6">
           <div className="border border-border rounded-xl p-5 bg-canvas">
-            <h4 className="text-xs font-bold text-fg mb-3">إطار HEART لقياس وتحسين تجربة المستخدم</h4>
+            <h4 className="text-sm font-bold text-fg mb-3">إطار HEART لقياس وتحسين تجربة المستخدم</h4>
             <div className="grid grid-cols-1 md:grid-cols-5 gap-3 text-start">
               <div className="p-3 rounded-lg border border-border bg-subtle/20">
-                <strong className="text-xs font-bold text-fg block mb-1">السعادة (Happiness)</strong>
-                <p className="text-xs text-fg-muted">معدل تقييم المطورين للموارد (1-5 نجوم)، ومؤشر CSAT الفصلي {'>'} 90%.</p>
+                <strong className="text-sm font-bold text-fg block mb-1">السعادة (Happiness)</strong>
+                <p className="text-base text-fg-muted">معدل تقييم المطورين للموارد (1-5 نجوم)، ومؤشر CSAT الفصلي {'>'} 90%.</p>
               </div>
               <div className="p-3 rounded-lg border border-border bg-subtle/20">
-                <strong className="text-xs font-bold text-fg block mb-1">التفاعل (Engagement)</strong>
-                <p className="text-xs text-fg-muted">عدد استدعاءات الـ API شهرياً، وعدد الموارد المحفوظة في المفضلة.</p>
+                <strong className="text-sm font-bold text-fg block mb-1">التفاعل (Engagement)</strong>
+                <p className="text-base text-fg-muted">عدد استدعاءات الـ API شهرياً، وعدد الموارد المحفوظة في المفضلة.</p>
               </div>
               <div className="p-3 rounded-lg border border-border bg-subtle/20">
-                <strong className="text-xs font-bold text-fg block mb-1">التبني (Adoption)</strong>
-                <p className="text-xs text-fg-muted">عدد المطورين الجدد الذين أصدروا مفتاح API خلال أول 7 أيام من التسجيل.</p>
+                <strong className="text-sm font-bold text-fg block mb-1">التبني (Adoption)</strong>
+                <p className="text-base text-fg-muted">عدد المطورين الجدد الذين أصدروا مفتاح API خلال أول 7 أيام من التسجيل.</p>
               </div>
               <div className="p-3 rounded-lg border border-border bg-subtle/20">
-                <strong className="text-xs font-bold text-fg block mb-1">الاحتفاظ (Retention)</strong>
-                <p className="text-xs text-fg-muted">نسبة المطورين النشطين شهرياً (Monthly Active Developers {'>'} 70%).</p>
+                <strong className="text-sm font-bold text-fg block mb-1">الاحتفاظ (Retention)</strong>
+                <p className="text-base text-fg-muted">نسبة المطورين النشطين شهرياً (Monthly Active Developers {'>'} 70%).</p>
               </div>
               <div className="p-3 rounded-lg border border-border bg-subtle/20">
-                <strong className="text-xs font-bold text-fg block mb-1">نجاح المهام (Task Success)</strong>
-                <p className="text-xs text-fg-muted">زمن أول استدعاء ناجح للـ API ({'<'} 180s)، ومعدل فشل الطلبات ({'<'} 0.1%).</p>
+                <strong className="text-sm font-bold text-fg block mb-1">نجاح المهام (Task Success)</strong>
+                <p className="text-base text-fg-muted">زمن أول استدعاء ناجح للـ API ({'<'} 180s)، ومعدل فشل الطلبات ({'<'} 0.1%).</p>
               </div>
             </div>
           </div>
 
           <div className="p-4 rounded-xl border border-border bg-subtle/30">
-            <h4 className="text-xs font-bold text-fg mb-1.5">خطة التتبع والتحسين المستمر</h4>
-            <p className="text-xs text-fg-muted leading-relaxed">
+            <h4 className="text-sm font-bold text-fg mb-1.5">خطة التتبع والتحسين المستمر</h4>
+            <p className="text-base text-fg-muted leading-relaxed">
               تعتمد المنصة لوحات مراقبة تحليلية فورية للفرق الهندسية وللناشرين، مع حلقة تغذية راجعة دورية عبر استبيانات مدمجة غير متطفلة ومراجعة شهرية لأداء الموارد وسرعة الاستجابة لطلبات المطورين.
             </p>
           </div>
@@ -1501,7 +1501,7 @@ function PrdView() {
         <h1 className="text-2xl sm:text-3xl font-bold text-fg">
           وثيقة متطلبات مشروع «دليل التقنيات القرآنية» (Product Requirements Document)
         </h1>
-        <p className="mt-2 text-sm text-fg-muted max-w-3xl leading-relaxed">
+        <p className="mt-2 text-base text-fg-muted max-w-3xl leading-relaxed">
           المرجع الهندسي والتنفيذي الشامل للبنية التحتية البرمجية القرآنية، والمواصفات الفنية ومتطلبات الحوكمة والاعتماد.
         </p>
       </div>
@@ -1520,11 +1520,11 @@ function PrdView() {
         <h3 className="text-base font-bold text-fg mb-1.5">
           لا يوجد محتوى للوثيقة حالياً
         </h3>
-        <p className="text-xs text-fg-muted max-w-md leading-relaxed mb-4">
+        <p className="text-base text-fg-muted max-w-md leading-relaxed mb-4">
           سيتم تجهيزه لاحقاً إن شاء الله.
         </p>
 
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-canvas text-fg-subtle text-[11px] font-mono border border-border">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-canvas text-fg-subtle text-xs font-mono border border-border">
           <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
           <span>قيد الإعداد والتجهيز • Under Preparation</span>
         </div>
@@ -2235,7 +2235,7 @@ function UserStoriesView() {
         <h1 className="text-2xl sm:text-3xl font-bold text-fg">
           قصص المستخدم وتفاصيل لوحات التحكم الخمس لمشروع «دليل التقنيات القرآنية»
         </h1>
-        <p className="mt-2 text-xs sm:text-sm text-fg-muted max-w-4xl leading-relaxed">
+        <p className="mt-2 text-base text-fg-muted max-w-4xl leading-relaxed">
           وثيقة مواصفات وظيفية معتمدة تحدد بدقة متناهية متطلبات كل شاشة وعملية في لوحات التحكم الخمس وفق المعيار القياسي الدولي (بصفتي ... أريد ... حتى ...)، مع معايير القبول والتنفيذ (Acceptance Criteria) والقواعد البرمجية واتفاقيات مستوى الخدمة (SLAs).
         </p>
       </div>
@@ -2243,10 +2243,10 @@ function UserStoriesView() {
       {/* 2. Top Five Roles Tabs Bar (القائمة المنسدلة للأدوار تحولت إلى 5 تابات تفاعلية) */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-fg-muted uppercase tracking-wider">
+          <span className="text-sm font-bold text-fg-muted uppercase tracking-wider">
             اختر لوحة التحكم والدور للاطلاع على قصصه البرمجية:
           </span>
-          <span className="text-[11px] font-mono text-qtd-700 dark:text-qtd-300">
+          <span className="text-xs font-mono text-qtd-700 dark:text-qtd-300">
             {currentRole.name} ({currentRole.stories.length} قصص)
           </span>
         </div>
@@ -2264,7 +2264,7 @@ function UserStoriesView() {
                   setPriorityFilter('all');
                   setOpenStoryId(null);
                 }}
-                className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold transition-all text-start ${
+                className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold transition-all text-start ${
                   isActive
                     ? `${role.activeColor} shadow-xs scale-[1.01]`
                     : 'text-fg-muted hover:text-fg hover:bg-canvas border border-transparent'
@@ -2278,9 +2278,9 @@ function UserStoriesView() {
                   <Icon className="w-4 h-4" />
                 </div>
                 <div className="flex flex-col min-w-0">
-                  <span className="truncate text-xs">{role.name}</span>
+                  <span className="truncate text-sm">{role.name}</span>
                   <span
-                    className={`text-[10px] font-mono truncate ${
+                    className={`text-xs font-mono truncate ${
                       isActive ? 'text-white/80' : 'text-fg-subtle'
                     }`}
                   >
@@ -2308,16 +2308,16 @@ function UserStoriesView() {
               </span>
             </div>
 
-            <p className="text-xs sm:text-sm text-fg leading-relaxed max-w-3xl">
+            <p className="text-base text-fg leading-relaxed max-w-3xl">
               {currentRole.description}
             </p>
 
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              <span className="text-[11px] font-bold text-fg-subtle">أبرز الصلاحيات والعمليات:</span>
+              <span className="text-sm font-bold text-fg-subtle">أبرز الصلاحيات والعمليات:</span>
               {currentRole.permissions.map((perm, idx) => (
                 <span
                   key={idx}
-                  className="text-[10px] px-2 py-0.5 rounded-md bg-canvas/80 border border-border text-fg-muted"
+                  className="text-xs px-2 py-0.5 rounded-md bg-canvas/80 border border-border text-fg-muted"
                 >
                   {perm}
                 </span>
@@ -2327,7 +2327,7 @@ function UserStoriesView() {
 
           <Link
             to={currentRole.route}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-canvas border border-border hover:bg-subtle text-fg transition-colors shrink-0 shadow-2xs group self-start md:self-auto"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-canvas border border-border hover:bg-subtle text-fg transition-colors shrink-0 shadow-2xs group self-start md:self-auto"
           >
             <span>معاينة {currentRole.name} الحية</span>
             <ArrowUpRight className="w-3.5 h-3.5 text-fg-subtle group-hover:text-fg transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -2345,7 +2345,7 @@ function UserStoriesView() {
             placeholder={`ابحث في قصص ${currentRole.name}...`}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full text-xs ps-8 pe-3 py-2 rounded-xl border border-border bg-subtle/30 text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-1 focus:ring-qtd-500"
+            className="w-full text-sm ps-8 pe-3 py-2 rounded-xl border border-border bg-subtle/30 text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-1 focus:ring-qtd-500"
           />
         </div>
 
@@ -2353,7 +2353,7 @@ function UserStoriesView() {
         <div className="flex items-center gap-1.5 p-1 rounded-xl bg-subtle/40 border border-border shrink-0 self-start sm:self-auto overflow-x-auto">
           <button
             onClick={() => setPriorityFilter('all')}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors ${
+            className={`px-2.5 py-1 rounded-lg text-sm font-semibold transition-colors ${
               priorityFilter === 'all'
                 ? 'bg-canvas text-fg shadow-2xs border border-border'
                 : 'text-fg-muted hover:text-fg'
@@ -2363,7 +2363,7 @@ function UserStoriesView() {
           </button>
           <button
             onClick={() => setPriorityFilter('must')}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors ${
+            className={`px-2.5 py-1 rounded-lg text-sm font-semibold transition-colors ${
               priorityFilter === 'must'
                 ? 'bg-canvas text-rose-700 dark:text-rose-400 shadow-2xs border border-border'
                 : 'text-fg-muted hover:text-fg'
@@ -2373,7 +2373,7 @@ function UserStoriesView() {
           </button>
           <button
             onClick={() => setPriorityFilter('should')}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors ${
+            className={`px-2.5 py-1 rounded-lg text-sm font-semibold transition-colors ${
               priorityFilter === 'should'
                 ? 'bg-canvas text-amber-700 dark:text-amber-400 shadow-2xs border border-border'
                 : 'text-fg-muted hover:text-fg'
@@ -2383,7 +2383,7 @@ function UserStoriesView() {
           </button>
           <button
             onClick={() => setPriorityFilter('could')}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors ${
+            className={`px-2.5 py-1 rounded-lg text-sm font-semibold transition-colors ${
               priorityFilter === 'could'
                 ? 'bg-canvas text-blue-700 dark:text-blue-400 shadow-2xs border border-border'
                 : 'text-fg-muted hover:text-fg'
@@ -2398,7 +2398,7 @@ function UserStoriesView() {
               <button
                 type="button"
                 onClick={() => setOpenStoryId(null)}
-                className="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-fg-subtle hover:text-fg hover:bg-canvas transition-colors whitespace-nowrap"
+                className="px-2.5 py-1 rounded-lg text-sm font-semibold text-fg-subtle hover:text-fg hover:bg-canvas transition-colors whitespace-nowrap"
               >
                 طي القصة المفتوحة
               </button>
@@ -2410,7 +2410,7 @@ function UserStoriesView() {
       {/* 5. Stories Accordion List */}
       {filteredStories.length === 0 ? (
         <div className="p-12 text-center border border-border rounded-xl bg-subtle/20">
-          <p className="text-xs text-fg-subtle">لا توجد قصص مطابقة لمعايير البحث الحالية في هذا الدور.</p>
+          <p className="text-base text-fg-subtle">لا توجد قصص مطابقة لمعايير البحث الحالية في هذا الدور.</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -2438,7 +2438,7 @@ function UserStoriesView() {
                         {story.id}
                       </span>
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${
+                        className={`text-xs font-bold px-2 py-0.5 rounded-full border shrink-0 ${
                           story.priority === 'must'
                             ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800'
                             : story.priority === 'should'
@@ -2452,22 +2452,22 @@ function UserStoriesView() {
 
                     <div className="flex flex-col min-w-0 flex-1">
                       <div className="flex items-center gap-2 text-fg-subtle">
-                        <span className="text-[11px] font-semibold text-qtd-700 dark:text-qtd-400 truncate max-w-[200px]">
+                        <span className="text-sm font-semibold text-qtd-700 dark:text-qtd-400 truncate max-w-[200px]">
                           {story.epic}
                         </span>
-                        <span className="text-[10px] hidden sm:inline">•</span>
-                        <span className="text-[10px] font-mono hidden sm:inline truncate">
+                        <span className="text-sm hidden sm:inline">•</span>
+                        <span className="text-xs font-mono hidden sm:inline truncate">
                           {story.screen}
                         </span>
                       </div>
-                      <h3 className="text-xs sm:text-sm font-bold text-fg truncate mt-0.5">
+                      <h3 className="text-sm font-bold text-fg truncate mt-0.5">
                         {story.title}
                       </h3>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2.5 shrink-0">
-                    <span className="text-[11px] font-medium text-fg-subtle hidden md:inline">
+                    <span className="text-sm font-medium text-fg-subtle hidden md:inline">
                       {isOpen ? 'طي التفاصيل' : 'عرض التفاصيل'}
                     </span>
                     <div
@@ -2486,34 +2486,34 @@ function UserStoriesView() {
                 {isOpen && (
                   <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-border/80 space-y-4 bg-canvas/80">
                     {/* Agile Standard Narrative Box */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 rounded-xl bg-subtle/30 border border-border text-xs">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 rounded-xl bg-subtle/30 border border-border text-sm">
                       <div>
-                        <strong className="text-fg block mb-1 text-[11px]">بصفتي (As a):</strong>
+                        <strong className="text-fg block mb-1 text-sm">بصفتي (As a):</strong>
                         <span className="text-fg-muted leading-relaxed">{story.asA}</span>
                       </div>
                       <div>
-                        <strong className="text-fg block mb-1 text-[11px]">أريد أن (I want to):</strong>
+                        <strong className="text-fg block mb-1 text-sm">أريد أن (I want to):</strong>
                         <span className="text-fg-muted leading-relaxed">{story.iWant}</span>
                       </div>
                       <div>
-                        <strong className="text-fg block mb-1 text-[11px]">حتى أتمكن من (So that):</strong>
+                        <strong className="text-fg block mb-1 text-sm">حتى أتمكن من (So that):</strong>
                         <span className="text-fg-muted leading-relaxed">{story.soThat}</span>
                       </div>
                     </div>
 
                     {/* Acceptance Criteria */}
                     <div className="space-y-2">
-                      <strong className="text-xs font-bold text-fg flex items-center gap-1.5">
+                      <strong className="text-sm font-bold text-fg flex items-center gap-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5 text-qtd-600" />
                         <span>معايير القبول والتنفيذ (Acceptance Criteria):</span>
                       </strong>
-                      <ul className="grid grid-cols-1 gap-2 text-xs text-fg-muted">
+                      <ul className="grid grid-cols-1 gap-2 text-base text-fg-muted">
                         {story.acceptance.map((criterion, idx) => (
                           <li
                             key={idx}
                             className="flex items-start gap-2.5 p-2 rounded-lg bg-subtle/10 border border-border-subtle"
                           >
-                            <span className="w-4 h-4 rounded-full bg-qtd-100 dark:bg-qtd-950 text-qtd-700 dark:text-qtd-300 text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                            <span className="w-4 h-4 rounded-full bg-qtd-100 dark:bg-qtd-950 text-qtd-700 dark:text-qtd-300 text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
                               {idx + 1}
                             </span>
                             <span className="leading-relaxed">{criterion}</span>
@@ -2523,7 +2523,7 @@ function UserStoriesView() {
                     </div>
 
                     {/* Technical Rules & SLA Footer */}
-                    <div className="pt-3 border-t border-border/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[11px] text-fg-subtle">
+                    <div className="pt-3 border-t border-border/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-sm text-fg-subtle">
                       <div className="flex flex-wrap items-center gap-2">
                         <strong className="text-fg-muted flex items-center gap-1">
                           <Code2 className="w-3 h-3 text-fg-subtle" />
@@ -2532,7 +2532,7 @@ function UserStoriesView() {
                         {story.techRules.map((rule, idx) => (
                           <span
                             key={idx}
-                            className="px-2 py-0.5 rounded bg-subtle border border-border text-[10px] font-mono"
+                            className="px-2 py-0.5 rounded bg-subtle border border-border text-xs font-mono"
                           >
                             {rule}
                           </span>
@@ -2540,7 +2540,7 @@ function UserStoriesView() {
                       </div>
 
                       {story.sla && (
-                        <div className="flex items-center gap-1.5 text-qtd-700 dark:text-qtd-400 font-mono text-[10px] shrink-0 bg-qtd-50/50 dark:bg-qtd-950/50 px-2 py-0.5 rounded border border-qtd-200 dark:border-qtd-900">
+                        <div className="flex items-center gap-1.5 text-qtd-700 dark:text-qtd-400 font-mono text-xs shrink-0 bg-qtd-50/50 dark:bg-qtd-950/50 px-2 py-0.5 rounded border border-qtd-200 dark:border-qtd-900">
                           <Clock className="w-3 h-3" />
                           <span>SLA: {story.sla}</span>
                         </div>
@@ -2555,14 +2555,14 @@ function UserStoriesView() {
       )}
 
       {/* 6. Document Ratification Footer Notice */}
-      <div className="p-4 rounded-xl border border-border bg-subtle/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-fg-muted">
+      <div className="p-4 rounded-xl border border-border bg-subtle/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-fg-muted">
         <div className="flex items-center gap-2">
           <Shield className="w-4 h-4 text-qtd-600 shrink-0" />
           <span>
             هذه الوثيقة تمثل المرجع الوظيفي المعتمد (Functional Specifications Baseline) لفرق التطوير البرمجي والهندسة، وتحدد متطلبات كل شاشة وعملية في لوحات التحكم الخمس بدقة متناهية.
           </span>
         </div>
-        <span className="text-[11px] font-mono text-fg-subtle shrink-0">
+        <span className="text-xs font-mono text-fg-subtle shrink-0">
           نسخة مواصفات: v1.4 • معتمدة
         </span>
       </div>

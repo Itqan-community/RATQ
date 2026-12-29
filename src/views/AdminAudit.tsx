@@ -45,7 +45,7 @@ export const AdminAuditPage: React.FC = () => {
             <h3 className="font-bold text-white text-base">
               {isAr ? 'حماية الحذف والتعديل على مستوى قاعدة البيانات (ADR-005)' : 'PostgreSQL Append-Only Trigger Enforced'}
             </h3>
-            <p className="text-white/80 text-xs leading-relaxed">
+            <p className="text-white/80 text-base leading-relaxed">
               {isAr
                 ? 'يمنع محفز قاعدة البيانات (Trigger) أي عملية UPDATE أو DELETE على هذا الجدول نهائياً حتى من قبل مديري النظام، لضمان النزاهة العلمية والشفافية التامة أمام المجتمع.'
                 : 'All UPDATE and DELETE operations are permanently blocked by database triggers.'}
@@ -70,7 +70,7 @@ export const AdminAuditPage: React.FC = () => {
       {/* Audit Log Table */}
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-start text-xs">
+          <table className="w-full text-start text-sm">
             <thead className="bg-canvas-subtle border-b border-border text-fg-subtle">
               <tr>
                 <th className="py-3 px-4 font-bold text-start">{isAr ? 'المعرّف' : 'Log ID'}</th>
@@ -89,7 +89,7 @@ export const AdminAuditPage: React.FC = () => {
                   <td className="py-3 px-4 font-bold text-fg">{log.actor_name}</td>
                   <td className="py-3 px-4 font-mono text-fg-muted">{log.actor_role}</td>
                   <td className="py-3 px-4">
-                    <Badge variant="primary" className="font-mono text-[10px]">
+                    <Badge variant="primary" className="font-mono text-xs">
                       {log.action}
                     </Badge>
                   </td>

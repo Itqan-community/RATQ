@@ -80,10 +80,10 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 
         {content && (
           <div className="flex flex-col min-w-0">
-            <span className={twMerge('text-xs font-semibold text-fg leading-snug', labelClassName)}>
+            <span className={twMerge('text-sm font-semibold text-fg leading-snug', labelClassName)}>
               {content}
             </span>
-            {description && <span className="text-2xs text-fg-subtle mt-0.5">{description}</span>}
+            {description && <span className="text-sm text-fg-subtle mt-0.5">{description}</span>}
           </div>
         )}
       </label>

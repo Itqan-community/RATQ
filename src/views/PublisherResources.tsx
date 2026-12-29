@@ -117,13 +117,13 @@ export const PublisherResourcesPage: React.FC = () => {
         </div>
       </Card>
 
-      {listError && <p role="alert" className="text-xs text-red-600">{listError}</p>}
+      {listError && <p role="alert" className="text-sm text-red-600">{listError}</p>}
 
       {/* Table */}
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-start text-sm">
-            <thead className="bg-canvas-subtle border-b border-border text-fg-subtle text-xs">
+            <thead className="bg-canvas-subtle border-b border-border text-fg-subtle text-sm">
               <tr>
                 <th className="py-3.5 px-4 font-bold text-start">{isAr ? 'المورد' : 'Resource'}</th>
                 <th className="py-3.5 px-4 font-bold text-start">{isAr ? 'الإصدار' : 'Version'}</th>
@@ -161,14 +161,14 @@ export const PublisherResourcesPage: React.FC = () => {
                   <td className="py-4 px-4 text-end">
                     <div className="flex items-center justify-end gap-1.5">
                       {live && r.status !== 'published' && (
-                        <span className="text-2xs text-amber-600 font-semibold">
+                        <span className="text-sm text-amber-600 font-semibold">
                           {r.status === 'archived' ? (isAr ? 'مؤرشف' : 'Archived') : (isAr ? 'مسودة' : 'Draft')}
                         </span>
                       )}
                       {live && (['published', 'draft', 'archived'] as const)
                         .filter((to) => canTransition(r.status as ResourceStatus, to))
                         .map((to) => (
-                          <Button key={to} variant="ghost" size="sm" className="h-8 px-2 text-2xs" disabled={busy} onClick={() => changeStatus(r, to)}>
+                          <Button key={to} variant="ghost" size="sm" className="h-8 px-2 text-sm" disabled={busy} onClick={() => changeStatus(r, to)}>
                             {{ published: isAr ? 'نشر' : 'Publish', draft: r.status === 'archived' ? (isAr ? 'استعادة' : 'Restore') : (isAr ? 'إلغاء النشر' : 'Unpublish'), archived: isAr ? 'أرشفة' : 'Archive' }[to]}
                           </Button>
                         ))}

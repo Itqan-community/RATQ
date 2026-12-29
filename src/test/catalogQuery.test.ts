@@ -58,7 +58,7 @@ describe('normalizeArabic', () => {
 describe('parseCatalogQuery', () => {
   it('parseCatalogQuery_LiveParams_ReadsAllRepeatedValues', () => {
     const q = parseCatalogQuery(new URLSearchParams('search=tabari&type=recitation&license=CC0&license=CC-BY-4.0&publisher=cms:2&publisher=cms:3&sort=name_asc&page=2'));
-    expect(q).toEqual({ search: 'tabari', types: ['recitation'], licenses: ['CC0', 'CC-BY-4.0'], publishers: ['cms:2', 'cms:3'], domains: [], riwayat: [], languages: [], hasApi: [], sort: 'name_asc' });
+    expect(q).toEqual({ search: 'tabari', types: ['recitation'], licenses: ['CC0', 'CC-BY-4.0'], publishers: ['cms:2', 'cms:3'], domains: [], riwayat: [], languages: [], hasApi: [], category: '', subcategory: '', kinds: [], sort: 'name_asc' });
   });
   it('parseCatalogQuery_LegacyQAlias_UsedOnlyWhenSearchAbsent', () => {
     expect(parseCatalogQuery(new URLSearchParams('q=abc')).search).toBe('abc');

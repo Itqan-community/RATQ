@@ -98,23 +98,23 @@ export const FilterHelpTooltip: React.FC<FilterHelpTooltipProps> = ({ topic }) =
           role="tooltip"
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
-          className="absolute z-50 top-full start-0 mt-2.5 w-72 sm:w-80 p-3.5 sm:p-4 rounded-xl bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 shadow-xl shadow-black/8 text-start text-xs text-neutral-800 dark:text-neutral-200 leading-relaxed pointer-events-auto animate-in fade-in zoom-in-95 duration-150"
+          className="absolute z-50 top-full end-0 mt-2.5 w-48 xl:w-60 p-3.5 sm:p-4 rounded-xl bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 shadow-xl shadow-black/8 text-start text-sm text-neutral-800 dark:text-neutral-200 leading-relaxed pointer-events-auto animate-in fade-in zoom-in-95 duration-150"
         >
           {/* Subtle Pointer Arrow */}
-          <div className="absolute -top-1.5 start-2.5 w-3 h-3 bg-white dark:bg-neutral-900 border-t border-s border-gray-200 dark:border-neutral-800 rotate-45 pointer-events-none" />
+          <div className="absolute -top-1.5 end-2.5 w-3 h-3 bg-white dark:bg-neutral-900 border-t border-s border-gray-200 dark:border-neutral-800 rotate-45 pointer-events-none" />
 
           {/* Header */}
-          <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-gray-100 dark:border-neutral-800">
-            <span className="font-bold text-fg text-xs">{data.title}</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-gray-100 dark:border-neutral-800">
+            <span className="font-bold text-fg text-sm">{data.title}</span>
             {data.badge && (
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-qtd-50 dark:bg-qtd-950/60 text-qtd-700 dark:text-qtd-300 border border-qtd-200 dark:border-qtd-800 shrink-0 font-medium">
+              <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-qtd-50 dark:bg-qtd-950/60 text-qtd-700 dark:text-qtd-300 border border-qtd-200 dark:border-qtd-800 shrink-0 font-medium">
                 {data.badge}
               </span>
             )}
           </div>
 
           {/* Description */}
-          <p className="text-[11px] text-fg-muted mb-2.5 leading-relaxed">
+          <p className="text-sm text-fg-muted mb-2.5 leading-relaxed">
             {data.description}
           </p>
 
@@ -122,7 +122,7 @@ export const FilterHelpTooltip: React.FC<FilterHelpTooltipProps> = ({ topic }) =
           {data.items && data.items.length > 0 && (
             <div className="space-y-1.5 mb-2.5 pt-2 border-t border-gray-100 dark:border-neutral-800/80">
               {data.items.map((item, idx) => (
-                <div key={idx} className="text-[11px] leading-snug">
+                <div key={idx} className="text-sm leading-snug">
                   <span className="font-bold text-fg">{item.label}: </span>
                   <span className="text-fg-muted">{item.desc}</span>
                 </div>
@@ -132,7 +132,7 @@ export const FilterHelpTooltip: React.FC<FilterHelpTooltipProps> = ({ topic }) =
 
           {/* Pro Tip Footer */}
           {data.tip && (
-            <div className="pt-2 border-t border-gray-100 dark:border-neutral-800 text-[10.5px] text-qtd-800 dark:text-qtd-300 bg-qtd-50/60 dark:bg-qtd-950/40 p-2 rounded-lg border border-qtd-100 dark:border-qtd-900/60 leading-relaxed">
+            <div className="pt-2 border-t border-gray-100 dark:border-neutral-800 text-sm text-qtd-800 dark:text-qtd-300 bg-qtd-50/60 dark:bg-qtd-950/40 p-2 rounded-lg border border-qtd-100 dark:border-qtd-900/60 leading-relaxed">
               {data.tip}
             </div>
           )}

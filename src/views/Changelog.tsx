@@ -143,7 +143,7 @@ export const ChangelogPage: React.FC = () => {
 
               <ul className="space-y-3">
                 {release.items.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-sm text-fg-muted">
+                  <li key={idx} className="flex items-start gap-3 text-base text-fg-muted">
                     {item.type === 'security' && (
                       <ShieldCheck className="w-4 h-4 text-qtd-600 shrink-0 mt-0.5" />
                     )}

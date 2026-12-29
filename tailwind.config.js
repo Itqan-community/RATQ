@@ -67,7 +67,7 @@ export default {
         },
       },
       fontSize: {
-        '2xs': ['0.6875rem', { lineHeight: '1rem' }],
+        '2xs': ['0.75rem', { lineHeight: '1rem' }],
       },
       fontFamily: {
         ui: ['var(--font-ui)'],

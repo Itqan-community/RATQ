@@ -12,7 +12,7 @@ import { Stepper, StepItem } from '@/components/ui/Stepper';
 import { Alert } from '@/components/ui/Alert';
 import { Badge } from '@/components/ui/Badge';
 import { RESOURCE_TYPES } from '@/lib/constants';
-import { DEMO_CATEGORIES } from '@/lib/mockData';
+import { CATEGORIES } from '@/lib/taxonomy';
 import {
   ArrowLeft,
   ArrowRight,
@@ -46,7 +46,7 @@ export const PublisherResourceNewPage: React.FC = () => {
     title_en: '',
     slug: '',
     summary_ar: '',
-    category_id: DEMO_CATEGORIES[0]?.id || 'cat_morphology',
+    category_id: CATEGORIES[0].id,
     resource_type: 'library',
 
     // Step 2: Access & License
@@ -274,7 +274,7 @@ export const PublisherResourceNewPage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-fg mb-1.5">
+                <label className="block text-sm font-semibold text-fg mb-1.5">
                   {isAr ? 'اسم المورد باللغة العربية *' : 'Title (Arabic) *'}
                 </label>
                 <Input
@@ -286,7 +286,7 @@ export const PublisherResourceNewPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-fg mb-1.5">
+                <label className="block text-sm font-semibold text-fg mb-1.5">
                   {isAr ? 'اسم المورد باللغة الإنجليزية' : 'Title (English)'}
                 </label>
                 <Input
@@ -298,7 +298,7 @@ export const PublisherResourceNewPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-fg mb-1.5">
+              <label className="block text-sm font-semibold text-fg mb-1.5">
                 {isAr ? 'المعرف الفريد (Slug) *' : 'Unique Slug *'}
               </label>
               <Input
@@ -311,7 +311,7 @@ export const PublisherResourceNewPage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-fg mb-1.5">
+                <label className="block text-sm font-semibold text-fg mb-1.5">
                   {isAr ? 'نوع المورد *' : 'Resource Type *'}
                 </label>
                 <Select
@@ -325,22 +325,22 @@ export const PublisherResourceNewPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-fg mb-1.5">
+                <label className="block text-sm font-semibold text-fg mb-1.5">
                   {isAr ? 'التصنيف القرآني *' : 'Quranic Category *'}
                 </label>
                 <Select
                   value={formData.category_id}
                   onChange={(e) => setFormData({ ...formData, category_id: e.target.value })}
-                  options={DEMO_CATEGORIES.map((c) => ({
+                  options={CATEGORIES.map((c) => ({
                     value: c.id,
-                    label: isAr ? c.name_ar : c.name_en,
+                    label: isAr ? c.ar : c.en,
                   }))}
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-fg mb-1.5">
+              <label className="block text-sm font-semibold text-fg mb-1.5">
                 {isAr ? 'نبذة موجزة (سطر إلى سطرين) *' : 'Short Summary *'}
               </label>
               <Textarea
@@ -363,7 +363,7 @@ export const PublisherResourceNewPage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-fg mb-1.5">
+                <label className="block text-sm font-semibold text-fg mb-1.5">
                   {isAr ? 'مستوى الوصول' : 'Access Level'}
                 </label>
                 <Select
@@ -378,7 +378,7 @@ export const PublisherResourceNewPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-fg mb-1.5">
+                <label className="block text-sm font-semibold text-fg mb-1.5">
                   {isAr ? 'رخصة المشاع الإبداعي (Creative Commons)' : 'Creative Commons License'}
                 </label>
                 <Select
@@ -425,7 +425,7 @@ export const PublisherResourceNewPage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-fg mb-1.5">
+                <label className="block text-sm font-semibold text-fg mb-1.5">
                   {isAr ? 'الإصدار الأولي (Semantic Version)' : 'Initial Version'}
                 </label>
                 <Input
@@ -436,7 +436,7 @@ export const PublisherResourceNewPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-fg mb-1.5">
+                <label className="block text-sm font-semibold text-fg mb-1.5">
                   {isAr ? 'رابط المستودع (GitHub / GitLab)' : 'Repository URL'}
                 </label>
                 <Input
@@ -452,10 +452,10 @@ export const PublisherResourceNewPage: React.FC = () => {
               <div className="p-5 rounded-2xl border border-border bg-subtle/50 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <label className="block text-xs font-bold text-fg">
+                    <label className="block text-sm font-bold text-fg">
                       {isAr ? 'بصمة التحقق (SHA-256 Checksum)' : 'Package SHA-256 Checksum'}
                     </label>
-                    <p className="text-[11px] text-fg-subtle mt-0.5">
+                    <p className="text-base text-fg-subtle mt-0.5">
                       {isAr
                         ? 'إلزامية لضمان عدم التلاعب بالنص القرآني والملفات. اختر الطريقة الأنسب لك:'
                         : 'Required to guarantee non-tampering of Quranic data. Choose your preferred method:'}
@@ -464,7 +464,7 @@ export const PublisherResourceNewPage: React.FC = () => {
 
                   {formData.checksum_sha256 && (
                     <span
-                      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
+                      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
                         isValidSha256(formData.checksum_sha256)
                           ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
                           : 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800'
@@ -490,7 +490,7 @@ export const PublisherResourceNewPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setChecksumMethod('dropzone')}
-                    className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border text-xs font-semibold transition-all ${
+                    className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border text-sm font-semibold transition-all ${
                       checksumMethod === 'dropzone'
                         ? 'bg-qtd-50 dark:bg-qtd-950/60 border-qtd-500 text-qtd-700 dark:text-qtd-300 shadow-xs ring-1 ring-qtd-500/30'
                         : 'bg-canvas border-border text-fg-muted hover:border-qtd-300 hover:text-fg'
@@ -503,7 +503,7 @@ export const PublisherResourceNewPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setChecksumMethod('github')}
-                    className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border text-xs font-semibold transition-all ${
+                    className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border text-sm font-semibold transition-all ${
                       checksumMethod === 'github'
                         ? 'bg-qtd-50 dark:bg-qtd-950/60 border-qtd-500 text-qtd-700 dark:text-qtd-300 shadow-xs ring-1 ring-qtd-500/30'
                         : 'bg-canvas border-border text-fg-muted hover:border-qtd-300 hover:text-fg'
@@ -516,7 +516,7 @@ export const PublisherResourceNewPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setChecksumMethod('demo')}
-                    className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border text-xs font-semibold transition-all ${
+                    className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border text-sm font-semibold transition-all ${
                       checksumMethod === 'demo'
                         ? 'bg-qtd-50 dark:bg-qtd-950/60 border-qtd-500 text-qtd-700 dark:text-qtd-300 shadow-xs ring-1 ring-qtd-500/30'
                         : 'bg-canvas border-border text-fg-muted hover:border-qtd-300 hover:text-fg'
@@ -529,7 +529,7 @@ export const PublisherResourceNewPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setChecksumMethod('manual')}
-                    className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border text-xs font-semibold transition-all ${
+                    className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border text-sm font-semibold transition-all ${
                       checksumMethod === 'manual'
                         ? 'bg-qtd-50 dark:bg-qtd-950/60 border-qtd-500 text-qtd-700 dark:text-qtd-300 shadow-xs ring-1 ring-qtd-500/30'
                         : 'bg-canvas border-border text-fg-muted hover:border-qtd-300 hover:text-fg'
@@ -571,7 +571,7 @@ export const PublisherResourceNewPage: React.FC = () => {
                       {isCalculatingHash ? (
                         <div className="flex flex-col items-center gap-2 py-2">
                           <RotateCcw className="w-6 h-6 text-qtd-600 animate-spin" />
-                          <span className="text-xs font-bold text-fg">
+                          <span className="text-sm font-bold text-fg">
                             {isAr ? 'جاري قراءة الملف وحساب بصمة SHA-256 محلياً...' : 'Calculating SHA-256 via Web Crypto API...'}
                           </span>
                         </div>
@@ -581,12 +581,12 @@ export const PublisherResourceNewPage: React.FC = () => {
                             <FileCheck2 className="w-5 h-5" />
                           </div>
                           <div className="text-start">
-                            <p className="text-xs font-bold text-fg">{uploadedFileInfo.name}</p>
-                            <p className="text-[11px] text-fg-subtle mt-0.5">
+                            <p className="text-sm font-bold text-fg">{uploadedFileInfo.name}</p>
+                            <p className="text-base text-fg-subtle mt-0.5">
                               {formatFileSize(uploadedFileInfo.size)} • {isAr ? 'تم حساب البصمة بنجاح' : 'Checksum computed'}
                             </p>
                           </div>
-                          <span className="ms-4 text-xs font-semibold text-qtd-600 hover:underline">
+                          <span className="ms-4 text-sm font-semibold text-qtd-600 hover:underline">
                             {isAr ? 'تغيير الملف' : 'Change file'}
                           </span>
                         </div>
@@ -595,10 +595,10 @@ export const PublisherResourceNewPage: React.FC = () => {
                           <div className="w-10 h-10 rounded-xl bg-qtd-500/10 text-qtd-600 flex items-center justify-center mb-2">
                             <FileUp className="w-5 h-5" />
                           </div>
-                          <p className="text-xs font-bold text-fg">
+                          <p className="text-sm font-bold text-fg">
                             {isAr ? 'اسحب ملف الحزمة أو المورد القرآني هنا' : 'Drag & drop package file here'}
                           </p>
-                          <p className="text-[11px] text-fg-subtle mt-1 max-w-md">
+                          <p className="text-base text-fg-subtle mt-1 max-w-md">
                             {isAr
                               ? 'أو انقر لاختيار الملف من جهازك (ZIP, JSON, TAR.GZ, إلخ) — يتم الحساب فورياً وآمناً داخل متصفحك دون رفعه'
                               : 'Or click to browse. Hash is computed entirely inside your browser via Web Crypto API.'}
@@ -614,7 +614,7 @@ export const PublisherResourceNewPage: React.FC = () => {
                   <div className="space-y-3 p-4 rounded-xl border border-border bg-canvas animate-in fade-in duration-200">
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div className="sm:col-span-2">
-                        <label className="block text-[11px] font-semibold text-fg mb-1">
+                        <label className="block text-sm font-semibold text-fg mb-1">
                           {isAr ? 'رابط مستودع GitHub' : 'GitHub Repository URL'}
                         </label>
                         <Input
@@ -625,7 +625,7 @@ export const PublisherResourceNewPage: React.FC = () => {
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-fg mb-1">
+                        <label className="block text-sm font-semibold text-fg mb-1">
                           {isAr ? 'شارة الإصدار (Tag)' : 'Release Tag'}
                         </label>
                         <Input
@@ -638,7 +638,7 @@ export const PublisherResourceNewPage: React.FC = () => {
                     </div>
 
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
-                      <p className="text-[11px] text-fg-subtle">
+                      <p className="text-base text-fg-subtle">
                         {isAr
                           ? 'يقوم بالاستعلام عن Release Assets أو ملف checksums.txt المعتمد في مستودعك.'
                           : 'Fetches verified release assets or checksums.txt from your GitHub release.'}
@@ -657,7 +657,7 @@ export const PublisherResourceNewPage: React.FC = () => {
                     </div>
 
                     {githubSuccess && (
-                      <div className="p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
+                      <div className="p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                         <span>
                           {isAr
@@ -673,11 +673,11 @@ export const PublisherResourceNewPage: React.FC = () => {
                 {checksumMethod === 'demo' && (
                   <div className="p-4 rounded-xl border border-border bg-canvas flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in fade-in duration-200">
                     <div className="space-y-0.5">
-                      <p className="text-xs font-bold text-fg flex items-center gap-1.5">
+                      <p className="text-sm font-bold text-fg flex items-center gap-1.5">
                         <Sparkles className="w-4 h-4 text-amber-500" />
                         <span>{isAr ? 'توليد بصمة تشفيرية تجريبية فورية' : 'Generate Sample Cryptographic Checksum'}</span>
                       </p>
-                      <p className="text-[11px] text-fg-subtle">
+                      <p className="text-base text-fg-subtle">
                         {isAr
                           ? 'مخصص لأغراض بيئة العرض (Demo)، الاختبارات البرمجية، وتجربة تدفق النشر بنقرة واحدة.'
                           : 'Ideal for demo presentations, test submissions, and quick prototyping.'}
@@ -706,7 +706,7 @@ export const PublisherResourceNewPage: React.FC = () => {
                       placeholder="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
                       className="font-mono text-xs"
                     />
-                    <div className="flex items-center justify-between text-[11px] text-fg-subtle px-1">
+                    <div className="flex items-center justify-between text-sm text-fg-subtle px-1">
                       <span>
                         {isAr
                           ? 'يمكنك حسابها عبر PowerShell: Get-FileHash -Algorithm SHA256 <ملفك>'
@@ -722,12 +722,12 @@ export const PublisherResourceNewPage: React.FC = () => {
                 {/* Active Result Bar & Inspector */}
                 {formData.checksum_sha256 && (
                   <div className="p-3.5 rounded-xl border border-border bg-canvas space-y-2">
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-sm">
                       <span className="font-semibold text-fg-subtle">
                         {isAr ? 'البصمة النشطة المسجلة للمورد:' : 'Active Registered Checksum:'}
                       </span>
                       <div className="flex items-center gap-1.5">
-                        <CopyButton textToCopy={formData.checksum_sha256} size="sm" variant="ghost" className="h-7 text-xs" />
+                        <CopyButton textToCopy={formData.checksum_sha256} size="sm" variant="ghost" className="h-7 text-sm" />
                         <button
                           type="button"
                           onClick={() => {
@@ -742,7 +742,7 @@ export const PublisherResourceNewPage: React.FC = () => {
                         </button>
                       </div>
                     </div>
-                    <div className="p-2.5 rounded-lg bg-subtle border border-border/80 font-mono text-xs text-fg select-all break-all leading-relaxed">
+                    <div className="p-2.5 rounded-lg bg-subtle border border-border/80 font-mono text-sm text-fg select-all break-all leading-relaxed">
                       {formData.checksum_sha256}
                     </div>
                   </div>
@@ -762,7 +762,7 @@ export const PublisherResourceNewPage: React.FC = () => {
               </h2>
             </div>
 
-            <Card className="p-4 bg-amber-500/10 border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs leading-relaxed">
+            <Card className="p-4 bg-amber-500/10 border-amber-500/30 text-amber-900 dark:text-amber-200 text-sm leading-relaxed">
               <p className="font-bold mb-1">
                 {isAr ? 'تنبيه إلزامي غير قابل للتفاوض:' : 'Non-negotiable Integrity Rule:'}
               </p>
@@ -789,7 +789,7 @@ export const PublisherResourceNewPage: React.FC = () => {
             {formData.contains_sacred_text && (
               <div className="space-y-4 ps-6 border-s-2 border-qtd-500 mt-4">
                 <div>
-                  <label className="block text-xs font-semibold text-fg mb-1.5">
+                  <label className="block text-sm font-semibold text-fg mb-1.5">
                     {isAr ? 'المصدر المعتمد للنص القرآني' : 'Approved Sacred Text Source'}
                   </label>
                   <Select
@@ -804,7 +804,7 @@ export const PublisherResourceNewPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-fg mb-1.5">
+                  <label className="block text-sm font-semibold text-fg mb-1.5">
                     {isAr ? 'رابط توثيق المصدر أو إسناده العلمي' : 'Source Attestation URL'}
                   </label>
                   <Input
@@ -824,7 +824,7 @@ export const PublisherResourceNewPage: React.FC = () => {
                           ? 'أتعهد وأقر بصفتي مسؤول النشر بأن جميع النصوص القرآنية المرفقة مأخوذة من المصدر المعتمد دون أي توليد أو تخمين آلي، وأتحمل المسؤولية العلمية والقانونية عن ذلك.'
                           : 'I officially pledge that all Quranic data originates verbatim from the accredited source without AI interpolation.'
                       }
-                      labelClassName="text-xs font-bold text-qtd-700 dark:text-qtd-400 leading-relaxed"
+                      labelClassName="text-sm font-bold text-qtd-700 dark:text-qtd-400 leading-relaxed"
                     />
                   </div>
                 </div>
@@ -839,7 +839,7 @@ export const PublisherResourceNewPage: React.FC = () => {
             <h2 className="text-lg font-bold text-fg mb-2">
               {isAr ? 'الخطوة 5: قائمة التحقق الذاتي لمعايير الإتقان' : 'Step 5: Itqan Quality Matrix'}
             </h2>
-            <p className="text-xs text-fg-muted mb-4">
+            <p className="text-base text-fg-muted mb-4">
               {isAr
                 ? 'تساعد هذه المعايير المحكمين على تحديد مستوى شارة الإتقان المستحقة لموردك (1-4).'
                 : 'Self-evaluate against Itqan engineering and scholarly requirements.'}
@@ -901,7 +901,7 @@ export const PublisherResourceNewPage: React.FC = () => {
             </h2>
 
             <div>
-              <label className="block text-xs font-semibold text-fg mb-1.5">
+              <label className="block text-sm font-semibold text-fg mb-1.5">
                 {isAr ? 'أمر التثبيت السريع' : 'Quick Install Snippet'}
               </label>
               <Input
@@ -913,7 +913,7 @@ export const PublisherResourceNewPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-fg mb-1.5">
+              <label className="block text-sm font-semibold text-fg mb-1.5">
                 {isAr ? 'ملف التوثيق الكامل (Markdown)' : 'Full Documentation (Markdown)'}
               </label>
               <Textarea
@@ -937,33 +937,33 @@ export const PublisherResourceNewPage: React.FC = () => {
             <Card className="p-6 bg-canvas-subtle border-border space-y-4">
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <span className="text-fg-subtle text-xs block">{isAr ? 'العنوان:' : 'Title:'}</span>
+                  <span className="text-fg-subtle text-sm block">{isAr ? 'العنوان:' : 'Title:'}</span>
                   <span className="font-bold text-fg">{formData.title_ar}</span>
                 </div>
                 <div>
-                  <span className="text-fg-subtle text-xs block">{isAr ? 'المعرف:' : 'Slug:'}</span>
+                  <span className="text-fg-subtle text-sm block">{isAr ? 'المعرف:' : 'Slug:'}</span>
                   <span className="font-mono text-fg text-xs">{formData.slug}</span>
                 </div>
                 <div>
-                  <span className="text-fg-subtle text-xs block">{isAr ? 'النوع:' : 'Type:'}</span>
+                  <span className="text-fg-subtle text-sm block">{isAr ? 'النوع:' : 'Type:'}</span>
                   <span className="capitalize text-fg">{formData.resource_type}</span>
                 </div>
                 <div>
-                  <span className="text-fg-subtle text-xs block">{isAr ? 'الترخيص:' : 'License:'}</span>
+                  <span className="text-fg-subtle text-sm block">{isAr ? 'الترخيص:' : 'License:'}</span>
                   <Badge variant="outline">{formData.license_spdx}</Badge>
                 </div>
                 <div>
-                  <span className="text-fg-subtle text-xs block">{isAr ? 'مستوى الوصول:' : 'Access:'}</span>
+                  <span className="text-fg-subtle text-sm block">{isAr ? 'مستوى الوصول:' : 'Access:'}</span>
                   <Badge variant="primary">{formData.access_level}</Badge>
                 </div>
                 <div>
-                  <span className="text-fg-subtle text-xs block">{isAr ? 'ميثاق النص القرآني:' : 'Sacred Text:'}</span>
+                  <span className="text-fg-subtle text-sm block">{isAr ? 'ميثاق النص القرآني:' : 'Sacred Text:'}</span>
                   <span className="text-emerald-600 font-bold">
                     {formData.contains_sacred_text ? (isAr ? 'موثق بمصدر رسمي' : 'Verified source') : (isAr ? 'لا ينطبق' : 'N/A')}
                   </span>
                 </div>
                 <div className="col-span-2 pt-2 border-t border-border-subtle">
-                  <span className="text-fg-subtle text-xs block mb-1">{isAr ? 'بصمة التحقق (SHA-256):' : 'Package SHA-256 Checksum:'}</span>
+                  <span className="text-fg-subtle text-sm block mb-1">{isAr ? 'بصمة التحقق (SHA-256):' : 'Package SHA-256 Checksum:'}</span>
                   {formData.checksum_sha256 ? (
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-fg text-xs break-all bg-canvas px-2.5 py-1.5 rounded-lg border border-border flex-1 select-all">
@@ -972,7 +972,7 @@ export const PublisherResourceNewPage: React.FC = () => {
                       <CopyButton textToCopy={formData.checksum_sha256} size="sm" variant="outline" />
                     </div>
                   ) : (
-                    <span className="text-xs text-amber-600 font-semibold">
+                    <span className="text-sm text-amber-600 font-semibold">
                       {isAr ? 'لم تُحدد البصمة بعد' : 'Not specified'}
                     </span>
                   )}

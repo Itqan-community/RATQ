@@ -39,18 +39,18 @@ export const About: React.FC = () => {
       {/* Top Section - Contained in max-w-4xl */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-12 w-full">
         <div className="text-center mb-12">
-          <span className="text-xs font-bold text-qtd-700 uppercase tracking-wider block mb-2">
+          <span className="text-sm font-bold text-qtd-700 uppercase tracking-wider block mb-2">
             {t('about.a00')}
           </span>
           <h1 className="text-3xl sm:text-4xl font-bold text-fg leading-snug">
             {t('about.a01')}
           </h1>
-          <p className="text-xs sm:text-sm text-fg-muted mt-3 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base text-fg-muted mt-3 max-w-2xl mx-auto leading-relaxed">
             {t('about.a02')}
           </p>
         </div>
 
-        <div className="flex flex-col gap-10 text-xs sm:text-sm text-fg leading-relaxed">
+        <div className="flex flex-col gap-10 text-base text-fg leading-relaxed">
           {/* Mission & Vision */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div className="p-6 rounded-2xl border border-border bg-canvas">
@@ -82,21 +82,21 @@ export const About: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-start">
               <div>
                 <h3 className="text-sm font-bold text-qtd-700 mb-1">{t('about.a08')}</h3>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <p className="text-base text-fg-muted leading-relaxed">
                   {t(trustCopy('about.a09'))}
                 </p>
               </div>
 
               <div>
                 <h3 className="text-sm font-bold text-cyan-700 mb-1">{t('about.a10')}</h3>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <p className="text-base text-fg-muted leading-relaxed">
                   {t('about.a11')}
                 </p>
               </div>
 
               <div>
                 <h3 className="text-sm font-bold text-gold-700 mb-1">{t('about.a12')}</h3>
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <p className="text-base text-fg-muted leading-relaxed">
                   {t('about.a13')}
                 </p>
               </div>
@@ -124,13 +124,13 @@ export const About: React.FC = () => {
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
           <div className="mb-10 text-start">
-            <span className="text-xs font-semibold text-qtd-400 uppercase tracking-wider block mb-2">
+            <span className="text-sm font-semibold text-qtd-400 uppercase tracking-wider block mb-2">
               {t('about.a14')}
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold leading-snug mb-3 text-white">
               {t('about.a15')}
             </h2>
-            <p className="text-xs sm:text-sm text-gray-300 leading-relaxed max-w-2xl">
+            <p className="text-base text-gray-300 leading-relaxed max-w-2xl">
               {t('about.a16')}
             </p>
           </div>
@@ -150,7 +150,7 @@ export const About: React.FC = () => {
                 <h3 className="text-base font-bold text-white mb-2">
                   {t('about.a17')}
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                <p className="text-base text-gray-300 leading-relaxed">
                   {t('about.a18')}
                 </p>
               </div>
@@ -170,7 +170,7 @@ export const About: React.FC = () => {
                 <h3 className="text-base font-bold text-white mb-2">
                   {t('about.a19')}
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                <p className="text-base text-gray-300 leading-relaxed">
                   {t(trustCopy('about.a20'))}
                 </p>
               </div>
@@ -190,7 +190,7 @@ export const About: React.FC = () => {
                 <h3 className="text-base font-bold text-white mb-2">
                   {t('about.a21')}
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                <p className="text-base text-gray-300 leading-relaxed">
                   {t('about.a22')}
                 </p>
               </div>
@@ -210,7 +210,7 @@ export const About: React.FC = () => {
                 <h3 className="text-base font-bold text-white mb-2">
                   {t('about.a23')}
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                <p className="text-base text-gray-300 leading-relaxed">
                   {t('about.a24')}
                 </p>
               </div>
@@ -230,7 +230,7 @@ export const About: React.FC = () => {
                 <h3 className="text-base font-bold text-white mb-2">
                   {t('about.a25')}
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                <p className="text-base text-gray-300 leading-relaxed">
                   {t('about.a26')}
                 </p>
               </div>
@@ -241,11 +241,11 @@ export const About: React.FC = () => {
 
       {/* Bottom Section - Contained in max-w-4xl */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-16 w-full text-start">
-        <div className="flex flex-col gap-10 text-xs sm:text-sm text-fg leading-relaxed">
+        <div className="flex flex-col gap-10 text-base text-fg leading-relaxed">
           {/* Ethical Quranic Tech Principles */}
           <div className="p-6 rounded-2xl border border-border bg-canvas">
             <h2 className="text-base font-bold text-fg mb-3">{t('about.a27')}</h2>
-            <ol className="list-decimal list-inside space-y-2 text-xs text-fg-muted">
+            <ol className="list-decimal list-inside space-y-2 text-base text-fg-muted">
               <li>{t('about.a28')}</li>
               <li>{t('about.a29')}</li>
               <li>{t('about.a30')}</li>

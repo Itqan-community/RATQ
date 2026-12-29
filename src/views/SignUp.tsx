@@ -77,7 +77,7 @@ export const SignUpPage: React.FC = () => {
           <h1 className="text-2xl md:text-3xl font-extrabold text-fg tracking-tight">
             {isAr ? 'إنشاء حساب جديد' : 'Create an Account'}
           </h1>
-          <p className="text-fg-muted text-sm mt-1">
+          <p className="text-fg-muted text-base mt-1">
             {isAr ? 'انضم إلى مجتمع دليل التقنيات القرآنية لخدمة البرمجيات والبيانات القرآنية' : 'Join the Quran Tech Directory community of QuranTech developers'}
           </p>
         </div>
@@ -167,7 +167,7 @@ export const SignUpPage: React.FC = () => {
                     </>
                   )
                 }
-                labelClassName="text-xs text-fg-muted font-normal leading-relaxed"
+                labelClassName="text-sm text-fg-muted font-normal leading-relaxed"
               />
             </div>
 
@@ -177,7 +177,7 @@ export const SignUpPage: React.FC = () => {
             </Button>
           </form>
 
-          <p className="text-center text-xs text-fg-muted mt-6">
+          <p className="text-center text-base text-fg-muted mt-6">
             {isAr ? 'لديك حساب بالفعل؟' : 'Already have an account?'}{' '}
             <Link to={signInHref(redirect)} className="text-qtd-600 font-semibold hover:underline">
               {isAr ? 'تسجيل الدخول' : 'Sign In'}

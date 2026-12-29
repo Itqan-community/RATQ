@@ -50,7 +50,7 @@ export const AppCommentsPage: React.FC = () => {
         </p>
       </div>
 
-      {error && <p role="alert" className="text-xs text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
 
       {rows === null ? (
         <Card className="p-12 text-center text-fg-muted text-sm">{isAr ? 'جارٍ التحميل...' : 'Loading...'}</Card>

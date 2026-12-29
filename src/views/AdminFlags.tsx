@@ -102,20 +102,20 @@ export const AdminFlagsPage: React.FC = () => {
       <div className="space-y-4">
         {flags.map((flag) => (
           <Card key={flag.key} className="p-6 border-border flex items-start justify-between gap-6">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2.5">
+            <div className="space-y-1 min-w-0">
+              <div className="flex flex-wrap items-center gap-2.5 break-all">
                 <h3 className="font-bold text-fg text-base">
                   {isAr ? flag.name_ar : flag.name_en}
                 </h3>
-                <span className="font-mono text-2xs px-2 py-0.5 rounded bg-canvas-subtle border border-border text-fg-subtle">
+                <span className="font-mono text-xs px-2 py-0.5 rounded bg-canvas-subtle border border-border text-fg-subtle">
                   {flag.key}
                 </span>
-                <Badge variant={flag.category === 'security' ? 'danger' : flag.category === 'ai' ? 'primary' : 'outline'} className="text-[10px]">
+                <Badge variant={flag.category === 'security' ? 'danger' : flag.category === 'ai' ? 'primary' : 'outline'} className="text-sm">
                   {flag.category}
                 </Badge>
               </div>
 
-              <p className="text-xs text-fg-muted leading-relaxed max-w-xl">
+              <p className="text-base text-fg-muted leading-relaxed max-w-xl">
                 {isAr ? flag.desc_ar : flag.desc_en}
               </p>
             </div>
