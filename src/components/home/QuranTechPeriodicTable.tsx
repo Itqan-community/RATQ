@@ -18,6 +18,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { mockRepo } from '@/lib/supabase';
+import { categoryById, subcategoryById, taxonomyName, typeById, type TaxonomyName } from '@/lib/taxonomy';
 
 const ELEMENT_ICONS: Record<string, LucideIcon> = {
   mushaf: BookOpen,
@@ -37,8 +38,7 @@ interface PeriodicElement {
   number: string;
   symbol: string;
   code: string;
-  name_ar: string;
-  name_en: string;
+  name: TaxonomyName; // wording comes from taxonomy.json; SDK has no entry there
   family: 'text' | 'audio' | 'fonts' | 'code' | 'data';
 }
 
@@ -48,88 +48,77 @@ const PERIODIC_ELEMENTS: PeriodicElement[] = [
     number: '01',
     symbol: 'Ms',
     code: 'mushaf',
-    name_ar: 'مصحف رقمي',
-    name_en: 'Mushaf',
+    name: categoryById('mushaf')!,
     family: 'text',
   },
   {
     number: '02',
     symbol: 'Rc',
     code: 'recitation',
-    name_ar: 'تلاوة وقراءات',
-    name_en: 'Recitation',
+    name: categoryById('recitation')!,
     family: 'audio',
   },
   {
     number: '03',
     symbol: 'Tf',
     code: 'tafsir',
-    name_ar: 'تفسير وبيان',
-    name_en: 'Tafsir',
+    name: subcategoryById('tafsir')!,
     family: 'text',
   },
   {
     number: '04',
     symbol: 'Tr',
     code: 'translation',
-    name_ar: 'ترجمة معاني',
-    name_en: 'Translation',
+    name: subcategoryById('translations')!,
     family: 'text',
   },
   {
     number: '05',
     symbol: 'Tj',
     code: 'tajweed',
-    name_ar: 'أحكام تجويد',
-    name_en: 'Tajweed',
+    name: subcategoryById('tajweed')!,
     family: 'text',
   },
   {
     number: '06',
     symbol: 'Fn',
     code: 'font',
-    name_ar: 'خط طباعي',
-    name_en: 'Font',
+    name: typeById('font')!,
     family: 'fonts',
   },
   {
     number: '07',
     symbol: 'Ap',
     code: 'api',
-    name_ar: 'واجهة API',
-    name_en: 'API',
+    name: typeById('api')!,
     family: 'code',
   },
   {
     number: '08',
     symbol: 'Sk',
     code: 'sdk',
-    name_ar: 'حزمة SDK',
-    name_en: 'SDK',
+    name: { id: 'sdk', en: 'SDK', ar: 'حزمة SDK' },
     family: 'code',
   },
   {
     number: '09',
     symbol: 'Lb',
     code: 'library',
-    name_ar: 'مكتبة برمجية',
-    name_en: 'Library',
+    name: typeById('library')!,
     family: 'code',
   },
   {
     number: '10',
     symbol: 'Ds',
     code: 'dataset',
-    name_ar: 'مجموعة بيانات',
-    name_en: 'Dataset',
+    name: typeById('dataset')!,
     family: 'data',
   },
   {
     number: '11',
     symbol: 'Tl',
     code: 'tool',
-    name_ar: 'أداة مساعدة',
-    name_en: 'Tool',
+    name: typeById('tool')!,
     family: 'code',
   },
 ];
@@ -317,7 +306,7 @@ export const QuranTechPeriodicTable: React.FC = () => {
                       <Icon className="w-5 h-5 stroke-[2.2]" />
                     </div>
                     <h3 className="text-sm sm:text-base font-bold text-fg group-hover:text-qtd-700 dark:group-hover:text-qtd-300 transition-colors leading-snug">
-                      {en ? el.name_en : el.name_ar}
+                      {taxonomyName(el.name, en)}
                     </h3>
                   </div>
 

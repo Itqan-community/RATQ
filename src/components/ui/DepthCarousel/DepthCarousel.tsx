@@ -29,6 +29,8 @@ export interface DepthCarouselProps<T = any> {
   showIndicators?: boolean;
   onChange?: (index: number, item: T) => void;
   className?: string;
+  /** Narrow screens: keep cards near full size and tuck the back cards in, so their text is not scaled down. */
+  readableOnNarrow?: boolean;
 }
 
 const DEFAULT_ITEMS = [
@@ -39,6 +41,10 @@ const DEFAULT_ITEMS = [
   { image: 'https://picsum.photos/seed/depth5/800/1000', alt: 'Slide 5' },
   { image: 'https://picsum.photos/seed/depth6/800/1000', alt: 'Slide 6' },
 ];
+
+// Phones (content width under 400px) and the back-card offset there.
+const NARROW_WIDTH = 400;
+const NARROW_SPREAD = 30;
 
 const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), max);
 const normalizeItem = (it: any) => (typeof it === 'string' ? { image: it, alt: '' } : it);
@@ -67,6 +73,7 @@ export const DepthCarousel: React.FC<DepthCarouselProps> = ({
   showIndicators = true,
   onChange,
   className = '',
+  readableOnNarrow = false,
 }) => {
   const data = useMemo(
     () => (Array.isArray(items) ? items : []).map(normalizeItem),
@@ -83,6 +90,7 @@ export const DepthCarousel: React.FC<DepthCarouselProps> = ({
   const focusRef = useRef(0);
   const tweenRef = useRef<gsap.core.Tween | null>(null);
   const scaleRef = useRef(1);
+  const narrowRef = useRef(false);
   const cfgRef = useRef<any>({});
   const onChangeRef = useRef(onChange);
 
@@ -108,6 +116,7 @@ export const DepthCarousel: React.FC<DepthCarouselProps> = ({
     loop,
     cardWidth,
     autoplayDelay,
+    readableOnNarrow,
   };
 
   const layout = useCallback((pos: number) => {
@@ -132,7 +141,7 @@ export const DepthCarousel: React.FC<DepthCarouselProps> = ({
       const shown = az <= cfg.visibleCards + 0.5;
 
       const tz = -cfg.depth * d;
-      const tx = dir * cfg.spread * d;
+      const tx = dir * (narrowRef.current ? NARROW_SPREAD : cfg.spread) * d;
       const ry = dir * cfg.tilt * clamp(d, 0, 1);
 
       let opacity = d < 0 ? Math.max(0, 1 + d) : 1;
@@ -220,7 +229,8 @@ export const DepthCarousel: React.FC<DepthCarouselProps> = ({
       const w = entries[0].contentRect.width;
       const cfg = cfgRef.current;
       const needed = cfg.cardWidth + Math.abs(cfg.spread) * 2 + 120;
-      scaleRef.current = clamp(w / needed, 0.4, 1);
+      narrowRef.current = cfg.readableOnNarrow && w < NARROW_WIDTH;
+      scaleRef.current = clamp(w / (narrowRef.current ? cfg.cardWidth : needed), 0.4, 1);
       layout(posRef.current);
     });
     ro.observe(root);

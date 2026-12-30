@@ -755,7 +755,6 @@ export const ProjectWizardPage: React.FC = () => {
                 {/* Subtle bottom exploration note linking to catalog */}
                 <div className="p-3.5 sm:p-4 rounded-xl border border-border-subtle bg-subtle/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-fg-muted mt-6">
                   <div className="flex items-center gap-2">
-                    <span className="text-qtd-600 text-sm">💡</span>
                     <span>
                       تم اختيار هذه الحزم لتمنحك أسرع وأوثق بداية معمارية متناسقة. هل تبحث عن متطلبات إضافية؟
                     </span>

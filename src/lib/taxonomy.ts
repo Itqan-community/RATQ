@@ -1,4 +1,5 @@
 // Lookup over payload-backend/src/lib/taxonomy.json, shared with the backend and the only list of taxonomy names.
+import { Book, Brain, Gamepad2, Languages, Mic, MonitorSmartphone, Wrench, type LucideIcon } from 'lucide-react';
 import data from '../../payload-backend/src/lib/taxonomy.json';
 
 export interface TaxonomyName { id: string; en: string; ar: string }
@@ -59,15 +60,15 @@ export function classifyFanar(id: number, category: string, tags: string[] = [])
   return { type, category: categoryOfSubcategory(subcategory)!.id, subcategory };
 }
 
-// Icons of the approved landing design.
-export const CATEGORY_ICONS: Record<string, string> = {
+// Line icons, picked by the owner.
+export const CATEGORY_ICONS: Record<string, LucideIcon> = {
   // <category-icons>
-  mushaf: '📖',
-  recitation: '🎙️',
-  linguistics: '🔤',
-  'memorization-revision': '📿',
-  'ui-applications': '🖥️',
-  'tools-settings': '🔧',
-  gamification: '🎮',
+  mushaf: Book,
+  recitation: Mic,
+  linguistics: Languages,
+  'memorization-revision': Brain,
+  'ui-applications': MonitorSmartphone,
+  'tools-settings': Wrench,
+  gamification: Gamepad2,
   // </category-icons>
 };

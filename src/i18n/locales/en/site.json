@@ -361,7 +361,7 @@
           "desc": "A raw, technically qualified resource awaiting final audit."
         }
       ],
-      "tip": "💡 Tip: choose \"Certified\" or \"Gold\" for production apps and public-facing digital Mushafs."
+      "tip": "Tip: choose \"Certified\" or \"Gold\" for production apps and public-facing digital Mushafs."
     },
     "access": {
       "title": "Access level and usage policies",
@@ -381,7 +381,7 @@
           "desc": "Reserved for research centers, official bodies and publishers under a dedicated license agreement."
         }
       ],
-      "tip": "💡 Tip: open resources are the fastest way to start prototypes and independent projects."
+      "tip": "Tip: open resources are the fastest way to start prototypes and independent projects."
     },
     "type": {
       "title": "Resource type and technical category",
@@ -409,7 +409,7 @@
           "desc": "Attributed recitations and trusted natural-language processing (NLP) prompts."
         }
       ],
-      "tip": "💡 Tip: you can enable several types at once to find composite resources (such as packages with tafsir)."
+      "tip": "Tip: you can enable several types at once to find composite resources (such as packages with tafsir)."
     },
     "license": {
       "title": "Licenses and intellectual property",
@@ -441,7 +441,7 @@
           "desc": "Open-source licenses (such as MIT and Apache) for source code."
         }
       ],
-      "tip": "💡 Tip: watch the \"NoDerivatives (ND)\" condition if you plan to change the data structure or font design."
+      "tip": "Tip: watch the \"NoDerivatives (ND)\" condition if you plan to change the data structure or font design."
     },
     "tech": {
       "title": "Supported technologies and platforms",
@@ -469,13 +469,13 @@
           "desc": "For cloud services and high-performance back ends."
         }
       ],
-      "tip": "💡 Tip: selecting your current technology surfaces resources with ready-made integration docs."
+      "tip": "Tip: selecting your current technology surfaces resources with ready-made integration docs."
     },
     "commercial": {
       "title": "Commercial use allowed",
       "badge": "Commercial use",
       "description": "An instant filter that excludes resources restricted by non-commercial licenses (such as CC BY-NC) and keeps only assets cleared for profit-making or paid products.",
-      "tip": "💡 Tip: enable this if your app has subscriptions, paid plans or ads."
+      "tip": "Tip: enable this if your app has subscriptions, paid plans or ads."
     }
   },
   "filters": {
@@ -949,11 +949,6 @@
     "type": "Type",
     "filters": "Filters",
     "new": "New",
-    "stat_resources": "resources",
-    "stat_publishers": "publishers",
-    "stat_languages": "languages",
-    "stat_apis": "APIs",
-    "browse": "Browse",
     "all": "All",
     "remove_filter": "Remove filter: {{name}}"
   }

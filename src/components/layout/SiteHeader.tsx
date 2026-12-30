@@ -90,8 +90,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onOpenCommandPalette }) 
           </Link>
 
           {/* Desktop Nav */}
-          {/* Wraps to a second row when the items do not fit (beta carries the mock pages too) */}
-          <nav className="hidden lg:flex flex-wrap items-center gap-x-0.5 xl:gap-x-1 text-sm font-semibold whitespace-nowrap">
+          {/* Wraps to a second row when the items do not fit (beta carries the mock pages too). English is too long for 14px on one row. */}
+          <nav className="hidden lg:flex flex-wrap items-center gap-x-0.5 xl:gap-x-1 text-sm ltr:text-xs font-semibold whitespace-nowrap">
             <Link
               to="/"
               className={`px-2 xl:px-3 py-1.5 rounded-md transition-colors ${
