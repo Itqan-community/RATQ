@@ -11,6 +11,7 @@ import { Home } from '@/views/Home';
 import { Catalog } from '@/views/Catalog';
 import { Categories } from '@/views/Categories';
 import { QuranTechPeriodicTable } from '@/components/home/QuranTechPeriodicTable';
+import { NewestResources } from '@/components/home/NewestResources';
 import { HeroDepthCarousel } from '@/components/home/HeroDepthCarousel';
 
 // Colour pictographs only: text symbols such as ⌘ and ↗ are not emoji.
@@ -117,7 +118,7 @@ describe('hero card wizard link', () => {
 });
 
 describe('hero cards stay readable on phones', () => {
-  it.each([288, 358])('HeroCarousel_%spxWide_DrawsCardsAtFullSize', (width) => {
+  it.each([288, 358, 408])('HeroCarousel_%spxWide_DrawsCardsAtFullSize', (width) => {
     globalThis.ResizeObserver = class {
       constructor(private cb: ResizeObserverCallback) {}
       observe() { this.cb([{ contentRect: { width } } as ResizeObserverEntry], this); }
@@ -156,5 +157,19 @@ describe('categories cards', () => {
     expect(document.querySelector('a a')).toBeNull();
     for (const c of CATEGORIES) expect(hrefs()).toContain(`/resources?category=${c.id}`);
     expect(screen.getAllByText(i18n.t('site:categories.c02'))).toHaveLength(CATEGORIES.length);
+  });
+});
+
+describe('latest strip arrows', () => {
+  it.each([['en', 1], ['ar', -1]])('LatestStrip_Arrows_ScrollInReadingDirection (%s)', async (lang, sign) => {
+    await i18n.changeLanguage(lang);
+    const scrollBy = vi.fn();
+    Element.prototype.scrollBy = scrollBy;
+    vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(1000);
+    show(<NewestResources />);
+    screen.getByRole('button', { name: i18n.t('ui.next', { ns: 'site' }) }).click();
+    screen.getByRole('button', { name: i18n.t('ui.prev', { ns: 'site' }) }).click();
+    expect(scrollBy.mock.calls.map((c) => Math.sign(c[0].left))).toEqual([sign, -sign]);
+    expect(scrollBy.mock.instances[0]).toBe(screen.getByRole('list'));
   });
 });
