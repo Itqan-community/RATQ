@@ -43,7 +43,7 @@ const DEFAULT_ITEMS = [
 ];
 
 // Phones (content width under 400px) and the back-card offset there.
-const NARROW_WIDTH = 400;
+const NARROW_WIDTH = 460;
 const NARROW_SPREAD = 30;
 
 const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), max);
