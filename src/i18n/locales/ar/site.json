@@ -942,6 +942,11 @@
     "pill_close": "إغلاق"
   },
   "taxonomy": {
+    "stat_resources": "مورد",
+    "stat_publishers": "ناشر",
+    "stat_languages": "لغة",
+    "stat_apis": "متاحة عبر واجهة برمجية",
+    "browse": "تصفح",
     "empty_title": "لا توجد موارد هنا بعد",
     "empty_line": "هذا القسم جاهز لاستقبال أول مورد. إن كنت تعرف موردًا مناسبًا فأخبرنا.",
     "suggest": "اقترح موردًا",

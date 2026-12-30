@@ -18,10 +18,11 @@ export const NewestResources: React.FC = () => {
   // The scrollbar is hidden, so mouse users need buttons. In RTL a forward scroll is negative.
   const scroll = (step: 1 | -1) =>
     list.current?.scrollBy({ left: step * (i18n.dir() === 'rtl' ? -1 : 1) * list.current.clientWidth * 0.8, behavior: 'smooth' });
-  const arrow = 'flex h-9 w-9 items-center justify-center rounded-full border border-border bg-canvas text-fg shadow-md hover:border-qtd-400';
+  // Translucent so the card text underneath stays readable.
+  const arrow = 'absolute top-1/2 -translate-y-1/2 hidden md:flex h-10 w-10 items-center justify-center rounded-full border border-border/50 bg-canvas/40 text-fg/70 hover:bg-canvas/90 hover:text-fg focus-visible:bg-canvas/90 transition-colors';
 
   return (
-    <div className="max-w-[calc(theme(maxWidth.container)-3rem)] mx-auto mt-10">
+    <div className="relative max-w-[calc(theme(maxWidth.container)-3rem)] mx-auto mt-10">
       <ul ref={list} aria-label={t('home.latest_title')} className="flex gap-3 overflow-x-auto snap-x text-start [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map((r) => {
           const { title, titleDir } = localizeResource(r, locale);
@@ -35,14 +36,12 @@ export const NewestResources: React.FC = () => {
           );
         })}
       </ul>
-      <div className="mt-3 hidden md:flex justify-center gap-3">
-        <button type="button" aria-label={t('ui.prev')} onClick={() => scroll(-1)} className={`${arrow}`}>
-          <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
-        </button>
-        <button type="button" aria-label={t('ui.next')} onClick={() => scroll(1)} className={`${arrow}`}>
-          <ChevronRight className="h-5 w-5 rtl:rotate-180" />
-        </button>
-      </div>
+      <button type="button" aria-label={t('ui.prev')} onClick={() => scroll(-1)} className={`${arrow} -start-3`}>
+        <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
+      </button>
+      <button type="button" aria-label={t('ui.next')} onClick={() => scroll(1)} className={`${arrow} -end-3`}>
+        <ChevronRight className="h-5 w-5 rtl:rotate-180" />
+      </button>
     </div>
   );
 };

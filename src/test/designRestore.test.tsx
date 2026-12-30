@@ -58,12 +58,19 @@ describe('home page matches the earlier layout', () => {
   it('Home_Sections_AreHeroStripMetricsThenPeriodicTable', () => {
     show(<Home />);
     const strip = screen.getByRole('list', { name: i18n.t('site:home.latest_title') });
-    const metric = screen.getByText(i18n.t('site:home.metric_resources'));
+    const metric = screen.getByText(i18n.t('site:taxonomy.stat_resources'));
     const periodic = screen.getByRole('heading', { name: i18n.t('site:periodic.title') });
     const after = (a: Node, b: Node) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
     expect(after(strip, metric)).toBe(true);
     expect(after(metric, periodic)).toBe(true);
     for (const c of CATEGORIES) expect(hrefs()).not.toContain(`/resources?category=${c.id}`);
+  });
+
+  it('Home_Stats_AreLinkedCardsWithBrowse', () => {
+    show(<Home />);
+    const card = screen.getByText(i18n.t('site:taxonomy.stat_resources')).closest('a');
+    expect(card).toHaveAttribute('href', '/resources');
+    expect(card).toHaveTextContent(i18n.t('site:taxonomy.browse'));
   });
 
   it.each(['split', 'centered'] as const)('Home_Saved_%s_Layout_RendersWithoutTheStrip', (heroLayout) => {
