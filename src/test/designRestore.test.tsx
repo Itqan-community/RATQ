@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeAll, afterEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import i18n, { resources } from '@/i18n/config';
 import { CATEGORIES, CATEGORY_ICONS, subcategoryById, categoryById, typeById } from '@/lib/taxonomy';
@@ -168,15 +168,39 @@ describe('categories cards', () => {
 });
 
 describe('latest strip arrows', () => {
+  // jsdom has no layout, so the row's sizes are stubbed: 1000 wide, 2000 of content.
+  const layout = () => {
+    vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(1000);
+    vi.spyOn(Element.prototype, 'scrollWidth', 'get').mockReturnValue(2000);
+  };
+  const arrow = (key: 'ui.prev' | 'ui.next') => screen.queryByRole('button', { name: i18n.t(key, { ns: 'site' }) });
+  const scrollTo = (left: number) => {
+    const row = screen.getByRole('list');
+    Object.defineProperty(row, 'scrollLeft', { configurable: true, value: left });
+    fireEvent.scroll(row);
+  };
+
   it.each([['en', 1], ['ar', -1]])('LatestStrip_Arrows_ScrollInReadingDirection (%s)', async (lang, sign) => {
     await i18n.changeLanguage(lang);
+    layout();
     const scrollBy = vi.fn();
     Element.prototype.scrollBy = scrollBy;
-    vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(1000);
     show(<NewestResources />);
-    screen.getByRole('button', { name: i18n.t('ui.next', { ns: 'site' }) }).click();
-    screen.getByRole('button', { name: i18n.t('ui.prev', { ns: 'site' }) }).click();
+    scrollTo(500 * sign);
+    fireEvent.click(arrow('ui.next')!);
+    fireEvent.click(arrow('ui.prev')!);
     expect(scrollBy.mock.calls.map((c) => Math.sign(c[0].left))).toEqual([sign, -sign]);
     expect(scrollBy.mock.instances[0]).toBe(screen.getByRole('list'));
+  });
+
+  it.each([['en', 1], ['ar', -1]])('LatestStrip_AtEitherEnd_HidesThatArrow (%s)', async (lang, sign) => {
+    await i18n.changeLanguage(lang);
+    layout();
+    show(<NewestResources />);
+    expect(arrow('ui.prev')).toBeNull();
+    expect(arrow('ui.next')).not.toBeNull();
+    scrollTo(1000 * sign);
+    expect(arrow('ui.prev')).not.toBeNull();
+    expect(arrow('ui.next')).toBeNull();
   });
 });
