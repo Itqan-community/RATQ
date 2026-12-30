@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
-import { isHiddenRoute, showTrustSignals, trustCopy } from '@/lib/mockRoutes';
+import { isHiddenRoute, trustCopy } from '@/lib/mockRoutes';
 import { ResourceCard } from '@/components/resources/ResourceCard';
 import { ItqanBadge } from '@/components/ui/ItqanBadge';
 import { mockRepo } from '@/lib/supabase';
@@ -24,10 +24,13 @@ import {
   KeyRound,
   CheckCircle2,
   Building2,
+  Book,
+  Languages,
+  Code,
 } from 'lucide-react';
 import { useThemeStore } from '@/store/useThemeStore';
 import { isLive } from '@/lib/payloadAuth';
-import { newestResources } from '@/lib/catalogQuery';
+import { languageOptions, newestResources } from '@/lib/catalogQuery';
 import { AnnouncementsStrip } from '@/components/home/AnnouncementsStrip';
 
 export const Home: React.FC = () => {
@@ -62,7 +65,6 @@ export const Home: React.FC = () => {
 
   const resources = mockRepo.getResources();
   const publishers = mockRepo.getPublishers();
-  const keys = mockRepo.getKeys();
 
   // Live has no featured flag (Payload/CMS), so like production's home it shows the 4 newest from the real catalog.
   const featuredResources = isLive() ? newestResources(resources, 4) : resources.filter((r) => r.is_featured).slice(0, 6);
@@ -71,12 +73,13 @@ export const Home: React.FC = () => {
   // Publisher and key counts are mock-only (no Payload source), so live mode shows only API-backed counts.
   // Live: distinct publishers across the real catalog (CMS publisher ids + Payload owners), never the mock list.
   const publishersCount = isLive() ? new Set(resources.map((r) => r.publisher_id).filter(Boolean)).size : publishers.length;
-  const trustMetrics = [
-    { label: t('home.metric_resources'), value: resources.length },
-    { label: t(trustCopy('home.metric_publishers')), value: publishersCount },
-    ...(showTrustSignals() ? [{ label: t('home.metric_badges'), value: resources.filter((r) => r.itqan_level !== 'none').length }] : []),
-    ...(isLive() ? [] : [{ label: t('home.metric_keys'), value: keys.length }]),
-  ];
+  // Each figure opens the list it counts; a zero (no API records yet) is left out.
+  const stats = [
+    { key: 'resources', Icon: Book, value: resources.length, to: '/resources' },
+    { key: 'publishers', Icon: Building2, value: publishersCount, to: '/resources#filter-publisher' },
+    { key: 'languages', Icon: Languages, value: languageOptions(resources, true).length, to: '/resources#filter-languages' },
+    { key: 'apis', Icon: Code, value: resources.filter((r) => r.taxonomy?.type === 'api').length, to: '/resources?kind=api' },
+  ].filter((x) => x.value > 0);
 
   const handleHeroSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -346,19 +349,23 @@ export const Home: React.FC = () => {
         {heroLayout === 'third' && <NewestResources />}
       </section>
 
-      {/* 2. Live Trust Metrics */}
+      {/* 2. Live figures */}
       <section className="py-10 border-b border-border bg-subtle/40">
-        <div className="max-w-container mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            {trustMetrics.map((metric, i) => (
-              <div key={i} className="flex flex-col items-center">
-                <span className="text-2xl sm:text-4xl font-bold font-mono text-qtd-700 dark:text-qtd-400">
-                  {metric.value.toLocaleString()}
-                </span>
-                <span className="text-sm text-fg-subtle mt-1 font-medium">{metric.label}</span>
-              </div>
-            ))}
-          </div>
+        <div className="max-w-container mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+          {stats.map(({ key, Icon, value, to }) => (
+            <Link
+              key={key}
+              to={to}
+              className="flex flex-col items-center text-center rounded-2xl border border-qtd-200 dark:border-qtd-800 bg-gradient-to-br from-qtd-50 to-qtd-100 dark:from-qtd-950/60 dark:to-qtd-900/40 p-4 sm:p-6 hover:border-qtd-500 transition-colors"
+            >
+              <Icon aria-hidden="true" className="h-6 w-6 text-qtd-700 dark:text-qtd-400" />
+              <span className="mt-2 text-4xl sm:text-5xl font-bold font-mono text-qtd-700 dark:text-qtd-400">{value.toLocaleString()}</span>
+              <span className="mt-2 text-sm font-medium text-fg-muted">{t(`taxonomy.stat_${key}`)}</span>
+              <span className="mt-2 text-sm font-semibold text-qtd-700 dark:text-qtd-400">
+                {t('taxonomy.browse')} <span aria-hidden="true" className="inline-block ltr:rotate-180">←</span>
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 

@@ -942,6 +942,11 @@
     "pill_close": "Close"
   },
   "taxonomy": {
+    "stat_resources": "resources",
+    "stat_publishers": "publishers",
+    "stat_languages": "languages",
+    "stat_apis": "available via API",
+    "browse": "Browse",
     "empty_title": "No resources here yet",
     "empty_line": "This section is ready for its first resource. If you know one, tell us.",
     "suggest": "Suggest a resource",
