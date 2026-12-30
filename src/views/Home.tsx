@@ -3,13 +3,14 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
-import { isHiddenRoute, trustCopy } from '@/lib/mockRoutes';
+import { isHiddenRoute, showTrustSignals, trustCopy } from '@/lib/mockRoutes';
 import { ResourceCard } from '@/components/resources/ResourceCard';
 import { ItqanBadge } from '@/components/ui/ItqanBadge';
 import { mockRepo } from '@/lib/supabase';
 import { HeroRings } from '@/components/home/HeroRings';
-import { CategoryCards } from '@/components/home/CategoryCards';
+import { QuranTechPeriodicTable } from '@/components/home/QuranTechPeriodicTable';
 // import { QuranTechPeriodicCarousel } from '@/components/home/QuranTechPeriodicCarousel';
+import { HeroDepthCarousel } from '@/components/home/HeroDepthCarousel';
 import { NewestResources } from '@/components/home/NewestResources';
 import { DotField } from '@/components/ui/DotField/DotField';
 import { CatalogWizardHelper } from '@/components/resources/CatalogWizardHelper';
@@ -26,7 +27,7 @@ import {
 } from 'lucide-react';
 import { useThemeStore } from '@/store/useThemeStore';
 import { isLive } from '@/lib/payloadAuth';
-import { languageOptions, newestResources, publisherOptions } from '@/lib/catalogQuery';
+import { newestResources } from '@/lib/catalogQuery';
 import { AnnouncementsStrip } from '@/components/home/AnnouncementsStrip';
 
 export const Home: React.FC = () => {
@@ -60,19 +61,22 @@ export const Home: React.FC = () => {
   };
 
   const resources = mockRepo.getResources();
-  // Also card 5 of the split hero: distinct publishers across the real catalog, never the mock list.
-  const publishersCount = publisherOptions(resources).length;
+  const publishers = mockRepo.getPublishers();
+  const keys = mockRepo.getKeys();
 
   // Live has no featured flag (Payload/CMS), so like production's home it shows the 4 newest from the real catalog.
   const featuredResources = isLive() ? newestResources(resources, 4) : resources.filter((r) => r.is_featured).slice(0, 6);
 
-  // Each figure opens the list it counts; a zero (no API records yet) is left out.
-  const stats = [
-    { key: 'resources', value: resources.length, to: '/resources' },
-    { key: 'publishers', value: publishersCount, to: '/resources#filter-publisher' },
-    { key: 'languages', value: languageOptions(resources, true).length, to: '/resources#filter-languages' },
-    { key: 'apis', value: resources.filter((r) => r.taxonomy?.type === 'api').length, to: '/resources?kind=api' },
-  ].filter((x) => x.value > 0);
+  // Live trust metrics from store/DB
+  // Publisher and key counts are mock-only (no Payload source), so live mode shows only API-backed counts.
+  // Live: distinct publishers across the real catalog (CMS publisher ids + Payload owners), never the mock list.
+  const publishersCount = isLive() ? new Set(resources.map((r) => r.publisher_id).filter(Boolean)).size : publishers.length;
+  const trustMetrics = [
+    { label: t('home.metric_resources'), value: resources.length },
+    { label: t(trustCopy('home.metric_publishers')), value: publishersCount },
+    ...(showTrustSignals() ? [{ label: t('home.metric_badges'), value: resources.filter((r) => r.itqan_level !== 'none').length }] : []),
+    ...(isLive() ? [] : [{ label: t('home.metric_keys'), value: keys.length }]),
+  ];
 
   const handleHeroSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -168,27 +172,27 @@ export const Home: React.FC = () => {
               <div className="relative w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[450px] flex items-center justify-center z-10">
                 {/* 2 Floating Cards on Top (Completely Outside the Image) */}
                 {/* Card 1: Top Right */}
-                <div className="hidden sm:block absolute -top-2 sm:-top-11 start-[-20px] sm:start-[-50px] lg:start-[-40px] z-20">
-                  <div className="animate-float-1 inline-flex items-center gap-2 px-3 py-1.5 sm:px-3 sm:py-2 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 shadow-lg backdrop-blur-xs select-none transition-all duration-300 hover:scale-105 whitespace-nowrap">
+                <div className="absolute -top-2 sm:-top-20 start-0 sm:start-[-50px] lg:start-[-40px] z-20">
+                  <div className="animate-float-1 inline-flex items-center gap-2 px-3 py-1.5 sm:px-3 sm:py-2 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 shadow-lg backdrop-blur-xs select-none transition-all duration-300 hover:scale-105 whitespace-nowrap max-[359px]:whitespace-normal max-[359px]:w-max max-[359px]:max-w-[260px]">
                     <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0 bg-qtd-50 dark:bg-qtd-950/60 text-qtd-600 dark:text-qtd-400">
                       <ShieldCheck className="w-4 h-4" />
                     </div>
                     <div className="flex flex-col text-start">
-                      <span className="text-sm font-bold text-fg leading-tight">{t(trustCopy('home.card1_t'))}</span>
-                      <span className="text-sm text-fg-subtle leading-tight mt-0.5">{t(trustCopy('home.card1_d'))}</span>
+                      <span className="text-xs font-bold text-fg leading-tight">{t(trustCopy('home.card1_t'))}</span>
+                      <span className="text-xs text-fg-subtle leading-tight mt-0.5">{t(trustCopy('home.card1_d'))}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Card 2: Top Left */}
-                <div className="hidden sm:block absolute -top-20 sm:-top-4 end-[-5px] sm:end-[-20px] lg:end-[-48px] z-20">
-                  <div className="animate-float-2 inline-flex items-center gap-2 px-3 py-1.5 sm:px-3 sm:py-2 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 shadow-lg backdrop-blur-xs select-none transition-all duration-300 hover:scale-105 whitespace-nowrap">
+                <div className="absolute -top-20 sm:-top-4 end-0 sm:end-[-20px] lg:end-[-48px] z-20">
+                  <div className="animate-float-2 inline-flex items-center gap-2 px-3 py-1.5 sm:px-3 sm:py-2 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 shadow-lg backdrop-blur-xs select-none transition-all duration-300 hover:scale-105 whitespace-nowrap max-[359px]:whitespace-normal max-[359px]:w-max max-[359px]:max-w-[260px]">
                     <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0 bg-qtd-50 dark:bg-qtd-950/60 text-qtd-600 dark:text-qtd-400">
                       <Database className="w-4 h-4" />
                     </div>
                     <div className="flex flex-col text-start">
-                      <span className="text-sm font-bold text-fg leading-tight">{t('home.card2_t', { count: resources.length })}</span>
-                      <span className="text-sm text-fg-subtle leading-tight mt-0.5">{t('home.card2_d')}</span>
+                      <span className="text-xs font-bold text-fg leading-tight">{t('home.card2_t', { count: resources.length })}</span>
+                      <span className="text-xs text-fg-subtle leading-tight mt-0.5">{t('home.card2_d')}</span>
                     </div>
                   </div>
                 </div>
@@ -202,44 +206,96 @@ export const Home: React.FC = () => {
 
                 {/* 3 Floating Cards Around and Below (Completely Outside the Image) */}
                 {/* Card 3: Outside Right */}
-                <div className="hidden sm:block absolute bottom-30 sm:bottom-30 start-[-40px] sm:start-[-20px] lg:start-[-90px] z-20">
-                  <div className="animate-float-3 inline-flex items-center gap-2 px-3 py-1.5 sm:px-3 sm:py-2 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 shadow-lg backdrop-blur-xs select-none transition-all duration-300 hover:scale-105 whitespace-nowrap">
+                <div className="absolute bottom-30 sm:bottom-30 start-0 sm:start-[-20px] lg:start-[-90px] z-20">
+                  <div className="animate-float-3 inline-flex items-center gap-2 px-3 py-1.5 sm:px-3 sm:py-2 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 shadow-lg backdrop-blur-xs select-none transition-all duration-300 hover:scale-105 whitespace-nowrap max-[359px]:whitespace-normal max-[359px]:w-max max-[359px]:max-w-[260px]">
                     <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0 bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400">
                       <KeyRound className="w-4 h-4" />
                     </div>
                     <div className="flex flex-col text-start">
-                      <span className="text-sm font-bold text-fg leading-tight">{t('home.card3_t')}</span>
-                      <span className="text-sm text-fg-subtle leading-tight mt-0.5">{t('home.card3_d')}</span>
+                      <span className="text-xs font-bold text-fg leading-tight">{t('home.card3_t')}</span>
+                      <span className="text-xs text-fg-subtle leading-tight mt-0.5">{t('home.card3_d')}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Card 4: Outside Bottom Center */}
-                <div className="hidden sm:block absolute -bottom-14 sm:-bottom-16 lg:-bottom-20 left-1/2 -translate-x-1/2 z-30">
-                  <div className="animate-float-4 inline-flex items-center gap-2.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 shadow-xl backdrop-blur-xs select-none transition-all duration-300 hover:scale-105 whitespace-nowrap">
+                <div className="absolute -bottom-14 sm:-bottom-16 lg:-bottom-20 left-1/2 -translate-x-1/2 z-30">
+                  <div className="animate-float-4 inline-flex items-center gap-2.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 shadow-xl backdrop-blur-xs select-none transition-all duration-300 hover:scale-105 whitespace-nowrap max-[359px]:whitespace-normal max-[359px]:w-max max-[359px]:max-w-[260px]">
                     <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0 bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400">
                       <CheckCircle2 className="w-4 h-4" />
                     </div>
                     <div className="flex flex-col text-start">
-                      <span className="text-sm font-bold text-fg leading-tight">{t('home.card4_t')}</span>
-                      <span className="text-sm text-fg-subtle leading-tight mt-0.5">{t('home.card4_d')}</span>
+                      <span className="text-xs font-bold text-fg leading-tight">{t('home.card4_t')}</span>
+                      <span className="text-xs text-fg-subtle leading-tight mt-0.5">{t('home.card4_d')}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Card 5: Outside Left. Count comes from the real catalog's distinct publishers. */}
-                <div className="hidden sm:block absolute bottom-3 sm:bottom-4 end-[-10px] sm:end-[-20px] lg:end-[-90px] z-20">
-                  <div className="animate-float-5 inline-flex items-center gap-2 px-3 py-1.5 sm:px-3 sm:py-2 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 shadow-lg backdrop-blur-xs select-none transition-all duration-300 hover:scale-105 whitespace-nowrap">
+                <div className="absolute bottom-3 sm:bottom-4 end-0 sm:end-[-20px] lg:end-[-90px] z-20">
+                  <div className="animate-float-5 inline-flex items-center gap-2 px-3 py-1.5 sm:px-3 sm:py-2 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 shadow-lg backdrop-blur-xs select-none transition-all duration-300 hover:scale-105 whitespace-nowrap max-[359px]:whitespace-normal max-[359px]:w-max max-[359px]:max-w-[260px]">
                     <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">
                       <Building2 className="w-4 h-4" />
                     </div>
                     <div className="flex flex-col text-start">
-                      <span className="text-sm font-bold text-fg leading-tight">{t('home.card5_t', { count: publishersCount })}</span>
-                      <span className="text-sm text-fg-subtle leading-tight mt-0.5">{t('home.card5_d')}</span>
+                      <span className="text-xs font-bold text-fg leading-tight">{t('home.card5_t', { count: publishersCount })}</span>
+                      <span className="text-xs text-fg-subtle leading-tight mt-0.5">{t('home.card5_d')}</span>
                     </div>
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        ) : heroLayout === 'third' ? (
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center animate-in fade-in duration-300">
+            {/* Right Column in RTL: Content, Search Bar, CTAs */}
+            <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-start">
+              {/* Badge pill */}
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-qtd-200 bg-qtd-50 dark:border-qtd-800 dark:bg-qtd-950 text-qtd-800 dark:text-qtd-300 text-xs font-semibold mb-6 animate-in fade-in slide-in-from-top-3">
+                <Sparkles className="w-3.5 h-3.5 text-qtd-600" />
+                <span>{t('home.hero_badge')}</span>
+              </div>
+
+              <h1 className="hero-title-typography text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-bold text-fg tracking-normal leading-[1.1] sm:leading-[1.15] lg:leading-[1.2] flex flex-col items-center lg:items-start gap-2 sm:gap-3.5">
+                <span className="block">{t('home.hero_title_1')}</span>
+                <span className="text-qtd-700 dark:text-qtd-400 block pb-1">{t('home.hero_title_2')}</span>
+              </h1>
+
+              <p className="mt-5 text-base sm:text-base text-fg-muted max-w-xl leading-relaxed">
+                {t(trustCopy('home.hero_sub'))}
+              </p>
+
+              {/* Large Hero Search Bar */}
+              <form onSubmit={handleHeroSearch} className="w-full max-w-xl mt-8">
+                <div className="relative flex items-center shadow-lg rounded-xl border border-slate-200/80 dark:border-border bg-white dark:bg-slate-900 overflow-hidden focus-within:ring-2 focus-within:ring-qtd-500 focus-within:border-qtd-500 transition-all">
+                  <Search className="w-5 h-5 text-fg-subtle ms-4 shrink-0" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder={t('home.hero_search_placeholder')}
+                    className="w-full py-4 px-3 text-sm text-fg placeholder:text-fg-subtle bg-transparent focus:outline-none"
+                  />
+                  <Button type="submit" variant="primary" size="md" className="me-2 shrink-0">
+                    {t('home.hero_search_btn')}
+                  </Button>
+                </div>
+              </form>
+
+              {/* Hero CTAs */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mt-6">
+                <Button variant="primary" size="lg" onClick={() => navigate('/resources')} className="shadow-sm">
+                  {t('home.hero_cta_explore')}
+                </Button>
+                <Button variant="outline" size="lg" onClick={() => navigate('/publisher')} className="bg-canvas/80 backdrop-blur-xs shadow-xs">
+                  {t('home.hero_cta_publish')}
+                </Button>
+              </div>
+            </div>
+
+            {/* Left Column in RTL: Depth Carousel replaces Image & Floating Cards */}
+            <div className="lg:col-span-6 flex items-center justify-center relative w-full h-[460px] sm:h-[520px]">
+              <HeroDepthCarousel />
             </div>
           </div>
         ) : (
@@ -290,31 +346,24 @@ export const Home: React.FC = () => {
         {heroLayout === 'third' && <NewestResources />}
       </section>
 
-      {/* 2. Live figures */}
-      <section className="py-8 border-b border-border bg-subtle/40">
-        <div className="max-w-container mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-          {stats.map((stat) => (
-            <Link
-              key={stat.key}
-              to={stat.to}
-              className="flex flex-col items-center rounded-2xl border border-border bg-canvas p-4 hover:border-qtd-400 transition-colors"
-            >
-              <span className="text-3xl sm:text-4xl font-bold font-mono text-qtd-700 dark:text-qtd-400">{stat.value.toLocaleString()}</span>
-              <span className="text-sm text-fg-subtle mt-1">{t(`taxonomy.stat_${stat.key}`)}</span>
-              <span className="text-sm font-semibold text-qtd-700 dark:text-qtd-400 mt-2">
-                {t('taxonomy.browse')} <span aria-hidden="true" className="inline-block ltr:rotate-180">←</span>
-              </span>
-            </Link>
-          ))}
+      {/* 2. Live Trust Metrics */}
+      <section className="py-10 border-b border-border bg-subtle/40">
+        <div className="max-w-container mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            {trustMetrics.map((metric, i) => (
+              <div key={i} className="flex flex-col items-center">
+                <span className="text-2xl sm:text-4xl font-bold font-mono text-qtd-700 dark:text-qtd-400">
+                  {metric.value.toLocaleString()}
+                </span>
+                <span className="text-sm text-fg-subtle mt-1 font-medium">{metric.label}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 3. The seven categories */}
-      <section className="py-12 border-b border-border">
-        <div className="max-w-container mx-auto px-4 sm:px-6">
-          <CategoryCards />
-        </div>
-      </section>
+      {/* 3. Quran Tech Periodic Table (الجدول الدوري للأصول التقنية القرآنية) */}
+      <QuranTechPeriodicTable />
 
       {/* 3c. Quran Tech Periodic Carousel (مخفي مؤقتاً ويمكن إظهاره لاحقاً) */}
       {/* <QuranTechPeriodicCarousel /> */}

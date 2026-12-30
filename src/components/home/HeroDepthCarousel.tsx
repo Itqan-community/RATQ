@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowLeft, CheckCircle2, Sparkles } from 'lucide-react';
 import { DepthCarousel } from '@/components/ui/DepthCarousel/DepthCarousel';
 import { useThemeStore } from '@/store/useThemeStore';
+import { isHiddenRoute } from '@/lib/mockRoutes';
 
 export type WizardJourneyFamily =
   | 'step1'
@@ -155,6 +156,8 @@ export const HeroDepthCarousel: React.FC = () => {
   const { t, i18n } = useTranslation('site');
   const en = i18n.language === 'en';
   const direction = useThemeStore((s) => s.direction);
+  // The wizard is mock-only: production has no page for it, so the cards open the library there.
+  const recipeHref = isHiddenRoute('/resources/wizard') ? '/resources' : '/resources/wizard';
 
   return (
     <div className="w-full h-full relative flex items-center justify-center select-none">
@@ -169,6 +172,7 @@ export const HeroDepthCarousel: React.FC = () => {
 
       <DepthCarousel
         items={WIZARD_JOURNEY_CARDS}
+        readableOnNarrow
         cardWidth={265}
         cardHeight={320}
         radius={20}
@@ -245,7 +249,7 @@ export const HeroDepthCarousel: React.FC = () => {
                   </span>
 
                   <Link
-                    to="/resources/wizard"
+                    to={recipeHref}
                     className="text-sm font-bold text-white hover:text-emerald-200 flex items-center gap-1 group cursor-pointer transition-colors"
                     onClick={(e) => {
                       e.stopPropagation();
@@ -312,7 +316,7 @@ export const HeroDepthCarousel: React.FC = () => {
                 </span>
 
                 <Link
-                  to="/resources/wizard"
+                  to={recipeHref}
                   className="text-sm font-semibold text-qtd-700 dark:text-qtd-400 hover:underline flex items-center gap-1 group cursor-pointer"
                   onClick={(e) => {
                     e.stopPropagation();

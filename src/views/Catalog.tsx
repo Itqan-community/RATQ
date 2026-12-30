@@ -247,7 +247,7 @@ export const Catalog: React.FC = () => {
   // Sections: the seven categories, or the subcategories of the chosen one. An empty node stays visible only when
   // the catalog itself has nothing for it; nodes emptied by a search or filter are left out.
   const narrowed = Boolean(searchQuery.trim()) || activeFiltersCount > 0;
-  const unclassifiedNode = { id: UNCLASSIFIED, name: t('taxonomy.unclassified'), icon: '', category: UNCLASSIFIED, subcategory: '' };
+  const unclassifiedNode = { id: UNCLASSIFIED, name: t('taxonomy.unclassified'), icon: undefined, category: UNCLASSIFIED, subcategory: '' };
   const parent = categoryById(category);
   const nodes = parent
     ? parent.subcategories
@@ -699,7 +699,7 @@ export const Catalog: React.FC = () => {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-6 border-b border-border/80 bg-gradient-to-b from-qtd-500/10 to-transparent">
                     <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-                      {section.icon && <span aria-hidden="true" className="text-2xl">{section.icon}</span>}
+                      {section.icon && <section.icon aria-hidden="true" className="w-6 h-6 shrink-0 text-qtd-700 dark:text-qtd-400" />}
                       <h2 className="text-base sm:text-lg font-extrabold text-fg tracking-tight">{section.name}</h2>
                       <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full border border-border-subtle bg-subtle text-fg-muted">
                         {t('catalog.resources_count', { count: section.items.length })}

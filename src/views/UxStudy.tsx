@@ -607,15 +607,15 @@ function renderSectionContent(sectionId: string) {
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-sm">
                   <div className="p-2.5 rounded-lg bg-canvas border border-border/80">
-                    <span className="font-bold text-fg block mb-1">🎯 الهدف: تقريب الرؤية</span>
+                    <span className="font-bold text-fg block mb-1">الهدف: تقريب الرؤية</span>
                     <span className="text-fg-muted">تجسيد رحلة المستخدم وسيناريوهات الاعتماد والحوكمة لبناء فهم مشترك بين أصحاب القرار والمطورين.</span>
                   </div>
                   <div className="p-2.5 rounded-lg bg-canvas border border-border/80">
-                    <span className="font-bold text-fg block mb-1">📊 أرقام وعينات استرشادية</span>
+                    <span className="font-bold text-fg block mb-1">أرقام وعينات استرشادية</span>
                     <span className="text-fg-muted">المقابلات ونسب الاستبيانات والمشاركين الواردة أدناه هي أرقام افتراضية محاكية وُضعت لتقريب التحليل وسياق المشكلة.</span>
                   </div>
                   <div className="p-2.5 rounded-lg bg-canvas border border-border/80">
-                    <span className="font-bold text-fg block mb-1">🏗️ إطار تأسيسي للتنفيذ</span>
+                    <span className="font-bold text-fg block mb-1">إطار تأسيسي للتنفيذ</span>
                     <span className="text-fg-muted">تُشكّل مخرجات هذه الدراسة مرجعاً استرشادياً متكاملاً يُبنى عليه عند الانتقال للبحث الميداني الحقيقي وبدء التطوير.</span>
                   </div>
                 </div>

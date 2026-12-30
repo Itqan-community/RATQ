@@ -19,7 +19,7 @@ export const TaxonomyTree: React.FC<TaxonomyTreeProps> = ({ list, category, subc
   const en = i18n.language === 'en';
   const count = (c: string, s = '') => list.filter((r) => matchesNode(r, c, s)).length;
 
-  const row = (active: boolean, c: string, s: string, label: string, n: number, icon?: string) => (
+  const row = (active: boolean, c: string, s: string, label: string, n: number) => (
     <button
       key={s || c || 'all'}
       type="button"
@@ -30,7 +30,6 @@ export const TaxonomyTree: React.FC<TaxonomyTreeProps> = ({ list, category, subc
         active ? 'bg-qtd-700 text-white font-bold' : 'text-fg hover:bg-subtle',
       )}
     >
-      {icon && <span aria-hidden="true">{icon}</span>}
       <span className="flex-1 min-w-0">{label}</span>
       <span className="font-mono text-xs">{n}</span>
     </button>
@@ -40,10 +39,12 @@ export const TaxonomyTree: React.FC<TaxonomyTreeProps> = ({ list, category, subc
   return (
     <nav aria-label={t('catalog.sections_toc')} className="rounded-xl border border-border bg-canvas p-2 text-sm">
       {row(!category, '', '', t('taxonomy.all'), list.length)}
-      {CATEGORIES.map((c) => (
+      {CATEGORIES.map((c) => {
+        const Icon = CATEGORY_ICONS[c.id];
+        return (
         <details key={c.id} open={category === c.id || undefined}>
           <summary className="flex items-center gap-2 rounded-lg px-2 py-2 cursor-pointer hover:bg-subtle">
-            <span aria-hidden="true">{CATEGORY_ICONS[c.id]}</span>
+            <Icon aria-hidden="true" className="w-4 h-4 shrink-0 text-qtd-700 dark:text-qtd-400" />
             <span className={clsx('flex-1 min-w-0', category === c.id && 'font-bold')}>{taxonomyName(c, en)}</span>
             <span className="font-mono text-xs text-fg-subtle">{count(c.id)}</span>
           </summary>
@@ -52,7 +53,8 @@ export const TaxonomyTree: React.FC<TaxonomyTreeProps> = ({ list, category, subc
             {c.subcategories.map((s) => row(subcategory === s.id, c.id, s.id, taxonomyName(s, en), count(c.id, s.id)))}
           </div>
         </details>
-      ))}
+        );
+      })}
       {unclassified > 0 && row(category === UNCLASSIFIED, UNCLASSIFIED, '', t('taxonomy.unclassified'), unclassified)}
     </nav>
   );
