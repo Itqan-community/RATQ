@@ -1,6 +1,6 @@
 // src/components/home/NewestResources.tsx
 // Hero scroller of the latest additions. A native scroll row: nothing is scaled, so text keeps its size on phones.
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +12,20 @@ export const NewestResources: React.FC = () => {
   const { t, i18n } = useTranslation('site');
   const locale = i18n.language === 'en' ? 'en' : 'ar';
   const list = useRef<HTMLUListElement>(null);
+  // Each arrow is hidden at its own end of the row. scrollLeft is negative in RTL, hence the abs.
+  const [ends, setEnds] = useState({ start: true, end: false });
+  const update = () => {
+    const el = list.current;
+    if (!el) return;
+    const at = Math.abs(el.scrollLeft);
+    const next = { start: at < 1, end: at + el.clientWidth >= el.scrollWidth - 1 };
+    setEnds((v) => (v.start === next.start && v.end === next.end ? v : next));
+  };
+  useEffect(() => {
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  });
   const items = newestResources(mockRepo.getResources(), 8);
   if (items.length === 0) return null;
 
@@ -23,7 +37,7 @@ export const NewestResources: React.FC = () => {
 
   return (
     <div className="relative max-w-[calc(theme(maxWidth.container)-3rem)] mx-auto mt-10">
-      <ul ref={list} aria-label={t('home.latest_title')} className="flex gap-3 overflow-x-auto snap-x text-start [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <ul ref={list} onScroll={update} aria-label={t('home.latest_title')} className="flex gap-3 overflow-x-auto snap-x text-start [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map((r) => {
           const { title, titleDir } = localizeResource(r, locale);
           return (
@@ -36,12 +50,16 @@ export const NewestResources: React.FC = () => {
           );
         })}
       </ul>
-      <button type="button" aria-label={t('ui.prev')} onClick={() => scroll(-1)} className={`${arrow} -start-3`}>
-        <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
-      </button>
-      <button type="button" aria-label={t('ui.next')} onClick={() => scroll(1)} className={`${arrow} -end-3`}>
-        <ChevronRight className="h-5 w-5 rtl:rotate-180" />
-      </button>
+      {!ends.start && (
+        <button type="button" aria-label={t('ui.prev')} onClick={() => scroll(-1)} className={`${arrow} -start-3`}>
+          <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
+        </button>
+      )}
+      {!ends.end && (
+        <button type="button" aria-label={t('ui.next')} onClick={() => scroll(1)} className={`${arrow} -end-3`}>
+          <ChevronRight className="h-5 w-5 rtl:rotate-180" />
+        </button>
+      )}
     </div>
   );
 };

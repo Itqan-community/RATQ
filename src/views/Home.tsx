@@ -356,7 +356,7 @@ export const Home: React.FC = () => {
             <Link
               key={key}
               to={to}
-              className="flex flex-col items-center text-center rounded-2xl border border-qtd-200 dark:border-qtd-800 bg-gradient-to-br from-qtd-50 to-qtd-100 dark:from-qtd-950/60 dark:to-qtd-900/40 p-4 sm:p-6 hover:border-qtd-500 transition-colors"
+              className="flex flex-col items-center text-center rounded-2xl border border-qtd-200 dark:border-qtd-800 bg-gradient-to-br from-qtd-50 to-qtd-100 dark:bg-none dark:bg-canvas p-4 sm:p-6 hover:border-qtd-500 transition-colors"
             >
               <Icon aria-hidden="true" className="h-6 w-6 text-qtd-700 dark:text-qtd-400" />
               <span className="mt-2 text-4xl sm:text-5xl font-bold font-mono text-qtd-700 dark:text-qtd-400">{value.toLocaleString()}</span>
