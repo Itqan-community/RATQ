@@ -32,9 +32,8 @@ export const NewestResources: React.FC = () => {
   // The scrollbar is hidden, so mouse users need buttons. In RTL a forward scroll is negative.
   const scroll = (step: 1 | -1) =>
     list.current?.scrollBy({ left: step * (i18n.dir() === 'rtl' ? -1 : 1) * list.current.clientWidth * 0.8, behavior: 'smooth' });
-  // Translucent so the card text underneath stays readable.
-  const arrow = 'absolute top-1/2 -translate-y-1/2 hidden md:flex h-10 w-10 items-center justify-center rounded-full border border-border/50 bg-canvas/40 text-fg/70 hover:bg-canvas/90 hover:text-fg focus-visible:bg-canvas/90 transition-colors';
-
+  // Brand colour so it stands out on the pale page; slightly see-through so card text still shows.
+  const arrow = 'absolute top-1/2 -translate-y-1/2 hidden md:flex h-10 w-10 items-center justify-center rounded-full bg-qtd-700 text-white shadow-md opacity-80 hover:opacity-100 focus-visible:opacity-100 transition-opacity';
   return (
     <div className="relative max-w-[calc(theme(maxWidth.container)-3rem)] mx-auto mt-10">
       <ul ref={list} onScroll={update} aria-label={t('home.latest_title')} className="flex gap-3 overflow-x-auto snap-x text-start [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
