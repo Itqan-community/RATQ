@@ -338,7 +338,7 @@ export const Home: React.FC = () => {
               <Button variant="primary" size="lg" onClick={() => navigate('/resources')} className="shadow-sm">
                 {t('home.hero_cta_explore')}
               </Button>
-              <Button variant="outline" size="lg" onClick={() => navigate('/publisher')} className="bg-canvas/80 backdrop-blur-xs shadow-xs">
+              <Button variant="outline" size="lg" onClick={() => navigate('/publisher')} className="bg-canvas/80 backdrop-blur-xs shadow-xs border-2 py-2 border-qtd-700 text-qtd-700 font-semibold hover:border-qtd-800 hover:text-qtd-800 dark:border-qtd-400 dark:text-qtd-400 dark:hover:border-qtd-300 dark:hover:text-qtd-300">
                 {t('home.hero_cta_publish')}
               </Button>
             </div>
