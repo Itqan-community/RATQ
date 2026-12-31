@@ -1,12 +1,12 @@
 // src/components/resources/ResourceFilters.tsx
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useCatalogStore } from '@/store/useCatalogStore';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { Switch } from '@/components/ui/Switch';
 import { RESOURCE_TYPES, TECH_STACK_OPTIONS } from '@/lib/constants';
 import { DEMO_LICENSES } from '@/lib/mockData';
-import { RotateCcw } from 'lucide-react';
+import { RotateCcw, ChevronDown } from 'lucide-react';
 import { getLicenseColorClass } from '@/components/ui/LicenseBadge';
 import { FilterHelpTooltip } from './FilterHelpTooltip';
 import { showTrustSignals } from '@/lib/mockRoutes';
@@ -44,6 +44,63 @@ export interface ResourceFiltersProps {
   url?: CatalogUrlBinding;
   className?: string;
 }
+
+// A native <details>: closed until clicked, with the number of picked options on its header.
+const Section: React.FC<{
+  facet?: string;
+  title: string;
+  count: number;
+  help?: React.ComponentProps<typeof FilterHelpTooltip>['topic'];
+  children: React.ReactNode;
+}> = ({ facet, title, count, help, children }) => (
+  <details data-facet={facet} className="group border-t border-border-subtle pt-3">
+    <summary className="flex items-center justify-between gap-2 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-bold text-fg">
+      <span className="flex items-center gap-2">
+        {title}
+        {count > 0 && <span className="rounded-full bg-qtd-700 text-white text-xs px-2">{count}</span>}
+      </span>
+      <ChevronDown className="w-4 h-4 shrink-0 text-fg-subtle transition-transform group-open:rotate-180" />
+    </summary>
+    <div className="flex flex-col gap-2 pt-2.5">
+      {help && (
+        <div className="self-end">
+          <FilterHelpTooltip topic={help} />
+        </div>
+      )}
+      {children}
+    </div>
+  </details>
+);
+
+// Long lists get a search box; short ones do not need it.
+const SearchList: React.FC<{
+  items: { key: string; label: string }[];
+  checked: string[];
+  onToggle: (key: string) => void;
+  placeholder: string;
+}> = ({ items, checked, onToggle, placeholder }) => {
+  const [find, setFind] = useState('');
+  const shown = items.filter((i) => i.label.toLowerCase().includes(find.trim().toLowerCase()));
+  return (
+    <>
+      {items.length > 10 && (
+        <input
+          type="search"
+          value={find}
+          onChange={(e) => setFind(e.target.value)}
+          placeholder={placeholder}
+          aria-label={placeholder}
+          className="w-full rounded-md border border-border bg-canvas px-2.5 py-1.5 text-sm text-fg placeholder:text-fg-subtle"
+        />
+      )}
+      <div className="flex flex-col gap-2 max-h-48 overflow-y-auto pe-1">
+        {shown.map((i) => (
+          <Checkbox key={i.key} label={i.label} checked={checked.includes(i.key)} onChange={() => onToggle(i.key)} labelClassName="font-normal" />
+        ))}
+      </div>
+    </>
+  );
+};
 
 export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
   hideBadges = !showTrustSignals(),
@@ -91,24 +148,18 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
 
   const group = (field: 'kinds' | 'languages' | 'riwayat' | 'domains' | 'hasApi', title: string, options: FacetOption[]) =>
     url && options.length > 0 ? (
-      <div data-facet={field} className="flex flex-col gap-2.5">
-        <h4 className="text-sm font-bold text-fg">{title}</h4>
-        <div className="flex flex-col gap-2 max-h-48 overflow-y-auto pe-1">
-          {options.map((o) => (
-            <Checkbox
-              key={o.key}
-              label={`${field === 'hasApi' ? t(`filters.api_${o.key}`) : o.label} (${o.count})`}
-              checked={url.query[field].includes(o.key)}
-              onChange={() => url.onChange({ [field]: toggled(url.query[field], [o.key]) })}
-              labelClassName="font-normal"
-            />
-          ))}
-        </div>
-      </div>
+      <Section facet={field} title={title} count={url.query[field].length}>
+        <SearchList
+          items={options.map((o) => ({ key: o.key, label: `${field === 'hasApi' ? t(`filters.api_${o.key}`) : o.label} (${o.count})` }))}
+          checked={url.query[field]}
+          onToggle={(key) => url.onChange({ [field]: toggled(url.query[field], [key]) })}
+          placeholder={t('filters.find')}
+        />
+      </Section>
     ) : null;
 
   return (
-    <aside className={`w-full ${className} shrink-0 text-start flex flex-col gap-6 p-4 rounded-xl border border-border bg-canvas shadow-2xs`}>
+    <aside className={`w-full ${className} shrink-0 text-start flex flex-col gap-3 p-4 rounded-xl border border-border bg-canvas shadow-2xs`}>
       <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
         <h3 className="text-sm font-bold text-fg uppercase tracking-wider">{t('filters.title')}</h3>
         <button
@@ -127,11 +178,7 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
 
       {/* Itqan Badges */}
       {!hideBadges && (
-        <div className="flex flex-col gap-2.5">
-          <div className="flex items-center justify-between">
-            <h4 className="text-sm font-bold text-fg">{t('filters.itqan_badge')}</h4>
-            <FilterHelpTooltip topic="badge" />
-          </div>
+        <Section title={t('filters.itqan_badge')} count={selectedBadges.length} help="badge">
           <div className="flex flex-col gap-2">
             {badgeOptions.map((opt) => (
               <Checkbox
@@ -143,16 +190,12 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
               />
             ))}
           </div>
-        </div>
+        </Section>
       )}
 
       {/* Access Level */}
       {!hideAccess && (
-        <div className="flex flex-col gap-2.5">
-          <div className="flex items-center justify-between">
-            <h4 className="text-sm font-bold text-fg">{t('filters.access_level')}</h4>
-            <FilterHelpTooltip topic="access" />
-          </div>
+        <Section title={t('filters.access_level')} count={selectedAccess.length} help="access">
           <div className="flex flex-col gap-2">
             {accessOptions.map((opt) => (
               <Checkbox
@@ -164,17 +207,13 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
               />
             ))}
           </div>
-        </div>
+        </Section>
       )}
 
       {/* Resource types: design previews only, the catalog filters on the taxonomy type */}
       {!url && (
-      <div className="flex flex-col gap-2.5">
-        <div className="flex items-center justify-between">
-          <h4 className="text-sm font-bold text-fg">{t('filters.resource_type')}</h4>
-          <FilterHelpTooltip topic="type" />
-        </div>
-        <div className="flex flex-col gap-2 max-h-48 overflow-y-auto pe-1">
+        <Section title={t('filters.resource_type')} count={selectedTypes.length} help="type">
+          <div className="flex flex-col gap-2 max-h-48 overflow-y-auto pe-1">
           {RESOURCE_TYPES.map((type) => (
             <Checkbox
               key={type.code}
@@ -185,16 +224,12 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
             />
           ))}
         </div>
-      </div>
+        </Section>
       )}
 
       {/* Licenses */}
-      <div className="flex flex-col gap-2.5">
-        <div className="flex items-center justify-between">
-          <h4 className="text-sm font-bold text-fg">{t('filters.licenses')}</h4>
-          <FilterHelpTooltip topic="license" />
-        </div>
-        <div className="flex flex-col gap-2 max-h-64 overflow-y-auto pe-1">
+      <Section title={t('filters.licenses')} count={CC_LICENSE_ROWS.filter(rowActive).length} help="license">
+          <div className="flex flex-col gap-2 max-h-64 overflow-y-auto pe-1">
           {CC_LICENSE_ROWS.map((row) => {
             const lic = DEMO_LICENSES.find((l) => l.id === row.id);
             if (!lic) return null;
@@ -221,35 +256,25 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
             );
           })}
         </div>
-      </div>
+        </Section>
 
       {/* Publisher (URL-backed catalog only, like live's FilterPanel) */}
       {url && (
-        <div data-facet="publisher" className="flex flex-col gap-2.5">
-          <h4 className="text-sm font-bold text-fg">{t('filters.publisher')}</h4>
-          <div className="flex flex-col gap-2 max-h-48 overflow-y-auto pe-1">
-            {[{ key: NO_PUBLISHER_VALUE, name: t('filters.no_publisher') }, ...url.publishers].map((pub) => (
-              <Checkbox
-                key={pub.key}
-                label={pub.name}
-                checked={url.query.publishers.includes(pub.key)}
-                onChange={() => url.onChange({ publishers: toggled(url.query.publishers, [pub.key]) })}
-                labelClassName="font-normal"
-              />
-            ))}
-          </div>
-        </div>
+        <Section facet="publisher" title={t('filters.publisher')} count={url.query.publishers.length}>
+          <SearchList
+            items={[{ key: NO_PUBLISHER_VALUE, name: t('filters.no_publisher') }, ...url.publishers].map((p) => ({ key: p.key, label: p.name }))}
+            checked={url.query.publishers}
+            onToggle={(key) => url.onChange({ publishers: toggled(url.query.publishers, [key]) })}
+            placeholder={t('filters.find')}
+          />
+        </Section>
       )}
 
       {group('domains', t('filters.domain'), url?.domains ?? [])}
       {group('hasApi', t('filters.has_api'), url?.hasApi ?? [])}
 
       {/* Tech Stack */}
-      <div className="flex flex-col gap-2.5">
-        <div className="flex items-center justify-between">
-          <h4 className="text-sm font-bold text-fg">{t('filters.tech')}</h4>
-          <FilterHelpTooltip topic="tech" />
-        </div>
+      <Section title={t('filters.tech')} count={selectedTech.length} help="tech">
         <div className="flex flex-wrap gap-1.5">
           {TECH_STACK_OPTIONS.slice(0, 8).map((tech) => {
             const isSelected = selectedTech.includes(tech);
@@ -268,7 +293,7 @@ export const ResourceFilters: React.FC<ResourceFiltersProps> = ({
             );
           })}
         </div>
-      </div>
+      </Section>
 
       {/* Commercial Toggle */}
       <div className="pt-2 border-t border-border-subtle flex items-start justify-between gap-2">

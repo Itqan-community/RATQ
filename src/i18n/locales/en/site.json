@@ -479,6 +479,7 @@
     }
   },
   "filters": {
+    "find": "Search...",
     "title": "Advanced filters",
     "reset": "Reset",
     "itqan_badge": "Itqan badge",
