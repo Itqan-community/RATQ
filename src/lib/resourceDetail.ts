@@ -37,6 +37,33 @@ export const downloadHref = (r: Resource): string | null =>
 export const hasPublicLink = (r: Partial<Pick<Resource, 'repo_url' | 'homepage_url' | 'download_url' | 'docs_url'>>): boolean =>
   [r.repo_url, r.homepage_url, r.download_url, r.docs_url].some((u) => !!u && isHttpUrl(u));
 
+export interface LinkButton { kind: 'docs' | 'repo' | 'website'; href: string; label: 'docs' | 'repo' | 'repo_github' | 'github' | 'website' }
+
+const sameUrl = (u: string) => {
+  const { host, pathname, search } = new URL(u);
+  return `${host.replace(/^www\./, '')}${pathname.replace(/\/+$/, '').replace(/\.git$/, '')}${search}`;
+};
+
+// An org page (github.com/quran) is not a repository.
+const repoLabel = (u: string): LinkButton['label'] => {
+  if (siteHost(u) !== 'github.com') return 'repo';
+  return new URL(u).pathname.split('/').filter(Boolean).length > 1 ? 'repo_github' : 'github';
+};
+
+// Header link buttons, one per distinct URL: when two fields share one, repository beats docs beats website.
+export function linkButtons(r: Pick<Resource, 'repo_url' | 'repository_url' | 'docs_url' | 'homepage_url'>): LinkButton[] {
+  const seen = new Set<string>();
+  const take = (kind: LinkButton['kind'], ...urls: (string | undefined)[]): LinkButton[] => {
+    const href = urls.find((u): u is string => !!u && isHttpUrl(u));
+    if (!href || seen.has(sameUrl(href))) return [];
+    seen.add(sameUrl(href));
+    return [{ kind, href, label: kind === 'repo' ? repoLabel(href) : kind }];
+  };
+  const repo = take('repo', r.repo_url, r.repository_url);
+  const docs = take('docs', r.docs_url);
+  return [...docs, ...repo, ...take('website', r.homepage_url)];
+}
+
 export interface ApiAccess { baseUrl?: string; apiKeyUrl?: string; playgroundUrl?: string; auth?: string; formats?: string; rateLimits?: string; sample?: string }
 
 // Access & API tab content; null when the resource has no API field (docs alone already has its header button).

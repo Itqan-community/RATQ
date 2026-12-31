@@ -9,18 +9,18 @@ const val = (r: Resource, key: string, en = false) => sourceRows(r, en).find((x)
 describe('groupTechRows', () => {
   const row = (key: string, ...value: unknown[]) => ({ key, value: value.length ? value[0] : key });
 
-  it('groupTechRows_MixedRows_SixEssentialsInFixedOrderRestGrouped', () => {
-    const rows = ['status', 'repository', 'verified_on', 'version', 'domain', 'base_url', 'languages', 'license', 'publisher', 'type', 'download']
+  it('groupTechRows_MixedRows_EssentialsInFixedOrderRestGrouped', () => {
+    const rows = ['status', 'verified_on', 'version', 'domain', 'base_url', 'updated', 'languages', 'publisher', 'type', 'riwayah']
       .map((k) => row(k));
     const { essentials, groups } = groupTechRows(rows);
-    expect(essentials.map((r) => r.key)).toEqual(['type', 'publisher', 'license', 'languages', 'version', 'verified_on']);
+    expect(essentials.map((r) => r.key)).toEqual(['type', 'publisher', 'riwayah', 'languages', 'version', 'updated', 'verified_on']);
     expect(groups.map((g) => [g.group, g.rows.map((r) => r.key)])).toEqual([
-      ['content', ['domain']], ['api', ['base_url']], ['links', ['repository', 'download']], ['other', ['status']],
+      ['content', ['domain']], ['api', ['base_url']], ['other', ['status']],
     ]);
   });
 
   it('groupTechRows_EmptyValues_Dropped', () => {
-    const { essentials, groups } = groupTechRows([row('type'), row('license', undefined), row('domain', ''), row('riwayah', null)]);
+    const { essentials, groups } = groupTechRows([row('type'), row('version', undefined), row('domain', ''), row('riwayah', null)]);
     expect(essentials.map((r) => r.key)).toEqual(['type']);
     expect(groups).toEqual([]);
   });
@@ -56,11 +56,14 @@ describe('sourceRows', () => {
     expect(val(r, 'riwayah')).toBe('حفص عن عاصم، قالون عن نافع (صور مصحف)');
     expect(val(r, 'riwayah', true)).toBe('Hafs from Asim, Qalun from Nafi (mushaf images)');
   });
-  it('sourceRows_ListsJoinedAndUrlsFlagged', () => {
-    const r = res({ sheet_id: 'S', source_languages: ['Arabic', 'English'], download_url: 'https://d.test' });
+  it('sourceRows_LinksAndFormats_LeftToTheButtonsAndCard', () => {
+    const r = res({ sheet_id: 'S', has_api: 'yes', docs_url: 'https://d.test', download_url: 'https://f.test', repository_url: 'https://g.test', api: { data_formats: ['JSON'] } });
+    for (const k of ['docs', 'download', 'repository', 'data_formats']) expect(keys(r)).not.toContain(k);
+  });
+  it('sourceRows_ListsJoined', () => {
+    const r = res({ sheet_id: 'S', source_languages: ['Arabic', 'English'] });
     expect(val(r, 'languages', true)).toBe('Arabic, English');
     const ar = new Intl.DisplayNames('ar', { type: 'language' });
     expect(val(r, 'languages')).toBe(`${ar.of('ar')}، ${ar.of('en')}`);
-    expect(sourceRows(r, false).find((x) => x.key === 'download')?.url).toBe(true);
   });
 });
