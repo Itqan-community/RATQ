@@ -1,5 +1,5 @@
 // src/components/layout/AppShell.tsx
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SiteHeader } from './SiteHeader';
@@ -16,6 +16,18 @@ interface AppShellProps {
 export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   const { t } = useTranslation('site');
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+
+  // The header button advertises ⌘K, so the shortcut lives here where the open state does.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandPaletteOpen((open) => !open);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const location = useLocation();
   const isStandalone = location.pathname.startsWith('/ux-study');
 
