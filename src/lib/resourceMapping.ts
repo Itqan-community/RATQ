@@ -9,7 +9,7 @@ export const UNSPECIFIED_LICENSE = 'Unspecified';
 export const isLicenseId = (v?: string | null): v is string => !!v && v.length <= 40 && /^[A-Za-z0-9.+-]+$/.test(v);
 
 // Free-text and missing licenses have no id to show as a pill.
-export const hasLicenseBadge = (r: Resource): boolean => !!r.license_spdx || r.license_id !== licenseFor().id;
+export const hasLicenseBadge = (r: Resource): boolean => r.license_id !== licenseFor().id;
 
 // "Open access" is only claimed when the license does not say all rights are reserved (the sheet's wording for no stated license).
 export const isOpenAccess = (r: Resource): boolean => r.access_level === 'open' && !/all rights reserved/i.test(r.license_en ?? '');
@@ -17,6 +17,18 @@ export const isOpenAccess = (r: Resource): boolean => r.access_level === 'open' 
 // License text for the detail row. Undefined on a sheet row = nothing stated (the view shows "Not stated").
 export const licenseLabel = (r: Resource, en: boolean): string | undefined =>
   (en && r.license_en) || r.license_spdx || r.license_custom_text || r.license_en || (r.sheet_id ? undefined : r.license?.name_en);
+
+// The sources' ways of saying there is no license to name.
+const UNSTATED = /^\s*(unspecified\s*$|not stated|not explicitly stated|غير مذكور)/i;
+
+// License name for the license card. Undefined when the source states none.
+export const statedLicense = (r: Resource, en: boolean): string | undefined => {
+  const label = licenseLabel(r, en);
+  return label && ![label, r.license_custom_text, r.license_en].some((v) => UNSTATED.test(v ?? ''))
+    // Creative Commons ids read the way people write them: "CC-BY-ND-4.0" -> "CC BY-ND 4.0".
+    ? label.replace(/^CC-(?=BY)/, 'CC ').replace(/^(CC BY[A-Z-]*)-(?=\d)/, '$1 ')
+    : undefined;
+};
 
 // "CC-BY-NC-ND-4.0" -> "cc-by-nc-nd" (design license ids). Unknown licenses (MIT, Apache...) get a
 // neutral synthesized entry so the UI never claims CC terms the resource doesn't have.

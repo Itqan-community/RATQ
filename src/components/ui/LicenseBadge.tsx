@@ -73,7 +73,9 @@ export const LicenseBadge: React.FC<LicenseBadgeProps> = ({
 }) => {
   const { t } = useTranslation('site');
   const raw = (licenseId || spdx || 'cc-by-sa').toLowerCase();
-  const label = name || CC_LABELS[raw] || (licenseId || spdx || 'CC BY-SA').toUpperCase();
+  // A synthesized id (spdx-mit) is internal: show the license's own text.
+  const own = raw.startsWith('spdx-') ? spdx : undefined;
+  const label = name || CC_LABELS[raw] || own || (licenseId || spdx || 'CC BY-SA').toUpperCase();
   const colorClass = getLicenseColorClass(licenseId, spdx);
 
   return (

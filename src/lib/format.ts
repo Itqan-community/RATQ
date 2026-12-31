@@ -17,6 +17,9 @@ export function formatDate(
 ): string {
   if (!dateString) return '';
   const date = new Date(dateString);
+  if (Number.isNaN(date.getTime())) return '';
+  // A date without a time is UTC midnight: keep that day west of Greenwich too.
+  const timeZone = /^\d{4}-\d{2}-\d{2}$/.test(dateString) ? 'UTC' : undefined;
   // Follows the site language (set on <html lang> by setLanguage); Arabic by default like live.
   const siteLang = typeof document !== 'undefined' ? document.documentElement.lang : 'ar';
   const locale = options?.locale || (siteLang === 'en' ? 'en-US' : 'ar-SA');
@@ -25,6 +28,7 @@ export function formatDate(
     year: 'numeric',
     month: 'short',
     day: 'numeric',
+    timeZone,
   }).format(date);
 
   if (options?.showHijri) {

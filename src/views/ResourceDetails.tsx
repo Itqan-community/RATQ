@@ -4,7 +4,6 @@ import { useParams, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { signInHref } from '@/lib/authFlow';
 import { mockRepo } from '@/lib/supabase';
-import { Tabs, TabItem } from '@/components/ui/Tabs';
 import { Button } from '@/components/ui/Button';
 import { SiteLink } from '@/components/ui/SiteLink';
 import { ItqanBadge } from '@/components/ui/ItqanBadge';
@@ -26,7 +25,7 @@ import { formatDate, versionLabel } from '@/lib/format';
 import { localizeResource, pickText, publisherName } from '@/lib/localizeResource';
 import { RESOURCE_TYPES } from '@/lib/constants';
 import { taxonomyName, typeById } from '@/lib/taxonomy';
-import { hasLicenseBadge, isHttpUrl, isOpenAccess, licenseLabel } from '@/lib/resourceMapping';
+import { hasLicenseBadge, isHttpUrl, isOpenAccess, licenseLabel, statedLicense } from '@/lib/resourceMapping';
 import { groupTechRows, sourceRows } from '@/lib/sourceDetails';
 import { showTrustSignals } from '@/lib/mockRoutes';
 import { isLive } from '@/lib/payloadAuth';
@@ -38,7 +37,7 @@ import { ResourceAppBadges } from '@/components/resources/ResourceAppBadges';
 import { ResourceCard } from '@/components/resources/ResourceCard';
 import { ResourcePhotoCarousel } from '@/components/resources/ResourcePhotoCarousel';
 import { GithubRepoPreview } from '@/components/resources/GithubRepoPreview';
-import { apiAccess, ctaBanner, downloadHref, hasPublicLink, isSynthesizedLicense, originalUrl, photosFor, relatedTo, siteHost } from '@/lib/resourceDetail';
+import { apiAccess, ctaBanner, downloadHref, hasPublicLink, isSynthesizedLicense, linkButtons, originalUrl, photosFor, relatedTo, siteHost } from '@/lib/resourceDetail';
 import {
   Globe,
   Package,
@@ -67,10 +66,7 @@ export const ResourceDetails: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const location = useLocation();
-  const [activeTab, setActiveTab] = useState('overview');
   const [techOpen, setTechOpen] = useState(false);
-  // Related-resource links reuse this mounted view: start each resource on Overview with the card collapsed.
-  useEffect(() => { setActiveTab('overview'); setTechOpen(false); }, [slug]);
   const [requestDialogOpen, setRequestDialogOpen] = useState(false);
 
   // Report Modal state
@@ -96,6 +92,14 @@ export const ResourceDetails: React.FC = () => {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const [liveReviews, setLiveReviews] = useState<Review[]>([]);
   const [reviewError, setReviewError] = useState<string | null>(null);
+  // Related-resource links reuse this mounted view: nothing typed or loaded carries over to the next resource.
+  useEffect(() => {
+    setTechOpen(false);
+    setReviewBody('');
+    setReviewSubmitted(false);
+    setReviewError(null);
+    setLiveReviews([]);
+  }, [slug]);
   const { resource, loading: resourceLoading } = useResourceDetail(slug || '');
   const isLiveRes = isLive() && Boolean(resource?.id.startsWith('payload_'));
   // The server already titled this URL; client navigation (catalog -> detail) sets the same title here.
@@ -131,7 +135,6 @@ export const ResourceDetails: React.FC = () => {
   const hasFeedback = !isLive() || isLiveRes;
   const returnTo = location.pathname + location.search;
   const photos = photosFor(resource);
-  const banner = ctaBanner(resource);
   const headerHost = siteHost(resource.homepage_url);
   const related = relatedTo(mockRepo.getResources(), resource);
   const synthesizedLicense = isSynthesizedLicense(resource.license);
@@ -140,22 +143,26 @@ export const ResourceDetails: React.FC = () => {
   const download = downloadHref(resource);
   const api = apiAccess(resource, locale === 'en');
   const original = originalUrl(resource);
-  const licenseText = hasLicenseBadge(resource)
-    ? locale === 'en'
-      ? `${resource.license?.name_en || resource.license_id} (${resource.license_spdx || resource.license_id})`
-      : `${resource.license?.name_ar || resource.license_id} (${resource.license_spdx || resource.license?.name_en || resource.license_id})`
-    : licenseLabel(resource, locale === 'en');
+  const licenseValue = licenseLabel(resource, locale === 'en');
+  const licenseName = (locale === 'en' ? resource.license?.name_en : resource.license?.name_ar) || resource.license_id;
+  const licenseCode = resource.license_spdx || (locale === 'en' ? resource.license_id : resource.license?.name_en || resource.license_id);
+  // Nothing to show for a missing or "Unspecified" license; a source sentence ("Not stated; ...") stays as written.
+  const licenseText = !licenseValue || /^unspecified$/i.test(licenseValue)
+    ? undefined
+    : !hasLicenseBadge(resource)
+      ? licenseValue
+      : licenseName === licenseCode ? licenseCode : `${licenseName} (${licenseCode})`;
   const attribution = pickText(resource.attribution, locale === 'en');
   const pickLicenseNote = locale === 'en' ? resource.license?.notes_en : resource.license?.notes_ar;
+  const licenseUrl = resource.license?.url && isHttpUrl(resource.license.url) ? resource.license.url : undefined;
+  const hasLicenseColumn = Boolean(licenseText || attribution || licenseUrl);
 
-  const tabs: TabItem[] = [
-    { id: 'overview', label: t('detail.tab_overview') },
-    ...(api ? [{ id: 'access', label: t('detail.tab_access') }] : []),
-    { id: 'license', label: t('detail.tab_license') },
-    ...(hasFeedback ? [{ id: 'reviews', label: t('detail.tab_reviews'), count: reviews.length }] : []),
-  ];
-  // A tab can disappear (another resource, or data changed): never leave the panel blank.
-  const tab = tabs.some((x) => x.id === activeTab) ? activeTab : 'overview';
+  const cardLicense = statedLicense(resource, locale === 'en');
+  const formats = resource.api?.data_formats ?? [];
+  const hasCard = Boolean(cardLicense || formats.length);
+  const links = linkButtons(resource);
+  // Visit website only for a URL the header does not already call something else.
+  const banner = ctaBanner({ ...resource, homepage_url: links.find((l) => l.kind === 'website')?.href, docs_url: undefined });
 
   const handleReportSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -289,310 +296,285 @@ export const ResourceDetails: React.FC = () => {
               </Button>
             )}
 
-            {resource.repo_url && isHttpUrl(resource.repo_url) && (
-              <a href={resource.repo_url} target="_blank" rel="noopener noreferrer">
-                <Button
-                  variant="outline"
-                  size="md"
-                  startIcon={<Github className="w-4 h-4" />}
-                  className="bg-white/80 dark:bg-slate-900/80 hover:bg-white dark:hover:bg-slate-900 border-border/80 shadow-2xs"
-                >
-                  {t('detail.repo')}
-                </Button>
-              </a>
-            )}
-
-            {resource.homepage_url && isHttpUrl(resource.homepage_url) && (
-              <a href={resource.homepage_url} target="_blank" rel="noopener noreferrer">
-                <Button
-                  variant="outline"
-                  size="md"
-                  startIcon={<Globe className="w-4 h-4" />}
-                  className="bg-white/80 dark:bg-slate-900/80 hover:bg-white dark:hover:bg-slate-900 border-border/80 shadow-2xs"
-                >
-                  {t('detail.website')}
-                </Button>
-              </a>
-            )}
-
-            {resource.docs_url && isHttpUrl(resource.docs_url) && (
-              <a href={resource.docs_url} target="_blank" rel="noopener noreferrer">
-                <Button
-                  variant="outline"
-                  size="md"
-                  startIcon={<ExternalLink className="w-4 h-4" />}
-                  className="bg-white/80 dark:bg-slate-900/80 hover:bg-white dark:hover:bg-slate-900 border-border/80 shadow-2xs"
-                >
-                  {t('detail.docs')}
-                </Button>
-              </a>
-            )}
+            {links.map((l) => {
+              const Icon = l.kind === 'repo' ? Github : l.kind === 'website' ? Globe : ExternalLink;
+              return (
+                <a key={l.kind} href={l.href} target="_blank" rel="noopener noreferrer">
+                  <Button
+                    variant="outline"
+                    size="md"
+                    startIcon={<Icon className="w-4 h-4" />}
+                    className="bg-white/80 dark:bg-slate-900/80 hover:bg-white dark:hover:bg-slate-900 border-border/80 shadow-2xs"
+                  >
+                    {t(`detail.${l.label}`)}
+                  </Button>
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>
 
-      {/* Main Grid: Tabs Content & Sidebar */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-        {/* Left Tabs Area (2 Cols) */}
-        <div className="lg:col-span-2 flex flex-col">
-          <Tabs items={tabs} activeId={tab} onChange={setActiveTab} />
+      <div className={`grid grid-cols-1 gap-4 lg:gap-8 items-start mb-8 ${hasCard ? 'lg:grid-cols-3' : ''}`}>
+        {/* License and formats: first on phones, beside the facts on wide screens */}
+        {hasCard && (
+          <section
+            aria-labelledby="license-card-title"
+            className="lg:order-2 min-w-0 rounded-2xl bg-qtd-50 dark:bg-qtd-950 border border-qtd-200 dark:border-qtd-800 p-4"
+          >
+            <h2 id="license-card-title" className="text-sm text-qtd-800 dark:text-qtd-300">{t('detail.license_card')}</h2>
+            {cardLicense && (
+              <p dir="auto" className={`mt-1 text-qtd-900 dark:text-qtd-200 ${cardLicense.length <= 40 ? 'text-xl font-bold' : 'text-base font-semibold leading-relaxed'}`}>
+                {cardLicense}
+              </p>
+            )}
+            {formats.length > 0 && (
+              <ul className="flex flex-wrap gap-2 mt-2 text-sm font-mono text-fg">
+                {formats.map((f) => (
+                  <li key={f} dir="auto" className="max-w-full bg-canvas rounded px-2 py-0.5">{f}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
 
-          <div className="py-6">
-            {/* Overview Tab */}
-            {tab === 'overview' && (
-              <div className="flex flex-col gap-6">
-                <div>
-                  <h3 className="text-sm font-bold text-fg mb-2">{t('detail.overview_heading')}</h3>
-                  <div dir={loc.descriptionDir} className={`text-base text-fg leading-relaxed bg-subtle/30 p-4 rounded-xl border border-border-subtle ${looksLikeMarkdown(loc.description) ? '' : 'whitespace-pre-line'}`}>
-                    {looksLikeMarkdown(loc.description) ? <Markdown text={loc.description} /> : loc.description}
+        {/* Technical details (old prod's "quick summary" + "technical details") */}
+        <div className={`p-5 rounded-xl border border-border bg-canvas text-start flex flex-col gap-3 text-sm min-w-0 ${hasCard ? 'lg:col-span-2' : ''}`}>
+          <span className="text-sm font-bold text-fg-subtle uppercase tracking-wider">
+            {t('detail.tech_title')}
+          </span>
+          {(() => {
+            type Row = { key: string; label: string; value: React.ReactNode };
+            const rows: Row[] = [
+              { key: 'publisher', label: t('detail.tech_publisher'), value: publisherLabel },
+              { key: 'type', label: t('detail.tech_type'), value: (() => { const taxo = resource.taxonomy && typeById(resource.taxonomy.type); if (taxo) return taxonomyName(taxo, locale === 'en'); const ty = RESOURCE_TYPES.find((x) => x.code === resource.resource_type); return ty ? (locale === 'en' ? ty.name_en : ty.name_ar) : resource.resource_type; })() },
+              { key: 'version', label: t('detail.tech_version'), value: resource.latest_version && versionLabel(resource.latest_version) },
+              { key: 'updated', label: t('detail.tech_updated'), value: resource.source_last_updated && formatDate(resource.source_last_updated, { locale: locale === 'en' ? 'en-US' : 'ar-SA-u-ca-gregory' }) },
+              { key: 'status', label: t('detail.tech_status'), value: resource.status === 'published' ? t('detail.status_published') : resource.status },
+              ...(showTrustSignals() ? [{ key: 'badge', label: t('detail.tech_badge'), value: resource.itqan_level === 'none' ? t('detail.no') : t('detail.yes') }] : []),
+              ...sourceRows(resource, locale === 'en').map((r): Row => ({
+                key: r.key,
+                label: t(`detail.src_${r.key}`),
+                value: !r.value ? undefined : r.url && isHttpUrl(r.value) ? (
+                  <a href={r.value} target="_blank" rel="noopener noreferrer" dir="ltr" className="text-qtd-700 hover:underline">
+                    {r.value}
+                  </a>
+                ) : r.key === 'has_api' ? t(`detail.src_api_${r.value}`) : r.value,
+              })),
+            ];
+            const { essentials, groups } = groupTechRows(rows);
+            const line = (r: Row) => (
+              <div key={r.key} className="flex justify-between gap-3 py-1.5 border-b border-border-subtle last:border-0">
+                <span className="text-fg-subtle shrink-0">{r.label}</span>
+                <span className="font-medium text-fg text-end break-words min-w-0">{r.value}</span>
+              </div>
+            );
+            return (
+              <>
+                <div className="flex flex-col">{essentials.map(line)}</div>
+                {techOpen && groups.map((g) => (
+                  <div key={g.group} className="flex flex-col">
+                    <div className="pt-1 pb-0.5 text-sm font-bold text-fg-subtle uppercase tracking-wider">{t(`detail.tech_group_${g.group}`)}</div>
+                    {g.rows.map(line)}
                   </div>
-                </div>
-
-                {/* Sacred Text Notice */}
-                {resource.contains_quranic_text && (
-                  <QuranQuote
-                    text="إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ"
-                    surahName={t('detail.quran_sample_surah')}
-                    ayahNumber={9}
-                    sourceAuthority={resource.quran_source_authority || t('detail.quran_default_authority')}
-                    sourceVersion={resource.quran_source_version}
-                    licenseId={resource.quran_source_license_id || resource.license_id}
-                  />
-                )}
-
-                {banner && (
-                  <section
-                    aria-label={banner.kind === 'site' ? t('detail.banner_visit_site') : t('detail.banner_view_cms')}
-                    className="p-4 rounded-xl border border-border bg-canvas flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                ))}
+                {groups.length > 0 && (
+                  <button
+                    type="button"
+                    aria-expanded={techOpen}
+                    onClick={() => setTechOpen((o) => !o)}
+                    className="-mx-5 -mb-5 mt-1 py-2 border-t border-border-subtle bg-subtle/60 hover:bg-subtle rounded-b-xl text-qtd-700 dark:text-qtd-300 font-semibold inline-flex items-center justify-center gap-1"
                   >
-                    <div className="flex items-start gap-3">
-                      <span className="w-9 h-9 rounded-full bg-subtle text-fg flex items-center justify-center shrink-0">
-                        <Globe className="w-4 h-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <h3 className="text-sm font-bold text-fg">
-                          {banner.kind === 'site' ? t('detail.banner_visit_site') : t('detail.banner_view_cms')}
-                        </h3>
-                        <p className="text-base text-fg-subtle leading-relaxed">
-                          {banner.kind === 'site'
-                            ? t('detail.banner_available_on', { host: banner.host })
-                            : t('detail.banner_published_cms')}
-                        </p>
-                      </div>
+                    {techOpen ? t('detail.show_less') : t('detail.show_more')}
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${techOpen ? 'rotate-180' : ''}`} />
+                  </button>
+                )}
+              </>
+            );
+          })()}
+        </div>
+
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <div className="lg:col-span-2 flex flex-col gap-6 min-w-0">
+          {loc.description?.trim() && (
+            <div>
+              <h3 className="text-sm font-bold text-fg mb-2">{t('detail.overview_heading')}</h3>
+              <div dir={loc.descriptionDir} className={`text-base text-fg leading-relaxed bg-subtle/30 p-4 rounded-xl border border-border-subtle ${looksLikeMarkdown(loc.description) ? '' : 'whitespace-pre-line'}`}>
+                {looksLikeMarkdown(loc.description) ? <Markdown text={loc.description} /> : loc.description}
+              </div>
+            </div>
+          )}
+
+          {/* Sacred Text Notice */}
+          {resource.contains_quranic_text && (
+            <QuranQuote
+              text="إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ"
+              surahName={t('detail.quran_sample_surah')}
+              ayahNumber={9}
+              sourceAuthority={resource.quran_source_authority || t('detail.quran_default_authority')}
+              sourceVersion={resource.quran_source_version}
+              licenseId={resource.quran_source_license_id || resource.license_id}
+            />
+          )}
+
+          {banner && (
+            <section
+              aria-label={banner.kind === 'site' ? t('detail.banner_visit_site') : t('detail.banner_view_cms')}
+              className="p-4 rounded-xl border border-border bg-canvas flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            >
+              <div className="flex items-start gap-3">
+                <span className="w-9 h-9 rounded-full bg-subtle text-fg flex items-center justify-center shrink-0">
+                  <Globe className="w-4 h-4" />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-bold text-fg">
+                    {banner.kind === 'site' ? t('detail.banner_visit_site') : t('detail.banner_view_cms')}
+                  </h3>
+                  <p className="text-base text-fg-subtle leading-relaxed">
+                    {banner.kind === 'site'
+                      ? t('detail.banner_available_on', { host: banner.host })
+                      : t('detail.banner_published_cms')}
+                  </p>
+                </div>
+              </div>
+              <a
+                href={banner.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                dir={banner.kind === 'site' ? 'ltr' : undefined}
+                className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-qtd-600 hover:bg-qtd-700 text-white text-xs font-semibold px-4 py-2"
+              >
+                {banner.kind === 'site' ? t('detail.banner_visit_host', { host: banner.host }) : t('detail.banner_open_page')}
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </section>
+          )}
+
+          <GithubRepoPreview resource={resource} />
+
+          {/* Tech Stack */}
+          {resource.tech_stack?.length > 0 && (
+            <div>
+              <h3 className="text-sm font-bold text-fg mb-2">{t('detail.tech_stack')}</h3>
+              <div className="flex flex-wrap gap-2">
+                {resource.tech_stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2.5 py-1 rounded-md bg-muted text-xs font-mono font-medium text-fg"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {api && (
+            <section aria-labelledby="api-title">
+              <h3 id="api-title" className="text-sm font-bold text-fg mb-2">{t('detail.tab_access')}</h3>
+          <div className="p-6 rounded-xl border border-border bg-canvas flex flex-col gap-4 text-base shadow-2xs">
+            {api.baseUrl && (
+              <div className="p-3.5 rounded-lg bg-qtd-50 dark:bg-qtd-950 border border-qtd-200 dark:border-qtd-800">
+                <div className="text-sm font-bold text-qtd-800 dark:text-qtd-300 uppercase tracking-wider mb-1">{t('detail.api_endpoint')}</div>
+                <div dir="ltr" className="font-mono text-sm text-fg break-all text-start">{api.baseUrl}</div>
+              </div>
+            )}
+            {(api.auth || api.formats || api.rateLimits) && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {([['src_authentication', api.auth], ['src_data_formats', api.formats], ['src_rate_limits', api.rateLimits]] as const).map(([k, v]) =>
+                  v ? (
+                    <div key={k} className="p-2.5 rounded-lg border border-border-subtle bg-subtle/60">
+                      <div className="text-fg-subtle">{t(`detail.${k}`)}</div>
+                      <div className="font-semibold text-fg break-words">{v}</div>
                     </div>
-                    <a
-                      href={banner.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      dir={banner.kind === 'site' ? 'ltr' : undefined}
-                      className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-qtd-600 hover:bg-qtd-700 text-white text-xs font-semibold px-4 py-2"
-                    >
-                      {banner.kind === 'site' ? t('detail.banner_visit_host', { host: banner.host }) : t('detail.banner_open_page')}
-                      <ExternalLink className="w-3.5 h-3.5" />
+                  ) : null
+                )}
+              </div>
+            )}
+            {(api.apiKeyUrl || api.playgroundUrl) && (
+              <div className="flex flex-wrap gap-2">
+                {([['api_get_key', api.apiKeyUrl], ['api_open_playground', api.playgroundUrl]] as const).map(([k, href]) =>
+                  href ? (
+                    <a key={k} href={href} target="_blank" rel="noopener noreferrer">
+                      <Button variant="outline" size="sm" endIcon={<ExternalLink className="w-3.5 h-3.5" />}>{t(`detail.${k}`)}</Button>
                     </a>
-                  </section>
-                )}
-
-                <GithubRepoPreview resource={resource} />
-
-                {/* Tech Stack */}
-                {resource.tech_stack?.length > 0 && (
-                  <div>
-                    <h3 className="text-sm font-bold text-fg mb-2">{t('detail.tech_stack')}</h3>
-                    <div className="flex flex-wrap gap-2">
-                      {resource.tech_stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2.5 py-1 rounded-md bg-muted text-xs font-mono font-medium text-fg"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                  ) : null
                 )}
               </div>
             )}
-
-            {/* Access & API Tab (only when the resource has API fields) */}
-            {tab === 'access' && api && (
-              <div className="p-6 rounded-xl border border-border bg-canvas flex flex-col gap-4 text-base shadow-2xs">
-                {api.baseUrl && (
-                  <div className="p-3.5 rounded-lg bg-qtd-50 dark:bg-qtd-950 border border-qtd-200 dark:border-qtd-800">
-                    <div className="text-sm font-bold text-qtd-800 dark:text-qtd-300 uppercase tracking-wider mb-1">{t('detail.api_endpoint')}</div>
-                    <div dir="ltr" className="font-mono text-sm text-fg break-all text-start">{api.baseUrl}</div>
-                  </div>
-                )}
-                {(api.auth || api.formats || api.rateLimits) && (
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    {([['src_authentication', api.auth], ['src_data_formats', api.formats], ['src_rate_limits', api.rateLimits]] as const).map(([k, v]) =>
-                      v ? (
-                        <div key={k} className="p-2.5 rounded-lg border border-border-subtle bg-subtle/60">
-                          <div className="text-fg-subtle">{t(`detail.${k}`)}</div>
-                          <div className="font-semibold text-fg break-words">{v}</div>
-                        </div>
-                      ) : null
-                    )}
-                  </div>
-                )}
-                {(api.apiKeyUrl || api.playgroundUrl) && (
-                  <div className="flex flex-wrap gap-2">
-                    {([['api_get_key', api.apiKeyUrl], ['api_open_playground', api.playgroundUrl]] as const).map(([k, href]) =>
-                      href ? (
-                        <a key={k} href={href} target="_blank" rel="noopener noreferrer">
-                          <Button variant="outline" size="sm" endIcon={<ExternalLink className="w-3.5 h-3.5" />}>{t(`detail.${k}`)}</Button>
-                        </a>
-                      ) : null
-                    )}
-                  </div>
-                )}
-                {api.sample && <CodeBlock code={api.sample} filename={t('detail.src_sample_request')} />}
-              </div>
-            )}
-
-            {/* License & Source Tab: never empty (license, attribution, provider and its original page) */}
-            {tab === 'license' && (
-              <div className="p-6 rounded-xl border border-border bg-canvas flex flex-col gap-4 text-base shadow-2xs">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="flex flex-col gap-1.5">
-                    <div className="text-sm font-bold text-fg-subtle uppercase tracking-wider">{t('detail.license_col')}</div>
-                    <p className="font-semibold text-fg break-words">{licenseText ?? t('detail.license_unspecified')}</p>
-                    {attribution && <p className="text-fg-muted"><strong>{t('detail.src_attribution')}:</strong> {attribution}</p>}
-                    {resource.license?.url && isHttpUrl(resource.license.url) && (
-                      <a href={resource.license.url} target="_blank" rel="noreferrer" className="text-qtd-700 hover:underline font-medium">
-                        {t('detail.license_official_text')}
-                      </a>
-                    )}
-                  </div>
-                  <div className="flex flex-col gap-1.5 sm:border-s sm:ps-4 border-border-subtle">
-                    <div className="text-sm font-bold text-fg-subtle uppercase tracking-wider">{t('detail.source_col')}</div>
-                    <p className="font-semibold text-fg break-words">{publisherLabel || t('detail.source_unknown')}</p>
-                    {original && (
-                      <a href={original} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-qtd-700 hover:underline font-medium">
-                        {t('detail.view_original')} <ExternalLink className="w-3 h-3" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-                <div className="flex flex-col gap-2.5 text-fg leading-relaxed">
-                  {pickLicenseNote && (
-                    <p className="text-fg-subtle bg-subtle p-3 rounded-lg border border-border-subtle">
-                      {pickLicenseNote}
-                    </p>
-                  )}
-                  {!resource.license ? null : synthesizedLicense ? (
-                    // The platform has no terms for this license: show it verbatim instead of an all-"no" permission grid.
-                    <p className="text-fg-subtle bg-subtle p-3 rounded-lg border border-border-subtle">
-                      {t('detail.license_no_terms')}
-                    </p>
-                  ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1">
-                    <p className="p-2.5 rounded-lg bg-subtle/60 border border-border-subtle">
-                      <strong>{t('detail.license_commercial')}</strong> {resource.license?.allows_commercial ? t('detail.license_commercial_yes') : t('detail.license_commercial_no')}
-                    </p>
-                    <p className="p-2.5 rounded-lg bg-subtle/60 border border-border-subtle">
-                      <strong>{t('detail.license_attribution')}</strong> {resource.license?.requires_attribution ? t('detail.license_attribution_yes') : t('detail.license_attribution_no')}
-                    </p>
-                    <p className="p-2.5 rounded-lg bg-subtle/60 border border-border-subtle">
-                      <strong>{t('detail.license_modification')}</strong> {resource.license?.allows_modification ? t('detail.license_modification_yes') : t('detail.license_modification_no')}
-                    </p>
-                    <p className="p-2.5 rounded-lg bg-subtle/60 border border-border-subtle">
-                      <strong>{t('detail.license_sharealike')}</strong> {resource.license?.requires_share_alike ? t('detail.license_sharealike_yes') : t('detail.license_sharealike_no')}
-                    </p>
-                  </div>
-                  )}
-                  {resource.contains_quranic_text && (
-                    <div className="p-3.5 rounded-lg bg-qtd-50 dark:bg-qtd-950 border border-qtd-200 text-qtd-900 dark:text-qtd-200 mt-2">
-                      <strong>{t('detail.quran_source')}</strong> {resource.quran_source_authority}
-                      <br />
-                      <strong>{t('detail.quran_source_url')}</strong> {resource.quran_source_url && isHttpUrl(resource.quran_source_url) ? <a href={resource.quran_source_url} target="_blank" rel="noreferrer" className="underline">{resource.quran_source_url}</a> : resource.quran_source_url}
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Reviews Tab */}
-            {tab === 'reviews' && (
-              <div className="flex flex-col gap-6">
-                {/* Submit Review Box */}
-                {isLiveRes && !isAuthenticated ? (
-                  <div className="p-5 rounded-xl border border-border bg-canvas text-sm text-fg-muted flex flex-wrap items-center justify-between gap-3">
-                    <span>{t('detail.sign_in_to_comment')}</span>
-                    <Link to={signInHref(returnTo)}>
-                      <Button variant="primary" size="sm">{t('detail.sign_in')}</Button>
-                    </Link>
-                  </div>
-                ) : (
-                <form onSubmit={handleAddReview} className="p-5 rounded-xl border border-border bg-canvas flex flex-col gap-3">
-                  <h4 className="text-sm font-bold text-fg">{t('detail.review_form_title')}</h4>
-                  {!isLiveRes && (
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm text-fg-subtle">{t('detail.rating')}</span>
-                    <RatingStars
-                      rating={reviewRating}
-                      interactive
-                      size={18}
-                      onRatingChange={setReviewRating}
-                    />
-                  </div>
-                  )}
-                  <textarea
-                    rows={3}
-                    value={reviewBody}
-                    maxLength={COMMENT_MAX}
-                    onChange={(e) => setReviewBody(e.target.value)}
-                    placeholder={t('detail.review_placeholder')}
-                    className="w-full rounded-md border border-border bg-subtle p-3 text-sm text-fg focus:outline-none focus:ring-1 focus:ring-qtd-500"
-                  />
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs text-fg-subtle font-mono">{reviewBody.length}/{COMMENT_MAX}</span>
-                    <Button variant="primary" size="sm" type="submit">
-                      {t('detail.submit_review')}
-                    </Button>
-                  </div>
-                  {reviewError && <p role="alert" className="text-sm text-red-600">{reviewError}</p>}
-                  {reviewSubmitted && (
-                    <p className="text-sm text-emerald-600 font-semibold">
-                      {t('detail.review_thanks')}
-                    </p>
-                  )}
-                </form>
-                )}
-
-                {/* Review items */}
-                <div className="flex flex-col gap-3">
-                  {reviews.map((rev) => (
-                    <div key={rev.id} className="p-4 rounded-xl border border-border-subtle bg-canvas">
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm font-bold text-fg">{rev.profile?.display_name || t('detail.anonymous_dev')}</span>
-                          {!isLiveRes && <RatingStars rating={rev.rating} size={12} />}
-                        </div>
-                        <span className="text-sm text-fg-subtle flex items-center gap-3">
-                          {formatDate(rev.created_at)}
-                          {isLiveRes && rev.profile_id === myProfileId && (
-                            <button
-                              type="button"
-                              className="text-red-600 hover:underline"
-                              onClick={async () => {
-                                if (!window.confirm(t('detail.confirm_delete_comment'))) return;
-                                setReviewError(await deleteComment(rev.id));
-                                await reloadComments();
-                              }}
-                            >
-                              {t('detail.delete')}
-                            </button>
-                          )}
-                        </span>
-                      </div>
-                      <p dir="auto" className="text-base text-fg-muted leading-relaxed">{rev.body_ar}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+            {api.sample && <CodeBlock code={api.sample} filename={t('detail.src_sample_request')} />}
           </div>
+            </section>
+          )}
+
+          <section aria-labelledby="license-title">
+            <h3 id="license-title" className="text-sm font-bold text-fg mb-2">{t('detail.tab_license')}</h3>
+          <div className="p-6 rounded-xl border border-border bg-canvas flex flex-col gap-4 text-base shadow-2xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {hasLicenseColumn && (
+              <div className="flex flex-col gap-1.5">
+                <div className="text-sm font-bold text-fg-subtle uppercase tracking-wider">{t('detail.license_col')}</div>
+                {licenseText && <p className="font-semibold text-fg break-words">{licenseText}</p>}
+                {attribution && <p className="text-fg-muted"><strong>{t('detail.src_attribution')}:</strong> {attribution}</p>}
+                {licenseUrl && (
+                  <a href={licenseUrl} target="_blank" rel="noreferrer" className="text-qtd-700 hover:underline font-medium">
+                    {t('detail.license_official_text')}
+                  </a>
+                )}
+              </div>
+              )}
+              <div className={`flex flex-col gap-1.5 ${hasLicenseColumn ? 'sm:border-s sm:ps-4 border-border-subtle' : ''}`}>
+                <div className="text-sm font-bold text-fg-subtle uppercase tracking-wider">{t('detail.source_col')}</div>
+                {publisherLabel && <p className="font-semibold text-fg break-words">{publisherLabel}</p>}
+                {original && (
+                  <a href={original} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-qtd-700 hover:underline font-medium">
+                    {t('detail.view_original')} <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
+              </div>
+            </div>
+            <div className="flex flex-col gap-2.5 text-fg leading-relaxed">
+              {pickLicenseNote && (
+                <p className="text-fg-subtle bg-subtle p-3 rounded-lg border border-border-subtle">
+                  {pickLicenseNote}
+                </p>
+              )}
+              {!resource.license || !licenseText ? null : synthesizedLicense ? (
+                // The platform has no terms for this license: show it verbatim instead of an all-"no" permission grid.
+                <p className="text-fg-subtle bg-subtle p-3 rounded-lg border border-border-subtle">
+                  {t('detail.license_no_terms')}
+                </p>
+              ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1">
+                <p className="p-2.5 rounded-lg bg-subtle/60 border border-border-subtle">
+                  <strong>{t('detail.license_commercial')}</strong> {resource.license?.allows_commercial ? t('detail.license_commercial_yes') : t('detail.license_commercial_no')}
+                </p>
+                <p className="p-2.5 rounded-lg bg-subtle/60 border border-border-subtle">
+                  <strong>{t('detail.license_attribution')}</strong> {resource.license?.requires_attribution ? t('detail.license_attribution_yes') : t('detail.license_attribution_no')}
+                </p>
+                <p className="p-2.5 rounded-lg bg-subtle/60 border border-border-subtle">
+                  <strong>{t('detail.license_modification')}</strong> {resource.license?.allows_modification ? t('detail.license_modification_yes') : t('detail.license_modification_no')}
+                </p>
+                <p className="p-2.5 rounded-lg bg-subtle/60 border border-border-subtle">
+                  <strong>{t('detail.license_sharealike')}</strong> {resource.license?.requires_share_alike ? t('detail.license_sharealike_yes') : t('detail.license_sharealike_no')}
+                </p>
+              </div>
+              )}
+              {resource.contains_quranic_text && (resource.quran_source_authority || resource.quran_source_url) && (
+                <div className="p-3.5 rounded-lg bg-qtd-50 dark:bg-qtd-950 border border-qtd-200 text-qtd-900 dark:text-qtd-200 mt-2">
+                  {resource.quran_source_authority && (
+                    <p><strong>{t('detail.quran_source')}</strong> {resource.quran_source_authority}</p>
+                  )}
+                  {resource.quran_source_url && (
+                    <p><strong>{t('detail.quran_source_url')}</strong> {isHttpUrl(resource.quran_source_url) ? <a href={resource.quran_source_url} target="_blank" rel="noreferrer" className="underline">{resource.quran_source_url}</a> : resource.quran_source_url}</p>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+          </section>
         </div>
 
         {/* Right Sidebar (1 Col) */}
@@ -655,94 +637,6 @@ export const ResourceDetails: React.FC = () => {
             </div>
           )}
 
-          {/* Quick Metrics Card */}
-          <div className="p-5 rounded-xl border border-border bg-canvas text-start flex flex-col gap-3 text-sm">
-            <span className="text-sm font-bold text-fg-subtle uppercase tracking-wider">
-              {t('detail.stats_title')}
-            </span>
-            {!resource.id.startsWith('payload_') && (
-              <>
-                <div className="flex justify-between py-1.5 border-b border-border-subtle">
-                  <span className="text-fg-subtle">{t('detail.stat_downloads')}</span>
-                  <span className="font-bold font-mono text-fg">{resource.downloads_count.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between py-1.5 border-b border-border-subtle">
-                  <span className="text-fg-subtle">{t('detail.stat_views')}</span>
-                  <span className="font-bold font-mono text-fg">{resource.views_count.toLocaleString()}</span>
-                </div>
-              </>
-            )}
-            <div className="flex justify-between py-1.5 border-b border-border-subtle">
-              <span className="text-fg-subtle">{t('detail.stat_updated')}</span>
-              <span className="font-medium text-fg">{formatDate(resource.updated_at)}</span>
-            </div>
-            {showTrustSignals() && (resource.access_level !== 'open' || isOpenAccess(resource)) && (
-              <div className="flex justify-between py-1.5">
-                <span className="text-fg-subtle">{t('detail.stat_access')}</span>
-                <span className="font-semibold text-fg">
-                  {resource.access_level === 'open' ? t('detail.access_open') : t('detail.access_request')}
-                </span>
-              </div>
-            )}
-          </div>
-
-          {/* Technical details (old prod's "quick summary" + "technical details") */}
-          <div className="p-5 rounded-xl border border-border bg-canvas text-start flex flex-col gap-3 text-sm">
-            <span className="text-sm font-bold text-fg-subtle uppercase tracking-wider">
-              {t('detail.tech_title')}
-            </span>
-            {(() => {
-              type Row = { key: string; label: string; value: React.ReactNode };
-              const rows: Row[] = [
-                { key: 'publisher', label: t('detail.tech_publisher'), value: publisherLabel },
-                { key: 'type', label: t('detail.tech_type'), value: (() => { const taxo = resource.taxonomy && typeById(resource.taxonomy.type); if (taxo) return taxonomyName(taxo, locale === 'en'); const ty = RESOURCE_TYPES.find((x) => x.code === resource.resource_type); return ty ? (locale === 'en' ? ty.name_en : ty.name_ar) : resource.resource_type; })() },
-                { key: 'version', label: t('detail.tech_version'), value: resource.latest_version && versionLabel(resource.latest_version) },
-                { key: 'published', label: t('detail.tech_published'), value: resource.created_at && formatDate(resource.created_at) },
-                { key: 'license', label: t('detail.tech_license'), value: licenseLabel(resource, locale === 'en') },
-                { key: 'status', label: t('detail.tech_status'), value: resource.status === 'published' ? t('detail.status_published') : resource.status },
-                ...(showTrustSignals() ? [{ key: 'badge', label: t('detail.tech_badge'), value: resource.itqan_level === 'none' ? t('detail.no') : t('detail.yes') }] : []),
-                ...sourceRows(resource, locale === 'en').map((r): Row => ({
-                  key: r.key,
-                  label: t(`detail.src_${r.key}`),
-                  value: !r.value ? undefined : r.url && isHttpUrl(r.value) ? (
-                    <a href={r.value} target="_blank" rel="noopener noreferrer" dir="ltr" className="text-qtd-700 hover:underline">
-                      {r.value}
-                    </a>
-                  ) : r.key === 'has_api' ? t(`detail.src_api_${r.value}`) : r.value,
-                })),
-              ];
-              const { essentials, groups } = groupTechRows(rows);
-              const line = (r: Row) => (
-                <div key={r.key} className="flex justify-between gap-3 py-1.5 border-b border-border-subtle last:border-0">
-                  <span className="text-fg-subtle shrink-0">{r.label}</span>
-                  <span className="font-medium text-fg text-end break-words min-w-0">{r.value}</span>
-                </div>
-              );
-              return (
-                <>
-                  <div className="flex flex-col">{essentials.map(line)}</div>
-                  {techOpen && groups.map((g) => (
-                    <div key={g.group} className="flex flex-col">
-                      <div className="pt-1 pb-0.5 text-sm font-bold text-fg-subtle uppercase tracking-wider">{t(`detail.tech_group_${g.group}`)}</div>
-                      {g.rows.map(line)}
-                    </div>
-                  ))}
-                  {groups.length > 0 && (
-                    <button
-                      type="button"
-                      aria-expanded={techOpen}
-                      onClick={() => setTechOpen((o) => !o)}
-                      className="-mx-5 -mb-5 mt-1 py-2 border-t border-border-subtle bg-subtle/60 hover:bg-subtle rounded-b-xl text-qtd-700 dark:text-qtd-300 font-semibold inline-flex items-center justify-center gap-1"
-                    >
-                      {techOpen ? t('detail.show_less') : t('detail.show_more')}
-                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${techOpen ? 'rotate-180' : ''}`} />
-                    </button>
-                  )}
-                </>
-              );
-            })()}
-          </div>
-
           {/* Actions & Report */}
           <div className="flex items-center justify-between text-sm text-fg-subtle px-1">
             {hasFeedback && (
@@ -777,6 +671,91 @@ export const ResourceDetails: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {hasFeedback && (
+        <section className="mt-12 lg:w-2/3" aria-labelledby="reviews-title">
+          <h2 id="reviews-title" className="text-base font-bold text-fg mb-4">
+            {t('detail.tab_reviews')}{reviews.length > 0 && ` (${reviews.length})`}
+          </h2>
+        <div className="flex flex-col gap-6">
+          {/* Submit Review Box */}
+          {isLiveRes && !isAuthenticated ? (
+            <div className="p-5 rounded-xl border border-border bg-canvas text-sm text-fg-muted flex flex-wrap items-center justify-between gap-3">
+              <span>{t('detail.sign_in_to_comment')}</span>
+              <Link to={signInHref(returnTo)}>
+                <Button variant="primary" size="sm">{t('detail.sign_in')}</Button>
+              </Link>
+            </div>
+          ) : (
+          <form onSubmit={handleAddReview} className="p-5 rounded-xl border border-border bg-canvas flex flex-col gap-3">
+            <h4 className="text-sm font-bold text-fg">{t('detail.review_form_title')}</h4>
+            {!isLiveRes && (
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-fg-subtle">{t('detail.rating')}</span>
+              <RatingStars
+                rating={reviewRating}
+                interactive
+                size={18}
+                onRatingChange={setReviewRating}
+              />
+            </div>
+            )}
+            <textarea
+              rows={3}
+              value={reviewBody}
+              maxLength={COMMENT_MAX}
+              onChange={(e) => setReviewBody(e.target.value)}
+              placeholder={t('detail.review_placeholder')}
+              className="w-full rounded-md border border-border bg-subtle p-3 text-sm text-fg focus:outline-none focus:ring-1 focus:ring-qtd-500"
+            />
+            <div className="flex items-center justify-between">
+              <span className="text-xs text-fg-subtle font-mono">{reviewBody.length}/{COMMENT_MAX}</span>
+              <Button variant="primary" size="sm" type="submit">
+                {t('detail.submit_review')}
+              </Button>
+            </div>
+            {reviewError && <p role="alert" className="text-sm text-red-600">{reviewError}</p>}
+            {reviewSubmitted && (
+              <p className="text-sm text-emerald-600 font-semibold">
+                {t('detail.review_thanks')}
+              </p>
+            )}
+          </form>
+          )}
+
+          {/* Review items */}
+          <div className="flex flex-col gap-3">
+            {reviews.map((rev) => (
+              <div key={rev.id} className="p-4 rounded-xl border border-border-subtle bg-canvas">
+                <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-bold text-fg">{rev.profile?.display_name || t('detail.anonymous_dev')}</span>
+                    {!isLiveRes && <RatingStars rating={rev.rating} size={12} />}
+                  </div>
+                  <span className="text-sm text-fg-subtle flex items-center gap-3">
+                    {formatDate(rev.created_at)}
+                    {isLiveRes && rev.profile_id === myProfileId && (
+                      <button
+                        type="button"
+                        className="text-red-600 hover:underline"
+                        onClick={async () => {
+                          if (!window.confirm(t('detail.confirm_delete_comment'))) return;
+                          setReviewError(await deleteComment(rev.id));
+                          await reloadComments();
+                        }}
+                      >
+                        {t('detail.delete')}
+                      </button>
+                    )}
+                  </span>
+                </div>
+                <p dir="auto" className="text-base text-fg-muted leading-relaxed">{rev.body_ar}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="mt-12" aria-labelledby="related-title">
@@ -839,7 +818,7 @@ export const ResourceDetails: React.FC = () => {
                 <span dir={loc.titleDir} className="font-bold text-fg">{loc.title}</span>
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <span className="text-fg-subtle font-mono">v{resource.latest_version}</span>
+                {resource.latest_version && <span className="text-fg-subtle font-mono">{versionLabel(resource.latest_version)}</span>}
                 <ItqanBadge level={resource.itqan_level} />
               </div>
             </div>
