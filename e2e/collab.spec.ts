@@ -89,7 +89,6 @@ test('request access, approve, notify, key, comment and report across two accoun
 
     // B comments, sees it, and reports the resource.
     await pageB.goto(`/resources/payload-${slug}`);
-    await pageB.getByRole('button', { name: /التقييمات والمراجعات/ }).click();
     const text = `e2e review ${stamp}`;
     await pageB.getByPlaceholder(/شارك تجربتك/).fill(text);
     await pageB.getByRole('button', { name: 'إرسال التقييم' }).click();
