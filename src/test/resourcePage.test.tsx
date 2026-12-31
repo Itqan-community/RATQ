@@ -215,6 +215,12 @@ describe('Rule 4: links are labelled by what they open', () => {
     expect(linkButtons(d).map((b) => b.kind)).toEqual(['docs']);
   });
 
+  it('ResourceDetails_TwoDifferentRepositories_BothLinked', () => {
+    renderDoc({ github_url: 'https://github.com/a/one', repository: 'https://github.com/a/two' });
+    const hrefs = screen.getAllByRole('link', { name: 'مستودع GitHub' }).map((l) => l.getAttribute('href'));
+    expect(hrefs).toEqual(['https://github.com/a/one', 'https://github.com/a/two']);
+  });
+
   it('linkButtons_NonHttp_Nothing', () => {
     expect(linkButtons(toDesignResource({ ...doc, repository: 'javascript:alert(1)', website_url: 'ftp://x.test' }))).toEqual([]);
   });

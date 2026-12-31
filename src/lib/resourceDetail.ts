@@ -59,9 +59,9 @@ export function linkButtons(r: Pick<Resource, 'repo_url' | 'repository_url' | 'd
     seen.add(sameUrl(href));
     return [{ kind, href, label: kind === 'repo' ? repoLabel(href) : kind }];
   };
-  const repo = take('repo', r.repo_url, r.repository_url);
+  const repos = [r.repo_url, r.repository_url].flatMap((u) => take('repo', u));
   const docs = take('docs', r.docs_url);
-  return [...docs, ...repo, ...take('website', r.homepage_url)];
+  return [...docs, ...repos, ...take('website', r.homepage_url)];
 }
 
 export interface ApiAccess { baseUrl?: string; apiKeyUrl?: string; playgroundUrl?: string; auth?: string; formats?: string; rateLimits?: string; sample?: string }

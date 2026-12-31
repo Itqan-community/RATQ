@@ -299,7 +299,7 @@ export const ResourceDetails: React.FC = () => {
             {links.map((l) => {
               const Icon = l.kind === 'repo' ? Github : l.kind === 'website' ? Globe : ExternalLink;
               return (
-                <a key={l.kind} href={l.href} target="_blank" rel="noopener noreferrer">
+                <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
                   <Button
                     variant="outline"
                     size="md"
