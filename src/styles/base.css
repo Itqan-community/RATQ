@@ -59,6 +59,11 @@
 }
 
 /* Hero section custom gradient matching brand imagery & dynamic palettes */
+/* Home only: fades down into the palette colour. Palettes without one keep the shared gradient. */
+.home-hero-bg {
+  background: var(--home-hero-gradient, var(--hero-gradient));
+}
+
 .hero-gradient-bg {
   background: var(--hero-gradient);
   transition: background var(--dur-base) var(--ease-standard);

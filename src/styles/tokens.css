@@ -249,6 +249,7 @@
   --hero-gradient-from: #FDFBF7;
   --hero-gradient-via:  #F7F2E6;
   --hero-gradient-to:   #EFE6D5;
+  --home-hero-gradient: linear-gradient(180deg, #FDFBF7 0%, #F4EFE3 30%, #D7C59E 100%);
 }
 
 [data-palette="gold"][data-theme="dark"],
@@ -268,6 +269,7 @@
   --hero-gradient-from: #120E09;
   --hero-gradient-via:  #1A140D;
   --hero-gradient-to:   #241C12;
+  --home-hero-gradient: linear-gradient(180deg, #120E09 0%, #1A140D 30%, #4C371D 100%);
 }
 
 /* ثيم أسود كحلي (Midnight Navy) */

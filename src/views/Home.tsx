@@ -31,7 +31,6 @@ import {
 import { useThemeStore } from '@/store/useThemeStore';
 import { isLive } from '@/lib/payloadAuth';
 import { languageOptions, newestResources } from '@/lib/catalogQuery';
-import { AnnouncementsStrip } from '@/components/home/AnnouncementsStrip';
 
 export const Home: React.FC = () => {
   const { t } = useTranslation('site');
@@ -115,10 +114,9 @@ export const Home: React.FC = () => {
 
   return (
     <div className="flex flex-col w-full text-center">
-      <AnnouncementsStrip />
 
       {/* 1. Hero Section */}
-      <section className="relative pt-14 pb-16 sm:pt-16 sm:pb-20 px-4 sm:px-6 overflow-hidden border-b border-border hero-gradient-bg transition-colors">
+      <section className="relative pt-14 pb-16 sm:pt-16 sm:pb-20 px-4 sm:px-6 overflow-hidden border-b border-border home-hero-bg transition-colors">
         {heroLayout === 'split' ? (
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center animate-in fade-in duration-300">
             {/* Right Column in RTL: Content, Search Bar, CTAs */}
