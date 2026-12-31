@@ -651,43 +651,43 @@
     "view_recipe": "View recipe",
     "explore": "Explore",
     "step1": {
-      "step": "Decision 1 - Platform type",
+      "step": "Decision 1",
       "title": "Which platform is your project?",
       "desc": "Pick your target: a smartphone app, an interactive website, a cloud API, or a research platform.",
       "family": "Platform choice"
     },
     "step2": {
-      "step": "Decision 2 - Technology & language",
+      "step": "Decision 2",
       "title": "Which language and engine do you build with?",
       "desc": "Choose your preferred stack: Flutter, React/Next.js, Python or Swift for a quick start.",
       "family": "Dev environment"
     },
     "step3": {
-      "step": "Decision 3 - Text & script",
+      "step": "Decision 3",
       "title": "What kind of Quranic text?",
       "desc": "Pick the approved narration (Hafs, Warsh) and script level: Madinah Mushaf, computer font, or plain text.",
       "family": "Mushaf text"
     },
     "step4": {
-      "step": "Decision 4 - Audio & recitations",
+      "step": "Decision 4",
       "title": "Does your project need recitations?",
       "desc": "Link recordings of leading reciters to mutawatir narrations with verse and word sync files at millisecond precision.",
       "family": "Audio library"
     },
     "step5": {
-      "step": "Decision 5 - Sciences & tafsir",
+      "step": "Decision 5",
       "title": "Would you like to add tafsir and translations?",
       "desc": "Verified major tafsir works, reasons of revelation, and approved translations in over 40 world languages.",
       "family": "Sciences & knowledge"
     },
     "step6": {
-      "step": "Decision 6 - License & accreditation",
+      "step": "Decision 6",
       "title": "What is your usage license?",
       "desc": "Filter resources that fit your goals: fully free license, commercial use allowed, or waqf use.",
       "family": "Security & licensing"
     },
     "success": {
-      "step": "Result - Recipe complete",
+      "step": "Result",
       "title": "Your architecture recipe is ready!",
       "desc": "A fully verified bundle combining fonts, code and recitations with an instant install command.",
       "family": "Recipe complete"

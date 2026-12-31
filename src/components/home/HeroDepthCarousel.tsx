@@ -198,7 +198,7 @@ export const HeroDepthCarousel: React.FC = () => {
           if (isSuccess) {
             return (
               <div
-                className="w-full h-full p-5 sm:p-6 flex flex-col justify-between text-start select-none transition-all duration-300 relative rounded-2xl overflow-hidden bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-900 dark:from-emerald-950 dark:via-[#053322] dark:to-[#021f15] text-white border-2 border-emerald-300/70 dark:border-emerald-400/60 shadow-xl"
+                className="w-full h-full p-5 flex flex-col justify-between text-start select-none transition-all duration-300 relative rounded-2xl overflow-hidden bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-900 dark:from-emerald-950 dark:via-[#053322] dark:to-[#021f15] text-white border-2 border-emerald-300/70 dark:border-emerald-400/60 shadow-xl"
                 style={{
                   boxShadow: isActive
                     ? '0 20px 45px -10px rgba(16, 185, 129, 0.5), 0 0 25px rgba(52, 211, 153, 0.25)'
@@ -234,17 +234,15 @@ export const HeroDepthCarousel: React.FC = () => {
                   <h3 className="text-base sm:text-lg font-extrabold text-white leading-tight drop-shadow-xs">
                     {en ? item.title_en : t(`journey.${item.family}.title`)}
                   </h3>
-                  <span className="text-xs text-emerald-200 font-mono block mt-0.5">
-                    {item.title_en}
-                  </span>
+                  {!en && <span className="text-xs text-emerald-200 font-mono block mt-0.5">{item.title_en}</span>}
                   <p className="text-sm text-emerald-100/90 dark:text-emerald-200/80 leading-relaxed mt-1.5 line-clamp-2">
                     {t(`journey.${item.family}.desc`)}
                   </p>
                 </div>
 
                 {/* Bottom: Journey Phase Pill & Direct Link */}
-                <div className="pt-3 border-t border-white/20 dark:border-emerald-500/30 flex items-center justify-between text-sm relative z-10">
-                  <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-white/20 dark:bg-emerald-500/25 text-white border border-white/30 dark:border-emerald-400/30 backdrop-blur-xs">
+                <div className="pt-3 border-t border-white/20 dark:border-emerald-500/30 flex items-center justify-between gap-1.5 text-sm whitespace-nowrap relative z-10">
+                  <span className="px-1.5 py-0.5 rounded-md text-xs font-bold bg-white/20 dark:bg-emerald-500/25 text-white border border-white/30 dark:border-emerald-400/30 backdrop-blur-xs">
                     {t(`journey.${item.family}.family`)}
                   </span>
 
@@ -267,7 +265,7 @@ export const HeroDepthCarousel: React.FC = () => {
 
           return (
             <div
-              className={`w-full h-full p-5 sm:p-6 flex flex-col justify-between text-start select-none transition-all duration-300 bg-canvas dark:bg-[#0c1017] border ${color.border} relative rounded-2xl overflow-hidden`}
+              className={`w-full h-full p-5 flex flex-col justify-between text-start select-none transition-all duration-300 bg-canvas dark:bg-[#0c1017] border ${color.border} relative rounded-2xl overflow-hidden`}
               style={{
                 boxShadow: isActive ? `0 20px 40px -15px ${color.glow}` : undefined,
               }}
@@ -296,9 +294,7 @@ export const HeroDepthCarousel: React.FC = () => {
                   <h3 className="text-base sm:text-lg font-bold text-fg leading-tight">
                     {en ? item.title_en : t(`journey.${item.family}.title`)}
                   </h3>
-                  <span className="text-xs text-fg-subtle font-mono block mt-1">
-                    {item.title_en}
-                  </span>
+                  {!en && <span className="text-xs text-fg-subtle font-mono block mt-1">{item.title_en}</span>}
                 </div>
 
                 {/* Short concise description (simple, clean) */}
@@ -308,9 +304,9 @@ export const HeroDepthCarousel: React.FC = () => {
               </div>
 
               {/* Bottom: Journey Phase Pill & Direct Link */}
-              <div className="pt-3.5 border-t border-border/60 flex items-center justify-between text-sm">
+              <div className="pt-3.5 border-t border-border/60 flex items-center justify-between gap-2 text-sm whitespace-nowrap">
                 <span
-                  className={`px-2 py-0.5 rounded-md text-xs font-semibold ${color.badgeBg} ${color.badgeText}`}
+                  className={`px-1.5 py-0.5 rounded-md text-xs font-semibold ${color.badgeBg} ${color.badgeText}`}
                 >
                   {t(`journey.${item.family}.family`)}
                 </span>
