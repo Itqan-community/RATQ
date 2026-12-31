@@ -42,9 +42,10 @@ const DEFAULT_ITEMS = [
   { image: 'https://picsum.photos/seed/depth6/800/1000', alt: 'Slide 6' },
 ];
 
-// Phones (content width under 400px) and the back-card offset there.
+// Phones: back-card offset, and how far the stack moves against it so it reads as centred.
 const NARROW_WIDTH = 460;
-const NARROW_SPREAD = 30;
+const NARROW_SPREAD = 16;
+const NARROW_SHIFT = 24;
 
 const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), max);
 const normalizeItem = (it: any) => (typeof it === 'string' ? { image: it, alt: '' } : it);
@@ -91,6 +92,7 @@ export const DepthCarousel: React.FC<DepthCarouselProps> = ({
   const tweenRef = useRef<gsap.core.Tween | null>(null);
   const scaleRef = useRef(1);
   const narrowRef = useRef(false);
+  const shiftRef = useRef(0);
   const cfgRef = useRef<any>({});
   const onChangeRef = useRef(onChange);
 
@@ -141,7 +143,7 @@ export const DepthCarousel: React.FC<DepthCarouselProps> = ({
       const shown = az <= cfg.visibleCards + 0.5;
 
       const tz = -cfg.depth * d;
-      const tx = dir * (narrowRef.current ? NARROW_SPREAD : cfg.spread) * d;
+      const tx = dir * (narrowRef.current ? NARROW_SPREAD * d - shiftRef.current : cfg.spread * d);
       const ry = dir * cfg.tilt * clamp(d, 0, 1);
 
       let opacity = d < 0 ? Math.max(0, 1 + d) : 1;
@@ -231,6 +233,8 @@ export const DepthCarousel: React.FC<DepthCarouselProps> = ({
       const needed = cfg.cardWidth + Math.abs(cfg.spread) * 2 + 120;
       narrowRef.current = cfg.readableOnNarrow && w < NARROW_WIDTH;
       scaleRef.current = clamp(w / (narrowRef.current ? cfg.cardWidth : needed), 0.4, 1);
+      // Never push the front card closer than 8px to the screen edge.
+      shiftRef.current = narrowRef.current ? clamp((w - cfg.cardWidth * scaleRef.current) / 2 - 8, 0, NARROW_SHIFT) : 0;
       layout(posRef.current);
     });
     ro.observe(root);
