@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import Script from 'next/script';
 import { IBM_Plex_Sans_Arabic, IBM_Plex_Mono, Amiri_Quran } from 'next/font/google';
 import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_NAME_AR, SITE_URL, ogImages } from '@/lib/seoMeta';
 import { IS_BETA } from '@/lib/mockRoutes';
@@ -10,6 +11,9 @@ import '@/styles/base.css';
 const plexAr = IBM_Plex_Sans_Arabic({ variable: '--font-plex-ar', subsets: ['latin', 'arabic'], weight: ['300', '400', '500', '600', '700'], display: 'swap' });
 const plexMono = IBM_Plex_Mono({ variable: '--font-plex-mono', subsets: ['latin'], weight: ['400', '500'], display: 'swap' });
 const amiriQuran = Amiri_Quran({ variable: '--font-amiri-quran', subsets: ['arabic'], weight: '400', display: 'swap' });
+
+// Google's standard Tag Manager loader. Live domain only, so beta, previews and local runs are not counted.
+const GTM = `if(/^(www\\.)?quran\\.tech$/.test(location.hostname)){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-P6J9RN8F');}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -31,6 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         suppressHydrationWarning
       >
         {children}
+        <Script id="gtm" strategy="afterInteractive">{GTM}</Script>
       </body>
     </html>
   );
