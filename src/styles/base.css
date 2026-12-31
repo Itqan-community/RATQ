@@ -239,3 +239,10 @@
   animation: modal-fade-in 0.2s ease-out forwards;
 }
 
+
+/* iOS Safari zooms the page when a focused field's text is under 16px. Pinch zoom stays available. */
+@media (pointer: coarse) {
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+}
