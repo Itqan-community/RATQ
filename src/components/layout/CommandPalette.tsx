@@ -1,5 +1,5 @@
 // src/components/layout/CommandPalette.tsx
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { isHiddenRoute } from '@/lib/mockRoutes';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -16,14 +16,17 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
   const { t, i18n } = useTranslation('site');
   const locale = i18n.language === 'en' ? 'en' : 'ar';
   const [query, setQuery] = useState('');
+  const [active, setActive] = useState(0);
+  const listRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+
+  useEffect(() => setActive(0), [query, isOpen]);
+  useEffect(() => {
+    listRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+  }, [active]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        isOpen ? onClose() : undefined;
-      }
       if (e.key === 'Escape' && isOpen) {
         onClose();
       }
@@ -48,6 +51,29 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
     { label: t('palette.developer'), path: '/app', icon: Code2 },
   ].filter((l) => !isHiddenRoute(l.path));
 
+  // One list for the keyboard: resources first, then quick links, in the order they are drawn.
+  const paths = [...filteredResources.map((r) => `/resources/${r.slug}`), ...quickLinks.map((l) => l.path)];
+  const go = (path: string) => {
+    navigate(path);
+    onClose();
+  };
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.nativeEvent.isComposing || paths.length === 0) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActive((i) => (i + (e.key === 'ArrowDown' ? 1 : -1) + paths.length) % paths.length);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      go(paths[active]);
+    }
+  };
+  const option = (i: number) => ({
+    role: 'option',
+    'aria-selected': i === active,
+    onMouseMove: () => setActive(i),
+    onClick: () => go(paths[i]),
+  });
+
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4">
       <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />
@@ -60,6 +86,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={onKeyDown}
             placeholder={t('palette.placeholder')}
             autoFocus
             className="w-full bg-transparent text-sm text-fg placeholder:text-fg-subtle focus:outline-none"
@@ -72,22 +99,19 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
         </div>
 
         {/* Results List */}
-        <div className="max-h-96 overflow-y-auto p-2">
+        <div ref={listRef} role="listbox" className="max-h-96 overflow-y-auto p-2">
           {filteredResources.length > 0 && (
             <div className="mb-3">
               <span className="text-sm font-bold text-fg-subtle px-3 py-1 block uppercase">
                 {t('palette.resources')}
               </span>
-              {filteredResources.map((res) => {
+              {filteredResources.map((res, i) => {
                 const loc = localizeResource(res, locale);
                 return (
                 <button
                   key={res.id}
-                  onClick={() => {
-                    navigate(`/resources/${res.slug}`);
-                    onClose();
-                  }}
-                  className="w-full flex items-center justify-between px-3 py-2 text-sm rounded-lg hover:bg-subtle transition-colors text-start cursor-pointer"
+                  {...option(i)}
+                  className="w-full flex items-center justify-between px-3 py-2 text-sm rounded-lg aria-selected:bg-muted aria-selected:ring-2 aria-selected:ring-inset aria-selected:ring-qtd-600 transition-colors text-start cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
                     <BookOpen className="w-4 h-4 text-qtd-600 shrink-0" />
@@ -107,16 +131,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
             <span className="text-sm font-bold text-fg-subtle px-3 py-1 block uppercase">
               {t('palette.quick_links')}
             </span>
-            {quickLinks.map((link) => {
+            {quickLinks.map((link, i) => {
               const Icon = link.icon;
               return (
                 <button
                   key={link.path}
-                  onClick={() => {
-                    navigate(link.path);
-                    onClose();
-                  }}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 text-sm font-semibold text-fg rounded-lg hover:bg-subtle transition-colors text-start cursor-pointer"
+                  {...option(filteredResources.length + i)}
+                  className="w-full flex items-center gap-2.5 px-3 py-2 text-sm font-semibold text-fg rounded-lg aria-selected:bg-muted aria-selected:ring-2 aria-selected:ring-inset aria-selected:ring-qtd-600 transition-colors text-start cursor-pointer"
                 >
                   <Icon className="w-4 h-4 text-fg-subtle shrink-0" />
                   <span>{link.label}</span>

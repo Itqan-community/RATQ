@@ -96,8 +96,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onOpenCommandPalette }) 
               to="/"
               className={`px-2 xl:px-3 py-1.5 rounded-md transition-colors ${
                 location.pathname === '/'
-                  ? 'text-qtd-700 bg-qtd-50 dark:bg-qtd-950/60 dark:text-qtd-300 font-bold'
-                  : 'text-fg-muted hover:text-fg hover:bg-subtle'
+                  ? 'text-qtd-700 bg-qtd-50 dark:bg-muted dark:text-qtd-300 font-bold'
+                  : 'text-fg hover:bg-subtle'
               }`}
             >
               {t('site:header.home')}
@@ -108,8 +108,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onOpenCommandPalette }) 
               to="/resources"
               className={`px-2 xl:px-3 py-1.5 rounded-md transition-colors ${
                 isResourcesActive
-                  ? 'text-qtd-700 bg-qtd-50 dark:bg-qtd-950/60 dark:text-qtd-300 font-bold'
-                  : 'text-fg-muted hover:text-fg hover:bg-subtle'
+                  ? 'text-qtd-700 bg-qtd-50 dark:bg-muted dark:text-qtd-300 font-bold'
+                  : 'text-fg hover:bg-subtle'
               }`}
             >
               {t('site:header.resources')}
@@ -120,8 +120,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onOpenCommandPalette }) 
               to="/resources/roadmap"
               className={`px-2 xl:px-3 py-1.5 rounded-md transition-colors ${
                 isRoadmapActive
-                  ? 'text-qtd-700 bg-qtd-50 dark:bg-qtd-950/60 dark:text-qtd-300 font-bold'
-                  : 'text-fg-muted hover:text-fg hover:bg-subtle'
+                  ? 'text-qtd-700 bg-qtd-50 dark:bg-muted dark:text-qtd-300 font-bold'
+                  : 'text-fg hover:bg-subtle'
               }`}
             >
               {t('site:header.roadmap')}
@@ -133,8 +133,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onOpenCommandPalette }) 
               to="/resources/stacks"
               className={`px-2 xl:px-3 py-1.5 rounded-md transition-colors ${
                 isStacksActive
-                  ? 'text-qtd-700 bg-qtd-50 dark:bg-qtd-950/60 dark:text-qtd-300 font-bold'
-                  : 'text-fg-muted hover:text-fg hover:bg-subtle'
+                  ? 'text-qtd-700 bg-qtd-50 dark:bg-muted dark:text-qtd-300 font-bold'
+                  : 'text-fg hover:bg-subtle'
               }`}
             >
               {t('site:header.stacks')}
@@ -145,8 +145,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onOpenCommandPalette }) 
               to="/categories"
               className={`px-2 xl:px-3 py-1.5 rounded-md transition-colors ${
                 location.pathname.startsWith('/categories')
-                  ? 'text-qtd-700 bg-qtd-50 dark:bg-qtd-950/60 dark:text-qtd-300 font-bold'
-                  : 'text-fg-muted hover:text-fg hover:bg-subtle'
+                  ? 'text-qtd-700 bg-qtd-50 dark:bg-muted dark:text-qtd-300 font-bold'
+                  : 'text-fg hover:bg-subtle'
               }`}
             >
               {t('site:header.categories')}
@@ -156,8 +156,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onOpenCommandPalette }) 
               to="/standards"
               className={`px-2 xl:px-3 py-1.5 rounded-md transition-colors ${
                 location.pathname.startsWith('/standards')
-                  ? 'text-qtd-700 bg-qtd-50 dark:bg-qtd-950/60 dark:text-qtd-300 font-bold'
-                  : 'text-fg-muted hover:text-fg hover:bg-subtle'
+                  ? 'text-qtd-700 bg-qtd-50 dark:bg-muted dark:text-qtd-300 font-bold'
+                  : 'text-fg hover:bg-subtle'
               }`}
             >
               {t('site:header.standard')}
@@ -169,8 +169,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onOpenCommandPalette }) 
                 to={l.to}
                 className={`px-2 xl:px-3 py-1.5 rounded-md transition-colors ${
                   location.pathname.startsWith(l.to)
-                    ? 'text-qtd-700 bg-qtd-50 dark:bg-qtd-950/60 dark:text-qtd-300 font-bold'
-                    : 'text-fg-muted hover:text-fg hover:bg-subtle'
+                    ? 'text-qtd-700 bg-qtd-50 dark:bg-muted dark:text-qtd-300 font-bold'
+                    : 'text-fg hover:bg-subtle'
                 }`}
               >
                 {t(`site:header.${l.key}`)}
@@ -317,7 +317,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onOpenCommandPalette }) 
             to="/"
             onClick={() => setMobileMenuOpen(false)}
             className={`px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-              location.pathname === '/' ? 'text-qtd-700 bg-qtd-50 dark:bg-qtd-950/60 font-bold' : 'text-fg-muted'
+              location.pathname === '/' ? 'text-qtd-700 bg-qtd-50 dark:bg-muted dark:text-qtd-300 font-bold' : 'text-fg'
             }`}
           >
             {t('site:header.home')}
@@ -328,7 +328,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onOpenCommandPalette }) 
             to="/resources"
             onClick={() => setMobileMenuOpen(false)}
             className={`px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-              isResourcesActive ? 'text-qtd-700 bg-qtd-50 dark:bg-qtd-950/60 font-bold' : 'text-fg-muted'
+              isResourcesActive ? 'text-qtd-700 bg-qtd-50 dark:bg-muted dark:text-qtd-300 font-bold' : 'text-fg'
             }`}
           >
             {t('site:header.resources')}
@@ -339,7 +339,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onOpenCommandPalette }) 
             to="/resources/roadmap"
             onClick={() => setMobileMenuOpen(false)}
             className={`px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-              isRoadmapActive ? 'text-qtd-700 bg-qtd-50 dark:bg-qtd-950/60 font-bold' : 'text-fg-muted'
+              isRoadmapActive ? 'text-qtd-700 bg-qtd-50 dark:bg-muted dark:text-qtd-300 font-bold' : 'text-fg'
             }`}
           >
             {t('site:header.roadmap')}
@@ -350,7 +350,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onOpenCommandPalette }) 
             to="/resources/stacks"
             onClick={() => setMobileMenuOpen(false)}
             className={`px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-              isStacksActive ? 'text-qtd-700 bg-qtd-50 dark:bg-qtd-950/60 font-bold' : 'text-fg-muted'
+              isStacksActive ? 'text-qtd-700 bg-qtd-50 dark:bg-muted dark:text-qtd-300 font-bold' : 'text-fg'
             }`}
           >
             {t('site:header.stacks')}
@@ -360,7 +360,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onOpenCommandPalette }) 
             to="/categories"
             onClick={() => setMobileMenuOpen(false)}
             className={`px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-              location.pathname.startsWith('/categories') ? 'text-qtd-700 bg-qtd-50 dark:bg-qtd-950/60 font-bold' : 'text-fg-muted'
+              location.pathname.startsWith('/categories') ? 'text-qtd-700 bg-qtd-50 dark:bg-muted dark:text-qtd-300 font-bold' : 'text-fg'
             }`}
           >
             {t('site:header.categories')}
@@ -370,7 +370,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onOpenCommandPalette }) 
             to="/standards"
             onClick={() => setMobileMenuOpen(false)}
             className={`px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-              location.pathname.startsWith('/standards') ? 'text-qtd-700 bg-qtd-50 dark:bg-qtd-950/60 font-bold' : 'text-fg-muted'
+              location.pathname.startsWith('/standards') ? 'text-qtd-700 bg-qtd-50 dark:bg-muted dark:text-qtd-300 font-bold' : 'text-fg'
             }`}
           >
             {t('site:header.standard')}
@@ -381,7 +381,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onOpenCommandPalette }) 
               to={l.to}
               onClick={() => setMobileMenuOpen(false)}
               className={`px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-                location.pathname.startsWith(l.to) ? 'text-qtd-700 bg-qtd-50 dark:bg-qtd-950/60 font-bold' : 'text-fg-muted'
+                location.pathname.startsWith(l.to) ? 'text-qtd-700 bg-qtd-50 dark:bg-muted dark:text-qtd-300 font-bold' : 'text-fg'
               }`}
             >
               {t(`site:header.${l.key}`)}
