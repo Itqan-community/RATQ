@@ -84,13 +84,13 @@ export const LegalPage: React.FC = () => {
             <ul className="list-disc ps-6 space-y-2 text-fg-muted">
               <li>عند تسجيل الدخول كمطوّر عبر GitHub، نحصل على بريدك الإلكتروني الموثّق واسم العرض من GitHub لإنشاء حسابك وربط جلستك.</li>
               <li>عند نشر مورد أو طلب وصول إليه، نخزّن البيانات التي تُدخلها لهذا الغرض تحديدا (وصف المورد، رابط GitHub، معلومات الترخيص، وما شابه).</li>
-              <li>ملف تعريف ارتباط (كوكي) واحد للجلسة يُستخدم فقط لإبقائك مسجّل الدخول، وليس للتتبع.</li>
+              <li>ملف تعريف ارتباط (كوكي) الجلسة يُستخدم فقط لإبقائك مسجّل الدخول، وليس للتتبع.</li>
+              <li>نستخدم Google Tag Manager لقياس استخدام الموقع. قد تضع الأدوات التي يشغّلها، مثل Google Analytics، ملفات تعريف ارتباط وترسل إلى Google بيانات عن زيارتك، مثل الصفحات التي تزورها ونوع جهازك وموقعك التقريبي.</li>
             </ul>
           </section>
           <section>
             <h3 className="text-lg font-bold text-fg mb-2">ما لا نفعله</h3>
             <ul className="list-disc ps-6 space-y-2 text-fg-muted">
-              <li>لا نستخدم أدوات تحليلات أو إعلانات من طرف ثالث لتتبع زوار الموقع.</li>
               <li>لا نبيع بياناتك أو نشاركها مع أي جهة خارجية لأغراض تسويقية.</li>
             </ul>
           </section>
@@ -111,13 +111,13 @@ export const LegalPage: React.FC = () => {
             <ul className="list-disc ps-6 space-y-2 text-fg-muted">
               <li>When you sign in as a developer via GitHub, we receive your verified email and display name from GitHub to create your account and link your session.</li>
               <li>When you publish a resource or request access to one, we store the data you enter specifically for that purpose (resource description, GitHub URL, license info, and similar).</li>
-              <li>One session cookie is used only to keep you signed in, not for tracking.</li>
+              <li>Our session cookie is used only to keep you signed in, not for tracking.</li>
+              <li>We use Google Tag Manager to measure how the site is used. Tools it runs, such as Google Analytics, may set cookies and send Google data about your visit, such as the pages you view, your device type and your approximate location.</li>
             </ul>
           </section>
           <section>
             <h3 className="text-lg font-bold text-fg mb-2">What we don&apos;t do</h3>
             <ul className="list-disc ps-6 space-y-2 text-fg-muted">
-              <li>We don&apos;t use third-party analytics or advertising trackers on the site.</li>
               <li>We don&apos;t sell your data or share it with outside parties for marketing purposes.</li>
             </ul>
           </section>
